@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyWeb</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="btn-toggle-sidebar" id="toggleSidebar" title="Toggle sidebar">&#x2630;</button>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>StudyWeb</h2>
+            <button class="btn-collapse" id="collapseBtn" title="Collapse sidebar">&#x2715;</button>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search files...">
+        </div>
+        <div class="catalog-container" id="catalogContainer">
+            <div class="loading">Loading...</div>
+        </div>
+        <div class="sidebar-footer">
+            <button class="btn-upload" id="uploadBtn">+ Upload File</button>
+            <button class="btn-logout" id="logoutBtn" title="Logout">Logout</button>
+        </div>
+    </div>
+
+    <div class="content" id="contentArea">
+        <div class="welcome-msg" id="welcomeMsg">
+            <h1>Welcome to StudyWeb</h1>
+            <p>Select a file from the sidebar to start viewing.</p>
+        </div>
+        <iframe id="contentFrame" class="content-frame" style="display:none;"></iframe>
+    </div>
+
+    <div class="modal-overlay" id="uploadModal" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Upload File</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Target folder:</label>
+                    <div class="folder-select">
+                        <select id="folderSelect">
+                            <option value="">Root (/)</option>
+                        </select>
+                        <input type="text" id="newFolderInput" placeholder="Or enter new folder name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Select file:</label>
+                    <input type="file" id="fileInput">
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display:none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Uploading...</span>
+                </div>
+                <p class="upload-result" id="uploadResult"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="uploadCancel">Cancel</button>
+                <button class="btn-confirm" id="uploadConfirm">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="moveModal" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>File Actions</h3>
+                <button class="modal-close" id="moveModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="move-file-name" id="moveFileName"></p>
+                <div class="form-group">
+                    <label>Move to:</label>
+                    <select id="moveFolderSelect">
+                        <option value="">Root (/)</option>
+                    </select>
+                    <input type="text" id="moveNewFolderInput" placeholder="Or enter new folder name" style="margin-top: 8px;">
+                </div>
+                <p class="upload-result" id="moveResult"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-delete" id="moveDelete">Delete</button>
+                <div class="modal-footer-right">
+                    <button class="btn-cancel" id="moveCancel">Cancel</button>
+                    <button class="btn-confirm" id="moveConfirm">Move</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

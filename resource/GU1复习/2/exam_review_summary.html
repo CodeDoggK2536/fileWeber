@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GU1 Exam Review Summary 考前复习汇总</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card-bg: #ffffff;
+    --border: #dbe3ea;
+    --text: #1f2937;
+    --text-secondary: #64748b;
+    --accent: #2563eb;
+    --correct: #15803d;
+    --wrong: #dc2626;
+    --highlight: rgba(37,99,235,0.10);
+    --option-bg: #f8fafc;
+    --tag-bg: #dbeafe; --tag-text: #1d4ed8;
+    --cn-color: #b45309;
+    --header-bg: #eaf2ff;
+    --header-hover: #dbeafe;
+    --heading-color: #1f2937;
+    --subheading-color: #475569;
+    --code-bg: #eef5ff;
+    --legislation-color: #c2410c;
+    --toggle-bg: #eaf2ff;
+    --toggle-icon: "🌙";
+  }
+  html[data-theme="light"] {
+    --bg: #f6f8fb;
+    --card-bg: #ffffff;
+    --border: #dbe3ea;
+    --text: #1f2937;
+    --text-secondary: #64748b;
+    --accent: #2563eb;
+    --correct: #15803d;
+    --wrong: #dc2626;
+    --highlight: rgba(37,99,235,0.10);
+    --option-bg: #f8fafc;
+    --tag-bg: #dbeafe; --tag-text: #1d4ed8;
+    --cn-color: #b45309;
+    --header-bg: #eaf2ff;
+    --header-hover: #dbeafe;
+    --heading-color: #1f2937;
+    --subheading-color: #475569;
+    --code-bg: #eef5ff;
+    --legislation-color: #c2410c;
+    --toggle-bg: #eaf2ff;
+    --toggle-icon: "☀️";
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height: 1.7; padding: 20px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 2em; text-align: center; margin: 30px 0 10px; color: var(--heading-color); border-bottom: 2px solid var(--accent); padding-bottom: 15px; }
+  h2 { font-size: 1.5em; margin: 40px 0 15px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 1.2em; margin: 25px 0 10px; color: var(--heading-color); }
+  h4 { font-size: 1.05em; margin: 20px 0 8px; color: var(--subheading-color); }
+  .subtitle { text-align: center; color: var(--text-secondary); margin-bottom: 30px; }
+  .toc { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 20px 25px; margin-bottom: 30px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 4px 0; }
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; margin: 15px 0; overflow: hidden; }
+  .card-header { padding: 12px 20px; background: var(--header-bg); border-bottom: 1px solid var(--border); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; transition: background 0.15s; }
+  .card-header:hover { background: var(--header-hover); }
+  .card-header .qnum { color: var(--accent); font-weight: bold; margin-right: 8px; }
+  .card-body { padding: 15px 20px; display: block; }
+  .card.open .card-body { display: block; }
+  .card.closed .card-body { display: none; }
+  .card.open .card-header { border-bottom-color: var(--accent); }
+  .question { font-weight: 600; color: var(--heading-color); margin-bottom: 12px; }
+  .options { margin: 8px 0 12px; }
+  .option { display: block; padding: 5px 10px; margin: 3px 0; border-radius: 4px; }
+  .option .letter { font-weight: bold; margin-right: 6px; color: var(--accent); }
+  .option.correct { background: rgba(21,128,61,0.10); border-left: 3px solid var(--correct); }
+  html[data-theme="light"] .option.correct { background: rgba(21,128,61,0.10); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 600; margin-right: 4px; }
+  .tag-answer { background: var(--correct); color: #fff; }
+  .tag-type { background: var(--header-bg); color: var(--text-secondary); border: 1px solid var(--border); }
+  .answer-box { background: rgba(21,128,61,0.08); border: 1px solid rgba(21,128,61,0.22); border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
+  .answer-box .label { color: var(--correct); font-weight: bold; margin-bottom: 6px; }
+  .explanation { margin: 8px 0; padding: 8px 12px; background: rgba(37,99,235,0.06); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
+  html[data-theme="light"] .explanation { background: rgba(37,99,235,0.06); }
+  html[data-theme="light"] .answer-box { background: rgba(21,128,61,0.06); }
+  .cn-note { color: var(--cn-color); font-style: italic; font-size: 0.92em; }
+  .cn-inline { color: var(--cn-color); font-style: italic; font-size: 0.92em; }
+  .points { margin: 8px 0; padding-left: 20px; }
+  .points li { margin: 4px 0; color: var(--text-secondary); }
+  .points li strong { color: var(--text); }
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: center; }
+  th { background: var(--header-bg); color: var(--accent); }
+  td { background: var(--option-bg); }
+  .sep { border: none; height: 1px; background: var(--border); margin: 20px 0; }
+  .btn-expand { color: var(--accent); background: none; border: 1px solid var(--border); padding: 6px 15px; border-radius: 4px; cursor: pointer; font-size: 0.9em; margin: 5px; transition: background 0.15s; }
+  .btn-expand:hover { background: var(--header-hover); }
+  .highlight-box { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); border-radius: 6px; padding: 15px; margin: 10px 0; }
+  .key-point { background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.16); border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
+  html[data-theme="light"] .key-point { background: rgba(37,99,235,0.06); }
+  .key-point h4 { color: var(--cn-color); margin-bottom: 8px; }
+  .legislation { color: var(--legislation-color); }
+  code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+  .toolbar { position: fixed; top: 12px; right: 20px; z-index: 999; margin-bottom: 0; display: flex; align-items: center; gap: 12px; }
+  #theme-toggle { background: var(--toggle-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.9em; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s, border-color 0.15s; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  #theme-toggle:hover { border-color: var(--accent); }
+  #theme-toggle .icon { font-size: 1.1em; }
+  @media print { body { background: #fff; color: #000; } .card { page-break-inside: avoid; } #theme-toggle { display: none; } }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button id="theme-toggle" onclick="toggleTheme()"><span class="icon">☀️</span> Light Mode 浅色模式</button>
+</div>
+<div class="container">
+
+<h1>GU1 Final Exam Review Summary</h1>
+<p class="subtitle">Comprehensive Review with Answers, Explanations &amp; Chinese Annotations <span class="cn-note">（含中文注释的详细复习汇总）</span></p>
+<p style="text-align:center;margin-bottom:20px;">
+  <button class="btn-expand" onclick="document.querySelectorAll('.card').forEach(c=>{c.classList.remove('closed');c.classList.add('open')})">Expand All 全部展开</button>
+  <button class="btn-expand" onclick="document.querySelectorAll('.card').forEach(c=>{c.classList.add('closed');c.classList.remove('open')})">Collapse All 全部折叠</button>
+</p>
+
+<div class="toc">
+  <h3>📑 Table of Contents 目录</h3>
+  <ol>
+    <li><a href="#exam1-s1">Mock Exam 1 — Section 1: Multiple Choice (Q1–Q15)</a></li>
+    <li><a href="#exam1-s2">Mock Exam 1 — Section 2: Structured Debugging Question</a></li>
+    <li><a href="#exam1-s3">Mock Exam 1 — Section 3: Long-Form Questions (Q1–Q8)</a></li>
+    <li><a href="#exam2-s1">Mock Exam 2 — Section 1: Multiple Choice (Q1–Q15)</a></li>
+    <li><a href="#exam2-s2">Mock Exam 2 — Section 2: Troubleshooting &amp; Ethics</a></li>
+    <li><a href="#exam2-s3">Mock Exam 2 — Section 3: Short-Answer Questions (Q1–Q8)</a></li>
+    <li><a href="#extra-s2">Extra Practice: Section 2 Debugging Question（补充练习）</a></li>
+  </ol>
+</div>
+
+<!-- =================== MOCK EXAM 1 — SECTION 1 =================== -->
+<h2 id="exam1-s1">Mock Exam 1 — Section 1: Multiple Choice <span class="cn-note">（单选题 / 多选题）</span></h2>
+
+<!-- Q1 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q1.</span> Memory used for firmware storage &mdash; electrically erasable</span>
+  <span class="tag tag-answer">Answer: C</span>
+</div>
+<div class="card-body">
+  <p class="question">Which type of memory is primarily used for <strong>firmware</strong> <span class="cn-note">（固件）</span> storage and is <strong>electrically erasable</strong> <span class="cn-note">（可电擦除的）</span>?</p>
+  <div class="options">
+    <div class="option">A. RAM <span class="cn-note">— 随机存取存储器, volatile（易失性）, temporary storage</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> EEPROM <span class="cn-note">— 电可擦除可编程只读存储器</span></div>
+    <div class="option">B. ROM <span class="cn-note">— 只读存储器, not electrically erasable（不可电擦除）</span></div>
+    <div class="option">D. Cache <span class="cn-note">— 高速缓冲存储器</span></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> EEPROM (Electrically Erasable Programmable Read-Only Memory) is used for BIOS/firmware and flash memory. RAM is volatile (temporary). ROM is generally not electrically erasable. Cache is high-speed CPU buffer memory.<br>
+    <span class="cn-note">EEPROM 用于 BIOS 和固件存储，支持电擦除。RAM 是易失性临时存储。ROM 不可电擦除。Cache 是高速 CPU 缓冲。</span>
+  </div>
+</div>
+</div>
+
+<!-- Q2 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q2.</span> Data bus roles <span class="cn-note">（数据总线的功能）</span></span>
+  <span class="tag tag-answer">Answer: A, C</span>
+</div>
+<div class="card-body">
+  <p class="question">The <strong>data bus</strong> <span class="cn-note">（数据总线）</span> performs which of the following roles? <em>(Select all that apply)</em></p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Transfers data between memory and CPU</div>
+    <div class="option">B. Identifies memory locations for read operations → <strong>Address bus</strong> <span class="cn-note">（地址总线）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Carries binary data during I/O operations <span class="cn-note">（在输入/输出操作中传输二进制数据）</span></div>
+    <div class="option">D. Manages virtual memory mapping → <strong>Memory controller / OS</strong></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> The data bus is <strong>bi-directional</strong> <span class="cn-note">（双向的）</span> and carries data between components. The address bus identifies memory locations (B). Virtual memory mapping (D) is managed by the memory controller / operating system, not the data bus.
+  </div>
+</div>
+</div>
+
+<!-- Q3 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q3.</span> Utility software <span class="cn-note">（实用工具软件）</span></span>
+  <span class="tag tag-answer">Answer: A, B</span>
+</div>
+<div class="card-body">
+  <p class="question">Which of the following are types of <strong>utility software</strong> <span class="cn-note">（实用工具软件）</span>? <em>(Select all that apply)</em></p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Antivirus tools <span class="cn-note">（杀毒工具）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Disk defragmenters <span class="cn-note">（磁盘碎片整理工具）</span></div>
+    <div class="option">C. Word processors → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
+    <div class="option">D. Operating system kernels → <strong>System software</strong> <span class="cn-note">（系统软件）</span></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> Utility software maintains and optimizes the system. Antivirus and disk defragmenters are utilities. Word processors are <strong>application software</strong>. OS kernels are <strong>system software</strong>.<br>
+    <span class="cn-note">实用工具软件用于维护和优化系统。杀毒和磁盘碎片整理属于工具软件。文字处理软件属于应用软件，操作系统内核属于系统软件。</span>
+  </div>
+</div>
+</div>
+
+<!-- Q4 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q4.</span> Binary AND operation <span class="cn-note">（二进制与运算）</span></span>
+  <span class="tag tag-answer">Answer: A</span>
+</div>
+<div class="card-body">
+  <p class="question">What is the result of the binary logic operation: <code>11011010</code> AND <code>01101101</code>?</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> 01001000</div>
+    <div class="option">B. 01100011</div>
+    <div class="option">C. 10010101</div>
+    <div class="option">D. 11111111</div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> <strong>Bitwise AND</strong> <span class="cn-note">（按位与）</span> rule: 1 AND 1 = 1; otherwise 0.<br>
+    <code>11011010</code> AND <code>01101101</code> = <code>01001000</code> (only bit positions where both are 1 yield 1).
+  </div>
+</div>
+</div>
+
+<!-- Q5 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q5.</span> File attribute cleared after backup <span class="cn-note">（备份后清除的文件属性）</span></span>
+  <span class="tag tag-answer">Answer: B</span>
+</div>
+<div class="card-body">
+  <p class="question">Which file attribute is cleared <strong>automatically</strong> after a full system backup?</p>
+  <div class="options">
+    <div class="option">A. Hidden <span class="cn-note">（隐藏）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Archive <span class="cn-note">（存档）</span></div>
+    <div class="option">C. System <span class="cn-note">（系统）</span></div>
+    <div class="option">D. Read-only <span class="cn-note">（只读）</span></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> The <strong>archive attribute</strong> <span class="cn-note">（存档属性）</span> is cleared after a full backup to mark that the file has been backed up. The next time the file is modified, the archive attribute is set again, indicating it needs backing up again.<br>
+    <span class="cn-note">完整备份后，存档属性会被清除以标记文件已备份。下次文件被修改时，存档属性会重新设置，表示需要再次备份。</span>
+  </div>
+</div>
+</div>
+
+<!-- Q6 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q6.</span> Software copyright legislation <span class="cn-note">（软件版权立法）</span></span>
+  <span class="tag tag-answer">Answer: B</span>
+</div>
+<div class="card-body">
+  <p class="question">A worker copies <strong>proprietary software</strong> <span class="cn-note">（专有软件）</span> from a company computer without permission. Which legislation applies?</p>
+  <div class="options">
+    <div class="option">A. Health and Safety Act</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Copyright, Designs and Patents Act <span class="cn-note">（版权、设计和专利法）</span></div>
+    <div class="option">C. Data Protection Act <span class="cn-note">（数据保护法）</span></div>
+    <div class="option">D. Freedom of Information Act <span class="cn-note">（信息自由法）</span></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> Unauthorized copying of proprietary software violates the <strong class="legislation">Copyright, Designs and Patents Act</strong>. This act protects intellectual property, including software source code.<br>
+    <span class="cn-note">未经授权复制专有软件违反了版权、设计和专利法。该法案保护知识产权，包括软件源代码。</span>
+  </div>
+</div>
+</div>
+
+<!-- Q7 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q7.</span> Data protection rules <span class="cn-note">（数据保护规则）</span></span>
+  <span class="tag tag-answer">Answer: B</span>
+</div>
+<div class="card-body">
+  <p class="question">Under data protection rules, an organization holding personal data must:</p>
+  <div class="options">
+    <div class="option">A. Keep data forever</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Use data only for the original stated purpose <span class="cn-note">（仅用于原始指定目的）</span></div>
+    <div class="option">C. Share data with third parties freely</div>
+    <div class="option">D. Ignore user correction requests</div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> Under the <strong>Data Protection Act</strong> <span class="cn-note">（数据保护法）</span>, personal data must be processed only for the originally stated purpose, must be accurate, not kept longer than necessary, and individuals have the right to request corrections.
+  </div>
+</div>
+</div>
+
+<!-- Q8 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q8.</span> Professional bodies for computing <span class="cn-note">（计算机专业机构）</span></span>
+  <span class="tag tag-answer">Answer: A, C</span>
+</div>
+<div class="card-body">
+  <p class="question">Which professional body is most relevant for <strong>computing practitioners</strong> <span class="cn-note">（计算从业者）</span>? <em>(Select all that apply)</em></p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> BCS — Chartered Institute for IT <span class="cn-note">（英国特许信息技术学会）</span></div>
+    <div class="option">B. CIPD → HR professional body <span class="cn-note">（人力资源专业机构）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> IET — Institution of Engineering and Technology <span class="cn-note">（工程技术学会）</span></div>
+    <div class="option">D. Royal College of Physicians → Medical <span class="cn-note">（医学领域）</span></div>
+  </div>
+</div>
+</div>
+
+<!-- Q9 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q9.</span> Acceptable Use Policy <span class="cn-note">（可接受使用政策）</span></span>
+  <span class="tag tag-answer">Answer: B</span>
+</div>
+<div class="card-body">
+  <p class="question">A document that defines acceptable use of workplace computers, networks, and software is called:</p>
+  <div class="options">
+    <div class="option">A. Employee contract <span class="cn-note">（员工合同）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Acceptable Use Policy <span class="cn-note">（可接受使用政策, AUP）</span></div>
+    <div class="option">C. Health and safety policy</div>
+    <div class="option">D. Salary agreement</div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> An <strong>Acceptable Use Policy (AUP)</strong> defines the rules and guidelines for using workplace computers, networks, and software. It typically covers what users can and cannot do with company IT resources.
+  </div>
+</div>
+</div>
+
+<!-- Q10 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q10.</span> Code of conduct <span class="cn-note">（行为准则）</span></span>
+  <span class="tag tag-answer">Answer: B</span>
+</div>
+<div class="card-body">
+  <p class="question">Members of a professional computing body must follow the organization's:</p>
+  <div class="options">
+    <div class="option">A. Membership fee rules <span class="cn-note">（会员费规则）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Code of conduct <span class="cn-note">（行为准则）</span></div>
+    <div class="option">C. Recruitment policy <span class="cn-note">（招聘政策）</span></div>
+    <div class="option">D. Training schedule <span class="cn-note">（培训日程）</span></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> Professional bodies like BCS have a <strong>code of conduct</strong> that sets ethical standards and professional guidelines. Members are required to adhere to it, and disciplinary actions can be taken for breaches.
+  </div>
+</div>
+</div>
+
+<!-- Q11 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q11.</span> Selection constructs <span class="cn-note">（选择结构）</span></span>
+  <span class="tag tag-answer">Answer: A, C</span>
+</div>
+<div class="card-body">
+  <p class="question">Which of the following are examples of <strong>selection</strong> programming constructs <span class="cn-note">（选择结构）</span>? <em>(Select all that apply)</em></p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> If…then…else</div>
+    <div class="option">B. For loop → <strong>Iteration</strong> <span class="cn-note">（迭代）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Case / Switch <span class="cn-note">（分支选择）</span></div>
+    <div class="option">D. Do…while → <strong>Iteration</strong> <span class="cn-note">（迭代）</span></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> Selection constructs make <strong>decisions</strong> based on conditions: If…then…else and Case/Switch. For loop and Do…while are <strong>iteration</strong> <span class="cn-note">（迭代）</span> constructs. The three basic constructs are: <strong>Sequence, Selection, Iteration</strong> <span class="cn-note">（顺序、选择、迭代）</span>.
+  </div>
+</div>
+</div>
+
+<!-- Q12 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q12.</span> Integer variable type <span class="cn-note">（整数类型）</span></span>
+  <span class="tag tag-answer">Answer: C</span>
+</div>
+<div class="card-body">
+  <p class="question">Which variable type is used to store <strong>whole numbers only</strong> <span class="cn-note">（仅存储整数）</span>?</p>
+  <div class="options">
+    <div class="option">A. Real → decimals <span class="cn-note">（实数/小数）</span></div>
+    <div class="option">B. Character → single symbol <span class="cn-note">（单个字符）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Integer <span class="cn-note">（整型）</span></div>
+    <div class="option">D. String → text <span class="cn-note">（字符串/文本）</span></div>
+  </div>
+</div>
+</div>
+
+<!-- Q13 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q13.</span> Internal program documentation <span class="cn-note">（内部程序文档）</span></span>
+  <span class="tag tag-answer">Answer: A</span>
+</div>
+<div class="card-body">
+  <p class="question">Internal program documentation helps developers understand code by:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Adding explanatory comments <span class="cn-note">（添加解释性注释）</span></div>
+    <div class="option">B. Using short variable names <span class="cn-note">— poor practice</span></div>
+    <div class="option">C. Reducing line spaces <span class="cn-note">— reduces readability</span></div>
+    <div class="option">D. Removing all functions <span class="cn-note">— destructive</span></div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> Internal documentation primarily uses <strong>comments</strong> and meaningful names. Short variable names, reduced line spaces, and removing functions are <em>not</em> good documentation practices.
+  </div>
+</div>
+</div>
+
+<!-- Q14 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q14.</span> Three basic programming constructs <span class="cn-note">（三种基本编程结构）</span></span>
+  <span class="tag tag-answer">Answer: C</span>
+</div>
+<div class="card-body">
+  <p class="question">The three basic programming constructs are:</p>
+  <div class="options">
+    <div class="option">A. Variables, loops, functions</div>
+    <div class="option">B. Parameters, conditions, output</div>
+    <div class="option correct"><span class="letter">✓ C.</span> Sequence, selection, iteration <span class="cn-note">（顺序、选择、迭代）</span></div>
+    <div class="option">D. Input, process, output</div>
+  </div>
+  <div class="explanation">
+    <strong>Explanation:</strong> The three fundamental programming constructs are: <strong>Sequence</strong> (executing in order), <strong>Selection</strong> (making decisions with if/else, switch), and <strong>Iteration</strong> (loops: for, while, do-while).
+  </div>
+</div>
+</div>
+
+<!-- Q15 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q15.</span> Good programming practices <span class="cn-note">（良好编程实践）</span></span>
+  <span class="tag tag-answer">Answer: A, B, C</span>
+</div>
+<div class="card-body">
+  <p class="question">Which are <strong>good programming practices</strong>? <em>(Select all that apply)</em></p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Use meaningful variable names <span class="cn-note">（使用有意义的变量名）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Use whitespace for readability <span class="cn-note">（使用空白提高可读性）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Use built-in functions where suitable <span class="cn-note">（适当使用内置函数）</span></div>
+    <div class="option">D. Use only global variables → <strong>Poor practice!</strong> Should minimize globals <span class="cn-note">（应尽量减少全局变量）</span></div>
+  </div>
+</div>
+</div>
+
+<!-- =================== MOCK EXAM 1 — SECTION 2 =================== -->
+<h2 id="exam1-s2">Mock Exam 1 — Section 2: Structured Question <span class="cn-note">（结构化问题, 15 marks）</span></h2>
+
+<div class="card open">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span>Program Debugging — Average Calculator <span class="cn-note">（程序调试—平均值计算器）</span></span>
+</div>
+<div class="card-body">
+
+<h3>Problem Description</h3>
+<p>A program accepts integer inputs, terminates on <strong>999</strong>, and only allows values between <strong>1 and 15</strong>. It calculates the average of valid inputs and shows an error for out-of-range entries.</p>
+
+<h3>Design Outline</h3>
+<ol class="points">
+  <li>Initialize <code>sum</code> and <code>count</code> to <strong>0</strong></li>
+  <li>Get input <code>value</code></li>
+  <li>Loop while value ≠ <strong>999</strong></li>
+  <li>If value < 1 OR value > 15 → display error</li>
+  <li>Else: add value to <code>sum</code>, increment <code>count</code></li>
+  <li>Get next input</li>
+  <li>End loop</li>
+  <li>If count = 0 → average = 0</li>
+  <li>Else: average = sum / count</li>
+  <li>Display average</li>
+</ol>
+
+<h3>Test Results (Mismatches)</h3>
+<table>
+  <tr><th>Test</th><th>Data</th><th>Expected</th><th>Actual</th></tr>
+  <tr><td>Only 999 entered</td><td>999</td><td>0</td><td style="color:var(--wrong)">5</td></tr>
+  <tr><td>Valid entries</td><td>2,3,4,999</td><td>3</td><td style="color:var(--wrong)">wrong</td></tr>
+  <tr><td>Invalid entries</td><td>-2, 20</td><td>error msg</td><td style="color:var(--wrong)">no error</td></tr>
+</table>
+
+<div class="answer-box">
+<div class="label">(a) Troubleshooting Steps (11 marks)</div>
+<h4>Debugging Steps 调试步骤:</h4>
+<ul class="points">
+  <li><strong>Verify design matches requirements</strong> <span class="cn-note">（验证设计与需求一致）</span></li>
+  <li><strong>Verify source code matches design logic</strong> <span class="cn-note">（验证源代码与设计逻辑一致）</span></li>
+  <li><strong>Verify test plan covers all requirements</strong> <span class="cn-note">（验证测试计划涵盖所有需求）</span></li>
+  <li><strong>Check testing process for manual mistakes</strong>; if found, redo testing <span class="cn-note">（检查测试过程中的手动错误，如有则重测）</span></li>
+</ul>
+
+<h4>Bugs Found 发现的错误:</h4>
+<p>The main bug is that <strong>invalid values</strong> <span class="cn-note">（无效值）</span> still cause <code>counter</code> and <code>total</code> to be incremented, leading to incorrect averages. The error message is displayed, but the invalid value is still included in the calculation.</p>
+
+<h4>Fix 修复方案:</h4>
+<p>Move lines 6–7 (<code>add 1 to counter</code>, <code>add value to total</code>) inside an <code>else</code> block so they only execute for valid values:</p>
+<pre><code>loop while value != 999
+    if value < 1 or value > 12 then
+        display error
+    else
+        add 1 to counter
+        add value to total
+    endif
+    get value
+loopend</code></pre>
+<p class="cn-note">关键在于：无效值的错误提示必须显示，但计数器和总和只有在有效值时才增加，否则平均值会计算错误。</p>
+</div>
+
+<div class="answer-box">
+<div class="label">(b) Legislation Protecting Source Code (4 marks)</div>
+<p><strong class="legislation">Copyright, Designs and Patents Act</strong> <span class="cn-note">（版权、设计和专利法）</span> protects software source code as intellectual property <span class="cn-note">（知识产权）</span>.</p>
+<p><strong>Copyright</strong> <span class="cn-note">（版权）</span>:</p>
+<ul class="points">
+  <li>Need creator's permission to copy <span class="cn-note">（复制需获得创作者许可）</span></li>
+  <li>Valid for a fixed term <span class="cn-note">（在固定期限内有效）</span></li>
+  <li>Protects original work automatically <span class="cn-note">（自动保护原创作品）</span></li>
+</ul>
+<p><strong>Patent</strong> <span class="cn-note">（专利）</span>:</p>
+<ul class="points">
+  <li>Creator may apply for a patent <span class="cn-note">（创作者可申请专利）</span></li>
+  <li>Grants exclusive rights if approved <span class="cn-note">（如获批则授予专有权）</span></li>
+  <li>Patents can be sold or licensed <span class="cn-note">（专利可出售或许可）</span></li>
+  <li>Protects functional inventions <span class="cn-note">（保护功能性发明）</span></li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- =================== MOCK EXAM 1 — SECTION 3 =================== -->
+<h2 id="exam1-s3">Mock Exam 1 — Section 3: Long-Form Questions <span class="cn-note">（长篇问题, 每题10分, 任选7题）</span></h2>
+
+<!-- S3-Q1 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q1.</span> Truth Table + SRAM &amp; DRAM</span>
+</div>
+<div class="card-body">
+
+<h4>(a) Truth Table <span class="cn-note">（真值表）</span></h4>
+<table>
+  <tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>A OR C</th><th>NOT A</th><th>NOT(A AND B) OR (NOT B)</th></tr>
+  <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+  <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+  <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+  <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+  <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+</table>
+<p class="cn-note">提示：AND 运算只有全真才真；OR 运算有真则真；NOT 取反。逐列计算即可。</p>
+
+<h4>(b) SRAM &amp; DRAM <span class="cn-note">（静态RAM与动态RAM）</span></h4>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+<div class="key-point">
+<h4>SRAM <span class="cn-note">静态随机存取存储器</span></h4>
+<ul class="points">
+  <li>Used as <strong>cache memory</strong> (L1/L2/L3) <span class="cn-note">（用作高速缓存L1/L2/L3）</span></li>
+  <li>CPU searches cache first for data/instructions</li>
+  <li>Faster than DRAM <span class="cn-note">（比DRAM快）</span></li>
+  <li>Made of <strong>flip-flops</strong> <span class="cn-note">（由触发器构成）</span></li>
+  <li>No periodic refreshing needed</li>
+  <li>More expensive, lower density, higher power</li>
+  <li>Volatile <span class="cn-note">（易失性，断电数据丢失）</span></li>
+</ul>
+</div>
+<div class="key-point">
+<h4>DRAM <span class="cn-note">动态随机存取存储器</span></h4>
+<ul class="points">
+  <li>Used as <strong>main primary memory (RAM)</strong></li>
+  <li>Larger storage capacity</li>
+  <li>Slower than SRAM, faster than virtual memory</li>
+  <li>Made of <strong>transistor + capacitor</strong> <span class="cn-note">（晶体管+电容）</span></li>
+  <li>Requires <strong>periodic refreshing</strong> <span class="cn-note">（需定期刷新）</span></li>
+  <li>Unavailable during refresh cycles</li>
+  <li>Cheaper, higher density, lower power</li>
+  <li>Volatile <span class="cn-note">（断电数据丢失）</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- S3-Q2 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q2.</span> Three Buses + NMI <span class="cn-note">（三条总线 + 不可屏蔽中断）</span></span>
+</div>
+<div class="card-body">
+
+<h4>(a) Three Buses <span class="cn-note">（三条总线）</span></h4>
+
+<div class="key-point">
+<h4>Address Bus <span class="cn-note">地址总线</span></h4>
+<ul class="points">
+  <li>Carries memory addresses for read/write operations</li>
+  <li><strong>Uni-directional</strong> <span class="cn-note">（单向，仅从CPU到内存/外设）</span></li>
+  <li>Transmits only addresses, never actual data</li>
+  <li>All lines together specify a single memory location</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>Data Bus <span class="cn-note">数据总线</span></h4>
+<ul class="points">
+  <li>Carries actual data between CPU, memory, I/O</li>
+  <li><strong>Bi-directional</strong> <span class="cn-note">（双向传输）</span></li>
+  <li>Carries instructions, calculation results, user data</li>
+  <li>All lines work together to transfer a complete unit</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>Control Bus <span class="cn-note">控制总线</span></h4>
+<ul class="points">
+  <li>Individual lines operate <strong>independently</strong> <span class="cn-note">（各线路独立运行）</span></li>
+  <li>Each line has a specific dedicated function</li>
+  <li>Transmits control/timing signals</li>
+  <li>Examples: Read, Write, Reset, NMI, Clock</li>
+</ul>
+</div>
+
+<h4>(b) Non-Maskable Interrupt (NMI) <span class="cn-note">不可屏蔽中断</span></h4>
+<ul class="points">
+  <li>Dedicated control bus line sending an interrupt to CPU</li>
+  <li><strong>Cannot be masked or ignored</strong> <span class="cn-note">（不能被屏蔽/忽略）</span></li>
+  <li>Used for serious/unrecoverable hardware errors</li>
+  <li>Examples: <strong>power failure</strong>, <strong>memory parity error</strong>, <strong>system hardware fault</strong></li>
+  <li>Forces CPU to pause current tasks and handle the emergency</li>
+</ul>
+
+</div>
+</div>
+
+<!-- S3-Q3 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q3.</span> Five Sections of a Technical Program Manual <span class="cn-note">（技术手册的五大部分）</span></span>
+</div>
+<div class="card-body">
+
+<div class="key-point">
+<h4>1. Requirements Specification <span class="cn-note">需求规格说明</span></h4>
+<ul class="points">
+  <li>Clear description of what the program must do</li>
+  <li>States aims, purpose, and functional requirements</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>2. Detailed Design <span class="cn-note">详细设计</span></h4>
+<ul class="points">
+  <li>Top-level design expanded into lower levels</li>
+  <li>Includes a <strong>data dictionary</strong> <span class="cn-note">（数据字典）</span></li>
+  <li>Clear description of all functions and processes</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>3. Code Listing <span class="cn-note">代码清单</span></h4>
+<ul class="points">
+  <li>Full code with name, date, description</li>
+  <li>Internal comments to explain key sections</li>
+  <li>Consistent <strong>indentation</strong> <span class="cn-note">（缩进）</span> and whitespace</li>
+  <li>Meaningful variable and function names</li>
+  <li>All variables declared with suitable data types</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>4. Test Strategy <span class="cn-note">测试策略</span></h4>
+<ul class="points">
+  <li>Testing approach: white-box / black-box <span class="cn-note">（白盒/黑盒）</span></li>
+  <li><strong>Stub testing</strong> <span class="cn-note">（桩测试）</span></li>
+  <li>Stand-alone function testing</li>
+  <li>Performance and integration testing</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>5. Completed Test Log <span class="cn-note">完成的测试日志</span></h4>
+<ul class="points">
+  <li>Records actual results of all tests</li>
+  <li>Documents errors found and re-testing details</li>
+  <li>Full test cases, test data, screenshots of outputs</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- S3-Q4 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q4.</span> Functions, Variables &amp; White-Box Testing <span class="cn-note">（函数、变量与白盒测试）</span></span>
+</div>
+<div class="card-body">
+
+<h4>(a) Built-in Functions <span class="cn-note">内置函数</span></h4>
+<p>Java: <code>String.length()</code>, <code>String.trim()</code>, <code>String.substring()</code>, <code>String.contains()</code></p>
+<p>C++: <code>cin</code>, <code>cout</code>, <code>printf()</code>, <code>abs()</code>, <code>sqrt()</code></p>
+
+<h4>(b) User-Defined Functions <span class="cn-note">用户自定义函数</span></h4>
+<ul class="points">
+  <li>Enhance <strong>modularity</strong> <span class="cn-note">（模块化）</span>, <strong>reusability</strong> <span class="cn-note">（可复用性）</span>, <strong>readability</strong> <span class="cn-note">（可读性）</span></li>
+  <li>Meet users' various requirements</li>
+  <li>A discrete operation can be coded inside one function</li>
+  <li><strong>Parameters</strong> <span class="cn-note">（参数）</span> pass variables and constants into the function</li>
+  <li>A function can <strong>return values</strong> <span class="cn-note">（返回值）</span> back to the main program</li>
+  <li>Must have meaningful names</li>
+</ul>
+
+<h4>(c) Variable Types <span class="cn-note">变量类型</span></h4>
+<p>i) <strong>19.85</strong> → <strong>Real / Float</strong> <span class="cn-note">（浮点型/实型）</span></p>
+<p>ii) Customer's first name → <strong>String</strong> <span class="cn-note">（字符串类型）</span></p>
+
+<h4>(d) Local vs Global Variables <span class="cn-note">局部变量 vs 全局变量</span></h4>
+<ul class="points">
+  <li><strong>Global</strong> <span class="cn-note">（全局）</span>: scope across the entire program, accessible by any function</li>
+  <li><strong>Local</strong> <span class="cn-note">（局部）</span>: scope only within the function where declared, only accessible inside that function</li>
+</ul>
+
+<h4>(e) White-Box Testing <span class="cn-note">白盒测试</span></h4>
+<ul class="points">
+  <li>Developer has prior knowledge of program internals</li>
+  <li>Tests <strong>internal code structure, logic, and branches</strong> <span class="cn-note">（测试内部代码结构、逻辑和分支）</span></li>
+  <li>Validates correctness of algorithms and conditions</li>
+  <li>Also called <strong>glass box testing</strong> or <strong>structural testing</strong></li>
+</ul>
+
+</div>
+</div>
+
+<!-- S3-Q5 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q5.</span> Data Protection &amp; Consumer Protection <span class="cn-note">（数据保护与消费者保护）</span></span>
+</div>
+<div class="card-body">
+
+<h4>(a) Data Protection Act Compliance <span class="cn-note">数据保护法合规</span></h4>
+<ul class="points">
+  <li>Process data in compliance with Data Protection Act</li>
+  <li>Respond to customer requests about their data</li>
+  <li><strong>Retain data only as long as necessary</strong> <span class="cn-note">（数据仅在必要时保留）</span></li>
+  <li>Keep data accurate and up to date</li>
+  <li>Make <strong>amendments</strong> <span class="cn-note">（修正）</span> when customers request corrections</li>
+  <li>Use data only for <strong>original purpose</strong> <span class="cn-note">（仅用于原始收集目的）</span></li>
+  <li>Do not transfer data outside <strong>EEA</strong> <span class="cn-note">（欧洲经济区）</span> without equivalent security</li>
+  <li>Store data securely to prevent <strong>unauthorized access</strong> <span class="cn-note">（防止未经授权访问）</span></li>
+  <li>Report data security breaches immediately</li>
+  <li>Respect opt-out from direct marketing</li>
+  <li>Obtain <strong>consent</strong> <span class="cn-note">（同意）</span> before collecting personal data</li>
+</ul>
+
+<h4>(b) Consumer Protection Compliance <span class="cn-note">消费者保护合规</span></h4>
+<ul class="points">
+  <li>Provide full and clear product/contractual information in advance</li>
+  <li>Offer a <strong>statutory 'cooling off' period</strong> <span class="cn-note">（法定冷静期）</span> to cancel the order</li>
+  <li>Send official email confirmation of all purchases</li>
+  <li>Goods must be of <strong>satisfactory quality</strong> and fit for purpose <span class="cn-note">（质量合格且符合用途）</span></li>
+  <li>Consumer entitled to return faulty/unsuitable goods</li>
+  <li>Same legal rights as face-to-face retail transactions</li>
+  <li>All hidden charges must be disclosed upfront</li>
+</ul>
+
+</div>
+</div>
+
+<!-- S3-Q6 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q6.</span> Professional Body Benefits &amp; Job Roles <span class="cn-note">（专业机构的好处与职业角色）</span></span>
+</div>
+<div class="card-body">
+
+<h4>(a) Benefits of a Professional Computing Body</h4>
+
+<table>
+<tr><th>Benefit 好处</th><th>Details</th></tr>
+<tr><td><strong>Knowledge &amp; Best Practice</strong><br><span class="cn-note">知识与最佳实践</span></td><td>Updates on technical developments; online library access; professional advice</td></tr>
+<tr><td><strong>Career Development</strong><br><span class="cn-note">职业发展</span></td><td>Professional qualifications (e.g. BCS); <strong>CPD</strong> <span class="cn-note">（持续专业发展）</span>; job database; training courses &amp; workshops</td></tr>
+<tr><td><strong>Code of Conduct</strong><br><span class="cn-note">行为准则</span></td><td>Professional standards &amp; ethical guidelines; legal advice; <strong>disciplinary procedures</strong> <span class="cn-note">（纪律程序）</span></td></tr>
+<tr><td><strong>Networking</strong><br><span class="cn-note">人脉交流</span></td><td>Local/national events; technical seminars; online community; connect with employers &amp; professionals</td></tr>
+<tr><td><strong>Professional Recognition</strong><br><span class="cn-note">专业认可</span></td><td>Chartered membership status; <strong>indemnity insurance</strong> <span class="cn-note">（职业责任保险）</span>; employer confidence</td></tr>
+</table>
+
+<h4>(b) Job Roles &amp; Professional Bodies</h4>
+<ul class="points">
+  <li><strong>Systems Analyst / Programmer</strong> → <strong>IAP</strong> Institute of Analysts and Programmers <span class="cn-note">（分析师与程序员协会）</span></li>
+  <li><strong>Software Developer</strong> → <strong>BASDA</strong> British Application Software Developers Association <span class="cn-note">（英国应用软件开发者协会）</span></li>
+  <li><strong>Network Engineer</strong> → <strong>IEEE</strong> Institute of Electrical and Electronics Engineers <span class="cn-note">（电气与电子工程师协会）</span></li>
+</ul>
+
+</div>
+</div>
+
+<!-- S3-Q7 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q7.</span> Documentation During Troubleshooting <span class="cn-note">（故障排除中的文档记录）</span></span>
+</div>
+<div class="card-body">
+<p><strong>Importance:</strong> Documentation ensures all steps are recorded, aids in tracking progress, helps teams collaborate, and provides a reference for future issues.</p>
+
+<div class="key-point">
+<h4>Investigation Stage <span class="cn-note">调查阶段</span></h4>
+<ul class="points">
+  <li>Record the <strong>symptoms</strong> <span class="cn-note">（症状描述）</span> of the problem</li>
+  <li>Document what was happening when the issue occurred</li>
+  <li>List all checks performed and their results</li>
+  <li>Record any error messages or codes <span class="cn-note">（记录错误信息/代码）</span></li>
+  <li>Note environmental factors (e.g., recent changes, updates)</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>Solution Stage <span class="cn-note">解决方案阶段</span></h4>
+<ul class="points">
+  <li>Document the chosen solution with step-by-step instructions</li>
+  <li>Record any tools or resources used</li>
+  <li>Note any configuration changes made</li>
+  <li>Include <strong>justification</strong> <span class="cn-note">（理由说明）</span> for the chosen approach</li>
+  <li>Record alternative solutions considered and why they were rejected</li>
+</ul>
+</div>
+
+<div class="key-point">
+<h4>Testing Stage <span class="cn-note">测试阶段</span></h4>
+<ul class="points">
+  <li>Record test cases executed to verify the fix</li>
+  <li>Document test data used and expected vs actual results</li>
+  <li>Include <strong>screenshots</strong> of successful operation</li>
+  <li>Note any <strong>regression testing</strong> <span class="cn-note">（回归测试）</span> performed</li>
+  <li>Confirm no new issues introduced</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- S3-Q8 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">S3-Q8.</span> Computer Running Slowly — 5 Causes &amp; Fixes <span class="cn-note">（电脑运行缓慢—5种原因及解决方法）</span></span>
+</div>
+<div class="card-body">
+
+<table>
+<tr><th>#</th><th>Cause 原因</th><th>Fix 解决方法</th></tr>
+<tr>
+  <td>1</td>
+  <td><strong>Disk fragmentation</strong> <span class="cn-note">（磁盘碎片化）</span><br>Scattered file clusters slow read/write</td>
+  <td>Run full disk <strong>defragmentation</strong> <span class="cn-note">（磁盘碎片整理）</span></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>Swap file too small / fixed size</strong> <span class="cn-note">（交换文件过小/固定大小）</span><br>Insufficient virtual memory</td>
+  <td>Increase swap file size; configure to <strong>dynamic size</strong> <span class="cn-note">（设为动态大小）</span></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>Excessive startup processes</strong> <span class="cn-note">（过多自启动程序）</span><br>Consumes CPU, memory, prolongs boot</td>
+  <td>Disable redundant startup entries</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><strong>Outdated antivirus / malware</strong> <span class="cn-note">（杀毒软件过时/恶意软件）</span></td>
+  <td>Enable auto-updates; run full scan to <strong>quarantine</strong> <span class="cn-note">（隔离）</span> infected files</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><strong>Corrupted system files / faulty updates</strong> <span class="cn-note">（系统文件损坏/更新问题）</span></td>
+  <td>Roll back updates; use <strong>System File Checker</strong> tools; repair corrupted files</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><strong>Overheating CPU/GPU</strong> <span class="cn-note">（CPU/GPU过热）</span><br>Thermal throttling causes lag</td>
+  <td>Clean dust, replace <strong>thermal paste</strong> <span class="cn-note">（导热硅脂）</span>, improve ventilation</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><strong>Too many visual effects</strong> <span class="cn-note">（过多视觉效果）</span></td>
+  <td>Disable unnecessary animations/transparency</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><strong>Slow internet connection</strong> <span class="cn-note">（网络连接缓慢）</span></td>
+  <td>Restart router, check bandwidth, reduce connected devices</td>
+</tr>
+</table>
+
+</div>
+</div>
+
+<!-- =================== MOCK EXAM 2 — SECTION 1 =================== -->
+<h2 id="exam2-s1">Mock Exam 2 — Section 1: Multiple Choice <span class="cn-note">（单选题/多选题）</span></h2>
+
+<!-- Exam2 Q1 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q1.</span> Basic computer hardware components <span class="cn-note">（基本计算机硬件组件）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Which of the following belong to basic computer hardware components?</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Central Processing Unit (CPU)</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Random Access Memory (RAM)</div>
+    <div class="option">C. Operating System → <strong>Software</strong></div>
+    <div class="option correct"><span class="letter">✓ D.</span> Solid State Drive (SSD) <span class="cn-note">（固态硬盘）</span></div>
+  </div>
+  <div class="explanation">
+    CPU, RAM, and SSD are physical <strong>hardware</strong> <span class="cn-note">（硬件）</span>. Operating System is <strong>system software</strong> <span class="cn-note">（系统软件）</span>.
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q2 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q2.</span> System software <span class="cn-note">（系统软件）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Which items are classified as <strong>system software</strong> <span class="cn-note">（系统软件）</span>?</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Windows 11</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Android OS</div>
+    <div class="option">C. Photoshop → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
+    <div class="option correct"><span class="letter">✓ D.</span> Device driver program <span class="cn-note">（设备驱动程序）</span></div>
+  </div>
+  <div class="explanation">
+    Operating systems and device drivers are system software. Photoshop is application software.
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q3 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q3.</span> Network transmission media <span class="cn-note">（网络传输介质）</span></span>
+  <span class="tag tag-answer">Answer: A, B, C</span>
+</div>
+<div class="card-body">
+  <p class="question">Common network transmission media include:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Optical fiber cable <span class="cn-note">（光纤）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Twisted pair wire <span class="cn-note">（双绞线）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Bluetooth wireless signal <span class="cn-note">（蓝牙无线信号）</span></div>
+    <div class="option">D. Mechanical hard disk → Storage, not transmission</div>
+  </div>
+  <div class="explanation">
+    Optical fiber, twisted pair, and wireless signals are <strong>transmission media</strong> <span class="cn-note">（传输介质）</span>. A hard disk is a storage device, not a transmission medium.
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q4 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q4.</span> OOP core features <span class="cn-note">（面向对象编程的核心特性）</span></span>
+  <span class="tag tag-answer">Answer: A, B, C</span>
+</div>
+<div class="card-body">
+  <p class="question">In object-oriented programming, core features include:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Encapsulation <span class="cn-note">（封装）</span> — Hiding internal details</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Inheritance <span class="cn-note">（继承）</span> — Deriving new classes from existing</div>
+    <div class="option correct"><span class="letter">✓ C.</span> Polymorphism <span class="cn-note">（多态）</span> — Many forms of the same interface</div>
+    <div class="option">D. Iteration → Loop logic, not an OOP pillar</div>
+  </div>
+  <div class="explanation">
+    The three pillars of OOP are <strong>Encapsulation, Inheritance, and Polymorphism</strong>. Iteration is a control flow concept.
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q5 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q5.</span> AND gate <span class="cn-note">（与门）</span></span>
+  <span class="tag tag-answer">Answer: A</span>
+</div>
+<div class="card-body">
+  <p class="question">Which logic gate outputs high level only when <strong>all inputs are true</strong>?</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> AND gate — All inputs must be 1 to output 1</div>
+    <div class="option">B. OR gate — Outputs 1 if <em>any</em> input is 1</div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q6 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q6.</span> Valid IPv4 addresses <span class="cn-note">（有效的IPv4地址）</span></span>
+  <span class="tag tag-answer">Answer: A, C, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Valid IP address formats are:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> 192.168.1.10</div>
+    <div class="option">B. 256.30.12.9 → <strong>Invalid:</strong> each octet range is 0–255 <span class="cn-note">（每个八位位组范围0-255）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> 10.0.0.55</div>
+    <div class="option correct"><span class="letter">✓ D.</span> 172.16.0.210</div>
+  </div>
+  <div class="explanation">
+    IPv4 addresses consist of 4 octets <span class="cn-note">（4个八位位组）</span>, each ranging from <strong>0 to 255</strong>. 256 is out of range.
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q7 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q7.</span> Linear data structures <span class="cn-note">（线性数据结构）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Which data structures belong to <strong>linear structure</strong> <span class="cn-note">（线性结构）</span>?</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Linked list <span class="cn-note">（链表）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Stack <span class="cn-note">（栈）</span> — LIFO (Last-In-First-Out)</div>
+    <div class="option">C. Binary tree → <strong>Non-linear</strong> <span class="cn-note">（非线性结构）</span></div>
+    <div class="option correct"><span class="letter">✓ D.</span> Queue <span class="cn-note">（队列）</span> — FIFO (First-In-First-Out)</div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q8 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q8.</span> Pseudocode analysis <span class="cn-note">（伪代码分析）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Analyze the pseudocode: <code>SET sum = 0; FOR i FROM 1 TO 10; sum = sum + i; END FOR; PRINT sum</code></p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Calculates sum of integers from 1 to 10</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Final output is <strong>55</strong></div>
+    <div class="option">C. Loop body executes 9 times → <strong>Wrong!</strong> Executes 10 times</div>
+    <div class="option correct"><span class="letter">✓ D.</span> Variable <code>sum</code> stores cumulative calculation result</div>
+  </div>
+  <div class="explanation">
+    The loop runs 10 times (1 through 10). Sum = 1+2+...+10 = <strong>55</strong>. This is a common <strong>accumulation algorithm</strong> <span class="cn-note">（累加算法）</span>.
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q9 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q9.</span> Wi-Fi connection troubleshooting <span class="cn-note">（Wi-Fi连接故障排除）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">A laptop fails to connect to local Wi-Fi. Possible causes are:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Wrong wireless connection password</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Disabled network adapter <span class="cn-note">（网络适配器被禁用）</span></div>
+    <div class="option">C. Normal router power supply → <strong>Not</strong> a cause of failure</div>
+    <div class="option correct"><span class="letter">✓ D.</span> Overdistance between device and router <span class="cn-note">（设备与路由器距离过远）</span></div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q10 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q10.</span> Computing ethics violations <span class="cn-note">（违反计算机职业道德）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Which behaviors <strong>violate</strong> computing professional ethics <span class="cn-note">（违反职业道德）</span>?</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Unauthorized access to others' private data <span class="cn-note">（未经授权访问他人隐私数据）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Copy commercial software without purchasing license <span class="cn-note">（未购买许可复制商业软件）</span></div>
+    <div class="option">C. Report system vulnerabilities → <strong>Good practice!</strong> <span class="cn-note">（正确行为！）</span></div>
+    <div class="option correct"><span class="letter">✓ D.</span> Spread false information and malicious programs <span class="cn-note">（传播虚假信息和恶意程序）</span></div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q11 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q11.</span> System crash troubleshooting <span class="cn-note">（系统崩溃故障排除）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Effective troubleshooting methods for computer system crash include:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Force restart the device</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Check overheating and hardware loose connection</div>
+    <div class="option">C. Randomly delete system core files → <strong>Dangerous!</strong></div>
+    <div class="option correct"><span class="letter">✓ D.</span> Scan and clean malicious software <span class="cn-note">（扫描并清除恶意软件）</span></div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q12 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q12.</span> Data protection ethics <span class="cn-note">（数据保护道德）</span></span>
+  <span class="tag tag-answer">Answer: A, C</span>
+</div>
+<div class="card-body">
+  <p class="question">Which statements comply with computing data protection ethics?</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Keep confidential business information undisclosed</div>
+    <div class="option">B. Share client personal information without permission → <strong>Unethical</strong></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Back up important data regularly to avoid loss <span class="cn-note">（定期备份重要数据）</span></div>
+    <div class="option">D. Modify others' stored data arbitrarily → <strong>Unethical</strong></div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q13 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q13.</span> Slow network causes <span class="cn-note">（网络速度慢的原因）</span></span>
+  <span class="tag tag-answer">Answer: A, B, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Factors leading to slow network running speed include:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Excessive concurrent access of network devices</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Damaged network cable interface</div>
+    <div class="option">C. Sufficient router working memory → <strong>Does not cause slowness</strong></div>
+    <div class="option correct"><span class="letter">✓ D.</span> Background large file downloading occupation</div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q14 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q14.</span> Professional obligations <span class="cn-note">（专业义务）</span></span>
+  <span class="tag tag-answer">Answer: A, C, D</span>
+</div>
+<div class="card-body">
+  <p class="question">Professional obligations of computer practitioners include:</p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Guarantee software operation safety and stability</div>
+    <div class="option">B. Conceal known program defects → <strong>Violation!</strong> <span class="cn-note">（违规！）</span></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Abide by relevant network laws and regulations</div>
+    <div class="option correct"><span class="letter">✓ D.</span> Respect intellectual property rights <span class="cn-note">（尊重知识产权）</span></div>
+  </div>
+</div>
+</div>
+
+<!-- Exam2 Q15 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q15.</span> Conditional branch pseudocode <span class="cn-note">（条件分支伪代码）</span></span>
+  <span class="tag tag-answer">Answer: A, C</span>
+</div>
+<div class="card-body">
+  <p class="question"><code>SET num = 18; IF num > 20 THEN PRINT "Large" ELSE IF num > 10 THEN PRINT "Medium" ELSE PRINT "Small"</code></p>
+  <div class="options">
+    <div class="option correct"><span class="letter">✓ A.</span> Output is "Medium" (18 > 10 is true)</div>
+    <div class="option">B. Variable value cannot be modified → Can be changed</div>
+    <div class="option correct"><span class="letter">✓ C.</span> Code uses <strong>branch/selection structure</strong> <span class="cn-note">（分支/选择结构）</span></div>
+    <div class="option">D. num > 20 is satisfied → <strong>False:</strong> 18 is not > 20</div>
+  </div>
+</div>
+</div>
+
+<!-- =================== MOCK EXAM 2 — SECTION 2 =================== -->
+<h2 id="exam2-s2">Mock Exam 2 — Section 2: Troubleshooting &amp; Ethics <span class="cn-note">（故障排除与职业道德）</span></h2>
+
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q1.</span> Troubleshoot unbootable computer <span class="cn-note">（无法启动的电脑故障排除）</span></span>
+</div>
+<div class="card-body">
+<h4>4 Steps to Troubleshoot 四步排查:</h4>
+<ol class="points">
+  <li><strong>Check power cable connection and power switch status</strong> — confirm normal power supply <span class="cn-note">（检查电源线连接和电源开关状态）</span></li>
+  <li><strong>Observe indicator lights and fan operation</strong> — judge internal hardware power-on condition <span class="cn-note">（观察指示灯和风扇运转，判断硬件通电状态）</span></li>
+  <li><strong>Remove external redundant peripherals</strong> — exclude equipment compatibility interference <span class="cn-note">（移除多余外设，排除兼容性干扰）</span></li>
+  <li><strong>Check loose connection of memory stick and hard disk</strong> — reinstall hardware accessories properly <span class="cn-note">（检查内存条和硬盘连接是否松动，重新安装硬件）</span></li>
+</ol>
+<p class="cn-note">排查逻辑：从电源、外设到内部硬件层层递进，定位并排除启动障碍。</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q2.</span> Office network use ethical norms <span class="cn-note">（办公网络使用道德规范）</span></span>
+</div>
+<div class="card-body">
+<h4>3 Ethical Norms 三项道德规范:</h4>
+<ol class="points">
+  <li><strong>Do not access illegal websites or spread harmful content</strong> <span class="cn-note">（不访问非法网站或传播有害内容）</span></li>
+  <li><strong>Comply with software copyright rules</strong> — refuse to copy/use pirated commercial software <span class="cn-note">（遵守软件版权规定，拒绝复制使用盗版商业软件）</span></li>
+  <li><strong>Protect internal enterprise data</strong> — never leak confidential documents and employee private information <span class="cn-note">（保护企业内部数据，绝不泄露机密文件和员工隐私信息）</span></li>
+</ol>
+</div>
+</div>
+
+<!-- =================== MOCK EXAM 2 — SECTION 3 =================== -->
+<h2 id="exam2-s3">Mock Exam 2 — Section 3: Short-Answer Questions <span class="cn-note">（简答题）</span></h2>
+
+<!-- E2-S3-Q1 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q1.</span> RAM vs ROM <span class="cn-note">（RAM与ROM的区别）</span></span>
+</div>
+<div class="card-body">
+<table>
+<tr><th>RAM</th><th>ROM</th></tr>
+<tr>
+  <td><strong>Volatile</strong> <span class="cn-note">（易失性）</span></td>
+  <td><strong>Non-volatile</strong> <span class="cn-note">（非易失性）</span></td>
+</tr>
+<tr>
+  <td>Data lost when power is off</td>
+  <td>Data retained without electricity</td>
+</tr>
+<tr>
+  <td>Used for <strong>real-time program running</strong> <span class="cn-note">（运行中的程序）</span></td>
+  <td>Stores <strong>basic startup programs</strong> and fixed system programs <span class="cn-note">（存储基本启动程序）</span></td>
+</tr>
+<tr>
+  <td>Read/Write</td>
+  <td>Primarily Read-Only</td>
+</tr>
+</table>
+</div>
+</div>
+
+<!-- E2-S3-Q2 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q2.</span> Wired network troubleshooting <span class="cn-note">（有线网络故障排查）</span></span>
+</div>
+<div class="card-body">
+<ol class="points">
+  <li><strong>Check if network cable is plugged tightly</strong> and if the interface has damage <span class="cn-note">（检查网线是否插紧、接口是否损坏）</span></li>
+  <li><strong>Verify local network adapter working status</strong>; restart adapter to reset network connection <span class="cn-note">（检查网卡状态，重启适配器重置连接）</span></li>
+</ol>
+</div>
+</div>
+
+<!-- E2-S3-Q3 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q3.</span> Firewall functions <span class="cn-note">（防火墙功能）</span></span>
+</div>
+<div class="card-body">
+<ol class="points">
+  <li><strong>Filter abnormal external access requests</strong> to block malicious invasion <span class="cn-note">（过滤异常外部访问请求，阻止恶意入侵）</span></li>
+  <li><strong>Monitor internal data flow</strong> and intercept dangerous data packets to protect network safety <span class="cn-note">（监控内部数据流，拦截危险数据包保护网络安全）</span></li>
+</ol>
+</div>
+</div>
+
+<!-- E2-S3-Q4 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q4.</span> Stack data structure <span class="cn-note">（栈数据结构）</span></span>
+</div>
+<div class="card-body">
+<p><strong>Principle:</strong> Stack follows <strong>LIFO</strong> <span class="cn-note">（后进先出 Last-In-First-Out）</span> rule. New data is pushed onto the top; only the top element can be popped (removed).</p>
+<p><strong>Applications:</strong></p>
+<ul class="points">
+  <li>Program function calls (call stack)</li>
+  <li>Arithmetic expression calculation <span class="cn-note">（算术表达式计算）</span></li>
+  <li>Browser page back/forward navigation <span class="cn-note">（浏览器页面回退）</span></li>
+  <li>Undo operations in software</li>
+</ul>
+</div>
+</div>
+
+<!-- E2-S3-Q5 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q5.</span> Computing ethics violations &amp; solutions <span class="cn-note">（计算伦理违规及解决方案）</span></span>
+</div>
+<div class="card-body">
+<p><strong>Violation 1:</strong> Steal others' digital data without permission <span class="cn-note">（未经允许窃取他人数字数据）</span><br>
+→ <strong>Correct:</strong> Obtain authorization before accessing relevant information</p>
+<p><strong>Violation 2:</strong> Forge and spread false digital content <span class="cn-note">（伪造并传播虚假数字内容）</span><br>
+→ <strong>Correct:</strong> Publish only authentic and legal network information</p>
+</div>
+</div>
+
+<!-- E2-S3-Q6 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q6.</span> Wired vs Wireless networks <span class="cn-note">（有线与无线网络对比）</span></span>
+</div>
+<div class="card-body">
+<table>
+<tr><th>Wired 有线</th><th>Wireless 无线</th></tr>
+<tr>
+  <td>Stable speed, low delay</td>
+  <td>No wiring limitation, supports mobility</td>
+</tr>
+<tr>
+  <td>Suitable for fixed office hosts and servers</td>
+  <td>Fit for laptops and mobile terminals</td>
+</tr>
+<tr>
+  <td>More secure physically</td>
+  <td>Convenient for portable devices</td>
+</tr>
+<tr>
+  <td>Higher bandwidth typically</td>
+  <td>Subject to interference <span class="cn-note">（易受干扰）</span></td>
+</tr>
+</table>
+</div>
+</div>
+
+<!-- E2-S3-Q7 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q7.</span> Sorting pseudocode — Bubble Sort <span class="cn-note">（排序伪代码—冒泡排序）</span></span>
+</div>
+<div class="card-body">
+<p><strong>Core Logic:</strong> Uses <strong>double nested loops</strong> <span class="cn-note">（双重嵌套循环）</span> to traverse array elements. Compares two elements pairwise; swaps their positions if the former is larger than the latter.</p>
+<p><strong>Function:</strong> Implements <strong>ascending order sorting</strong> <span class="cn-note">（升序排序）</span> (Bubble Sort algorithm).</p>
+<p class="cn-note">这是冒泡排序的基本实现：外层循环控制轮数，内层循环进行相邻元素的比较和交换。</p>
+</div>
+</div>
+
+<!-- E2-S3-Q8 -->
+<div class="card">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span><span class="qnum">Q8.</span> Computer running slowly — 5 causes &amp; fixes (Same as Exam 1 Q8)</span>
+</div>
+<div class="card-body">
+<table>
+<tr><th>#</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>1</td><td>Disk fragmentation <span class="cn-note">（磁盘碎片化）</span></td><td>Run full defragmentation</td></tr>
+<tr><td>2</td><td>Swap file too small / fixed size</td><td>Increase / set dynamic swap file size</td></tr>
+<tr><td>3</td><td>Excessive startup processes</td><td>Disable redundant startup entries</td></tr>
+<tr><td>4</td><td>Outdated antivirus / malware intrusion</td><td>Update and run full system scan</td></tr>
+<tr><td>5</td><td>Corrupted system files / faulty updates</td><td>Roll back updates; use System File Checker</td></tr>
+<tr><td>6</td><td>Overheating CPU/GPU <span class="cn-note">（过热）</span></td><td>Clean dust, replace thermal paste, improve ventilation</td></tr>
+<tr><td>7</td><td>Too many visual effects</td><td>Disable unnecessary animations/transparency</td></tr>
+<tr><td>8</td><td>Slow internet connection</td><td>Restart router, check bandwidth</td></tr>
+</table>
+</div>
+</div>
+
+<!-- =================== EXTRA SECTION 2 =================== -->
+<h2 id="extra-s2">Extra Practice: Section 2 Debugging Question <span class="cn-note">（补充练习：程序调试）</span></h2>
+
+<div class="card open">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span>Debugging an Average Calculator (Similar to Mock Exam 1 Section 2) <span class="cn-note">（调试平均值计算器）</span></span>
+  <span class="tag tag-type">15 marks</span>
+</div>
+<div class="card-body">
+
+<h3>Scenario</h3>
+<p>A small program accepts whole numbers, terminates at <strong>1000</strong>. Valid inputs: <strong>0–12</strong>; out-of-range values trigger an error. It displays the average of valid numbers.</p>
+
+<h3>Design Provided:</h3>
+<pre><code>1  set total and counter to 0
+2  get value
+3  loop while value not equal to 1000
+4    if value < 0 or value > 12 then
+5      display 'value must be in the range 0 to 12'
+6    endif
+7    add 1 to counter
+8    add value to total
+9    get value
+10 loopend
+11 if counter = 0 then
+12   set average to 0
+13 else
+14   set average to total / counter
+15 endif
+16 Display average</code></pre>
+
+<h3>Test Log Results:</h3>
+<table>
+<tr><th>Test Case</th><th>Data</th><th>Expected</th><th>Actual</th></tr>
+<tr><td>Only terminating value</td><td>1000</td><td>Average = 0</td><td>As expected ✓</td></tr>
+<tr><td>5 valid values</td><td>6,5,4,5,5,1000</td><td>Average = 5</td><td>As expected ✓</td></tr>
+<tr><td>Mix valid + invalid</td><td>4,6,-5,1000</td><td>Error for -5<br>Average = 5</td><td style="color:var(--wrong)">Error for -5<br>Average = 1.6 ✗</td></tr>
+<tr><td>Only values > 10</td><td>16,14,1000</td><td>Errors + Average = 0</td><td style="color:var(--wrong)">Errors + Average = 15 ✗</td></tr>
+</table>
+
+<div class="answer-box">
+<div class="label">(a) Debugging Steps (11 marks)</div>
+
+<h4>Where errors may be introduced (SDLC):</h4>
+<ul class="points">
+  <li><strong>Design phase</strong> — logic errors in the design</li>
+  <li><strong>Coding phase</strong> — implementation errors</li>
+  <li><strong>Test phase</strong> — test plans, test cases, testing errors</li>
+</ul>
+
+<h4>Troubleshooting Steps:</h4>
+<ol class="points">
+  <li><strong>Verify design matches requirements</strong> <span class="cn-note">（验证设计与需求匹配）</span></li>
+  <li><strong>Verify source code matches design logic</strong> <span class="cn-note">（验证代码与设计逻辑一致）</span></li>
+  <li><strong>Verify testing plan fully covers requirements</strong> <span class="cn-note">（验证测试计划完整覆盖需求）</span></li>
+  <li><strong>Check testing process for manual errors</strong>; redo if found <span class="cn-note">（检查测试过程中的人为错误）</span></li>
+</ol>
+
+<h4>Bug Found:</h4>
+<p>The error message is correctly displayed for invalid values, BUT <strong>counter and total are still incremented</strong> <span class="cn-note">（计数器和总和仍然被增加）</span> for those invalid values, causing incorrect averages.</p>
+
+<h4>Fix:</h4>
+<p>Move lines 7–8 (<code>add 1 to counter; add value to total</code>) into an <code>else</code> block:</p>
+<pre><code>if value < 0 or value > 12 then
+    display 'value must be in the range 0 to 12'
+else
+    add 1 to counter
+    add value to total
+endif</code></pre>
+</div>
+
+<div class="answer-box">
+<div class="label">(b) Legislation (4 marks)</div>
+<p><strong class="legislation">Copyright, Designs and Patents Act</strong> <span class="cn-note">（版权、设计和专利法）</span></p>
+<ul class="points">
+  <li><strong>Copyright</strong> <span class="cn-note">（版权）</span>: Requires creator's permission to copy; valid for fixed term; protects original work automatically</li>
+  <li><strong>Patent</strong> <span class="cn-note">（专利）</span>: Creator applies for patent; valid fixed term; involves costs; grants exclusive rights; can be sold or licensed; protects functional inventions</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- =================== KEY VOCABULARY =================== -->
+<h2 id="vocab">Key Vocabulary 核心词汇表</h2>
+
+<div class="card open">
+<div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
+  <span>Essential Terms for the Exam <span class="cn-note">（考试核心术语）</span></span>
+</div>
+<div class="card-body">
+<table>
+<tr><th>English</th><th>中文</th><th>Notes</th></tr>
+<tr><td>Volatile memory</td><td>易失性存储器</td><td>Data lost when power off (e.g. RAM)</td></tr>
+<tr><td>Non-volatile memory</td><td>非易失性存储器</td><td>Data retained without power (e.g. ROM, SSD)</td></tr>
+<tr><td>EEPROM</td><td>电可擦除可编程只读存储器</td><td>Firmware storage, electrically erasable</td></tr>
+<tr><td>Firmware</td><td>固件</td><td>Permanent software programmed into ROM</td></tr>
+<tr><td>Cache</td><td>高速缓冲存储器</td><td>High-speed CPU buffer (SRAM)</td></tr>
+<tr><td>BIOS</td><td>基本输入输出系统</td><td>Boot firmware stored in ROM/EEPROM</td></tr>
+<tr><td>Address bus</td><td>地址总线</td><td>Uni-directional; carries memory addresses</td></tr>
+<tr><td>Data bus</td><td>数据总线</td><td>Bi-directional; carries actual data</td></tr>
+<tr><td>Control bus</td><td>控制总线</td><td>Carries control/timing signals</td></tr>
+<tr><td>NMI (Non-Maskable Interrupt)</td><td>不可屏蔽中断</td><td>Cannot be ignored; hardware emergencies</td></tr>
+<tr><td>Utility software</td><td>实用工具软件</td><td>Antivirus, defragmenter, backup tools</td></tr>
+<tr><td>Defragmentation</td><td>磁盘碎片整理</td><td>Reorganizes scattered file clusters</td></tr>
+<tr><td>Swap file / Virtual memory</td><td>交换文件/虚拟内存</td><td>Disk space used as extra RAM</td></tr>
+<tr><td>Archive attribute</td><td>存档属性</td><td>Cleared after backup; set on modification</td></tr>
+<tr><td>AUP (Acceptable Use Policy)</td><td>可接受使用政策</td><td>Rules for workplace computer use</td></tr>
+<tr><td>Code of conduct</td><td>行为准则</td><td>Professional ethical standards</td></tr>
+<tr><td>Copyright</td><td>版权</td><td>Protects creative works automatically</td></tr>
+<tr><td>Patent</td><td>专利</td><td>Protects functional inventions; requires application</td></tr>
+<tr><td>Intellectual property</td><td>知识产权</td><td>Legal rights over creations (code, designs)</td></tr>
+<tr><td>Proprietary software</td><td>专有软件</td><td>Owned by a company; requires license</td></tr>
+<tr><td>Data Protection Act</td><td>数据保护法</td><td>UK law governing personal data handling</td></tr>
+<tr><td>Consumer protection</td><td>消费者保护</td><td>Legal rights of consumers</td></tr>
+<tr><td>Cooling off period</td><td>冷静期</td><td>Statutory period to cancel an order</td></tr>
+<tr><td>EEA</td><td>欧洲经济区</td><td>European Economic Area (data transfer rules)</td></tr>
+<tr><td>Sequence</td><td>顺序</td><td>Executing instructions in order</td></tr>
+<tr><td>Selection</td><td>选择</td><td>Decision-making (if/else, switch)</td></tr>
+<tr><td>Iteration</td><td>迭代</td><td>Looping (for, while, do-while)</td></tr>
+<tr><td>Encapsulation</td><td>封装</td><td>Hiding internal details (OOP)</td></tr>
+<tr><td>Inheritance</td><td>继承</td><td>Deriving classes from existing ones (OOP)</td></tr>
+<tr><td>Polymorphism</td><td>多态</td><td>Many forms of the same interface (OOP)</td></tr>
+<tr><td>White-box testing</td><td>白盒测试</td><td>Testing with knowledge of internal code</td></tr>
+<tr><td>Black-box testing</td><td>黑盒测试</td><td>Testing without internal knowledge</td></tr>
+<tr><td>Stub testing</td><td>桩测试</td><td>Testing with incomplete modules replaced</td></tr>
+<tr><td>Regression testing</td><td>回归测试</td><td>Re-testing after fixes to ensure no new bugs</td></tr>
+<tr><td>Debug</td><td>调试</td><td>Find and fix errors in code</td></tr>
+<tr><td>Pseudocode</td><td>伪代码</td><td>Informal description of algorithm logic</td></tr>
+<tr><td>Stack</td><td>栈</td><td>LIFO data structure (Last-In-First-Out)</td></tr>
+<tr><td>Queue</td><td>队列</td><td>FIFO data structure (First-In-First-Out)</td></tr>
+<tr><td>Linked list</td><td>链表</td><td>Linear collection of nodes with pointers</td></tr>
+<tr><td>Binary tree</td><td>二叉树</td><td>Non-linear hierarchical data structure</td></tr>
+<tr><td>Bubble sort</td><td>冒泡排序</td><td>Simple sorting by repeated swapping</td></tr>
+<tr><td>Firewall</td><td>防火墙</td><td>Network security barrier filtering traffic</td></tr>
+<tr><td>Malware</td><td>恶意软件</td><td>Malicious software (virus, trojan, etc.)</td></tr>
+<tr><td>Quarantine</td><td>隔离</td><td>Isolate infected files to prevent spread</td></tr>
+<tr><td>Thermal throttling</td><td>热降频/过热降速</td><td>CPU/GPU slows down to reduce heat</td></tr>
+<tr><td>Thermal paste</td><td>导热硅脂</td><td>Conducts heat between CPU and heatsink</td></tr>
+<tr><td>IP address / IPv4</td><td>IP地址</td><td>4 octets, each 0–255</td></tr>
+<tr><td>Network adapter</td><td>网络适配器/网卡</td><td>Hardware for network connectivity</td></tr>
+<tr><td>Data dictionary</td><td>数据字典</td><td>Describes data structures in a program</td></tr>
+<tr><td>CPD</td><td>持续专业发展</td><td>Continuing Professional Development</td></tr>
+<tr><td>BCS</td><td>英国特许信息技术学会</td><td>Chartered Institute for IT (UK)</td></tr>
+<tr><td>IET</td><td>工程技术学会</td><td>Institution of Engineering and Technology</td></tr>
+<tr><td>IEEE</td><td>电气与电子工程师协会</td><td>Professional association for engineers</td></tr>
+</table>
+</div>
+</div>
+
+<p style="text-align:center;margin:40px 0;color:var(--text-secondary);font-size:0.9em;">
+  — End of GU1 Exam Review Summary 考前复习汇总完 —
+</p>
+
+</div>
+
+<script>
+(function(){
+  var saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  updateToggle(saved || 'dark');
+})();
+
+function toggleTheme(){
+  var html = document.documentElement;
+  var current = html.getAttribute('data-theme') || 'dark';
+  var next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  updateToggle(next);
+}
+
+function updateToggle(theme){
+  var btn = document.getElementById('theme-toggle');
+  if(theme === 'light'){
+    btn.innerHTML = '<span class="icon">🌙</span> Dark Mode 暗色模式';
+  } else {
+    btn.innerHTML = '<span class="icon">☀️</span> Light Mode 浅色模式';
+  }
+}
+</script>
+
+</body>
+</html>

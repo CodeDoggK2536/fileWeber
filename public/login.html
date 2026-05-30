@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyWeb - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>StudyWeb</h1>
+            <p class="subtitle">Learning Material Server</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Enter password" required autofocus>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <p class="error-msg" id="errorMsg"></p>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.textContent = '';
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = '/';
+                } else {
+                    errorMsg.textContent = 'Wrong password';
+                    document.getElementById('password').value = '';
+                }
+            } catch (err) {
+                errorMsg.textContent = 'Connection error';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Tutoring For Outcome 2 — Knowledge Summary &amp; Task Guide</title>
+<style>
+  /* ===== CSS Variables / Themes ===== */
+  :root {
+    --bg: #f6f8fb;
+    --bg-card: #ffffff;
+    --bg-code: #eef5ff;
+    --bg-table-h: #eaf2ff;
+    --text: #1f2937;
+    --text-muted: #64748b;
+    --text-code: #1d4ed8;
+    --border: #dbe3ea;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --shadow: 0 2px 8px rgba(15,23,42,0.08);
+    --toggle-bg: #eaf2ff;
+    --badge-bg: #dbeafe;
+    --badge-text: #1d4ed8;
+    --highlight: #fff7ed;
+  }
+  [data-theme="dark"] {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-code: #1c2333;
+    --bg-table-h: #21262d;
+    --text: #c9d1d9;
+    --text-muted: #8b949e;
+    --text-code: #ff7b72;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent-soft: #1a2332;
+    --shadow: 0 2px 12px rgba(0,0,0,0.5);
+    --toggle-bg: #d2991d;
+    --badge-bg: #1a2e4a;
+    --badge-text: #79c0ff;
+    --highlight: #2e2818;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .container { max-width: 1050px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  /* ===== Floating Theme Toggle ===== */
+  .theme-toggle {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 9999;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--toggle-bg);
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .theme-toggle:hover { transform: scale(1.1); }
+  .theme-toggle:active { transform: scale(0.95); }
+
+  /* ===== Typography ===== */
+  h1 {
+    font-size: 2rem;
+    color: var(--text);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin: 32px 0 14px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin: 20px 0 8px;
+    color: var(--accent);
+  }
+
+  .subtitle { color: var(--text-muted); margin-bottom: 28px; }
+
+  /* ===== Cards ===== */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    transition: background 0.3s, border 0.3s;
+  }
+  .card ul, .card ol { padding-left: 22px; }
+  .card li { margin-bottom: 5px; }
+
+  /* ===== Badge ===== */
+  .badge {
+    display: inline-block;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-right: 6px;
+  }
+
+  /* ===== Code Blocks ===== */
+  pre {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    transition: background 0.3s;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  code {
+    background: var(--bg-code);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    font-size: 0.88em;
+    color: var(--text-code);
+  }
+  pre code { background: none; padding: 0; color: var(--text); }
+
+  /* ===== Expected Output ===== */
+  .expected-output {
+    margin: 14px 0 6px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .expected-output summary {
+    cursor: pointer;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    user-select: none;
+    transition: background 0.3s;
+  }
+  .expected-output summary:hover { opacity: 0.85; }
+  .expected-output .out-content {
+    padding: 6px 12px 12px;
+    overflow-x: auto;
+  }
+  .expected-output table {
+    display: table;
+    width: 100%;
+    font-size: 0.82rem;
+    margin: 0;
+  }
+  .expected-output th { font-size: 0.78rem; }
+  .no-output {
+    padding: 10px 16px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.85rem;
+  }
+
+  /* ===== Tables ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.88rem;
+    overflow-x: auto;
+    display: block;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: var(--bg-table-h);
+    font-weight: 700;
+  }
+
+  /* ===== Highlight ===== */
+   .note {
+    background: var(--highlight);
+    border-left: 4px solid #d97706;
+    padding: 10px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+
+  /* ===== Grid ===== */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ===== Assessment Criteria ===== */
+  .criteria th:first-child { width: 180px; }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 40px;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeBtn" title="Toggle dark/light mode">&#9788;</button>
+
+<div class="container">
+
+<h1>&#128218; SQL Tutoring For Outcome 2</h1>
+<p class="subtitle">Complete Knowledge Summary &amp; Task Breakdown</p>
+
+<!-- ==================== KNOWLEDGE POINTS ==================== -->
+<h2>&#127891; Knowledge &amp; Skills</h2>
+<div class="card">
+<ul>
+  <li><strong>Using SQL to create queries</strong> (查询) to meet user requirements</li>
+  <li><strong>Extracting</strong> (提取) data records to meet user requirements</li>
+  <li>Establishing <strong>relationships</strong> (表关系) between multiple tables</li>
+  <li>Sorting, updating and deleting data records as per user requirements</li>
+  <li>Extracting columns and rows as per user requirements</li>
+  <li>Using <strong>calculations</strong> (计算) to meet user requirements</li>
+  <li>Applying functions as per user requirements</li>
+  <li><strong>Formatting column headings</strong> (格式化列标题) to meet user requirements</li>
+</ul>
+</div>
+
+<!-- ==================== ASSESSMENT INFO ==================== -->
+<h2>&#128203; Assessment Information</h2>
+<div class="card">
+<div class="grid-2">
+  <div>
+    <h3>Grading Criteria</h3>
+    <table class="criteria">
+      <tr><th>Result</th><th>Points Satisfactory</th></tr>
+      <tr><td><strong>S</strong></td><td>All 12 points</td></tr>
+      <tr><td><strong>Redo</strong></td><td>5 – 12 points</td></tr>
+      <tr><td><strong>Reassessment</strong></td><td>0 – 4 points</td></tr>
+      <tr><td><strong>Retake</strong></td><td>Absent or plagiarism (抄袭)</td></tr>
+    </table>
+  </div>
+  <div>
+    <h3>Submission Requirements</h3>
+    <ol>
+      <li>Completed checklist (检查清单) (provided by tutor)</li>
+      <li>Signed &amp; dated printouts of <strong>command files</strong> containing SQL &amp; SQL*Plus commands</li>
+      <li>Signed &amp; dated printouts of <strong>spool</strong> (输出缓存) files containing execution results</li>
+      <li>Include comments in command files: full name, learner number, date of creation</li>
+      <li>Include <code>ECHO ON</code> SQL*Plus command to display commands as they are executed</li>
+    </ol>
+  </div>
+</div>
+
+<div class="note">
+  <strong>&#9888; Key Notes:</strong> Each report consists of <em>only one</em> SQL SELECT command. Where calculations are required, demonstrate use of <strong>alternative column headings</strong>. <strong>Spool</strong> (输出缓存) to a file for subsequent printing.
+</div>
+</div>
+
+<!-- ==================== DATABASE SCHEMA ==================== -->
+<h2>&#128451; Database Schema Reference</h2>
+<div class="card">
+<p>The tasks use an Oracle-style HR database with the following tables:</p>
+<ul>
+  <li><code>EMPLOYEES</code> — employee_id, first_name, last_name, email, phone_number, hire_date, job_id, salary, manager_id, department_id</li>
+  <li><code>DEPARTMENTS</code> — department_id, department_name, manager_id, location_id</li>
+  <li><code>LOCATIONS</code> — location_id, street_address, city, country_id</li>
+  <li><code>JOBS</code> — job_id, job_title</li>
+  <li><code>JOB_HISTORY</code> — employee_id, start_date, end_date, job_id, department_id</li>
+</ul>
+<p>Also referenced: <code>VET</code> / <code>MEDICATION</code> tables (Pet_Id, Vet_Id, Visit_Date, Basic_cost, Symptom, Treatment, Medicine, Seq_Number, Cost).</p>
+</div>
+
+<!-- ==================== TASK BY TASK ==================== -->
+<h2>&#128221; Task Breakdown (12 Tasks)</h2>
+
+<!-- TASK 1 -->
+<div class="card">
+  <h3><span class="badge">Task 1</span> Employee &amp; Department Details</h3>
+  <p><strong>Requirement:</strong> Display the full name of the employee together with the name, manager id and location id of the department. Sort on employee's lastname and department's name.</p>
+  <p><strong>Concepts:</strong> <code>INNER JOIN</code>, <code>ORDER BY</code></p>
+  <pre><code>SELECT first_name, last_name, department_name, manager_id, location_id
+FROM employees, departments
+WHERE employees.department_id = department.department_id
+ORDER BY last_name, department_name;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>FIRST_NAME</th><th>LAST_NAME</th><th>DEPARTMENT_NAME</th><th>MANAGER_ID</th><th>LOCATION_ID</th></tr></thead><tbody>
+      <tr><td>William</td><td>Smith</td><td>Sales</td><td>148</td><td>2500</td></tr>
+      <tr><td>Lindsey</td><td>Smith</td><td>Sales</td><td>146</td><td>2500</td></tr>
+      <tr><td>Stephen</td><td>Stiles</td><td>Shipping</td><td>123</td><td>1500</td></tr>
+      <tr><td colspan="5"><em>... (18 rows total)</em></td></tr>
+      <tr><td>Matthew</td><td>Weiss</td><td>Shipping</td><td>100</td><td>1500</td></tr>
+      <tr><td>Jennifer</td><td>Whalen</td><td>Administration</td><td>101</td><td>1700</td></tr>
+      <tr><td>Eleni</td><td>Zlotkey</td><td>Sales</td><td>100</td><td>2500</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Sorted by last_name, department_name — 18 rows of employee-department pairs.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 2 -->
+<div class="card">
+  <h3><span class="badge">Task 2</span> Salary Range</h3>
+  <p><strong>Requirement:</strong> Show employees whose salary is between 2999 and 5001 <strong>inclusive</strong> (含边界). Display employee id, last name, email, phone number and salary. Sort by salary highest first <strong>descending</strong> (降序).</p>
+  <p><strong>Concepts:</strong> <code>BETWEEN...AND</code>, <code>ORDER BY ... DESC</code>, column <strong>alias</strong> (别名)</p>
+  <pre><code>SELECT last_name "name", email, phone_number, salary
+FROM employees
+WHERE salary BETWEEN 2999 AND 5001
+ORDER BY salary DESC;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>name</th><th>EMAIL</th><th>PHONE_NUMBER</th><th>SALARY</th></tr></thead><tbody>
+      <tr><td>Sarchand</td><td>NSARCHAN</td><td>650.509.1876</td><td>4200</td></tr>
+      <tr><td>Bull</td><td>ABULL</td><td>650.509.2876</td><td>4100</td></tr>
+      <tr><td>Bell</td><td>SBELL</td><td>650.501.2876</td><td>4000</td></tr>
+      <tr><td colspan="4"><em>... (11 rows total)</em></td></tr>
+      <tr><td>Dellinger</td><td>JDELLING</td><td>650.509.3876</td><td>3400</td></tr>
+      <tr><td>Bissot</td><td>LBISSOT</td><td>650.124.5234</td><td>3300</td></tr>
+      <tr><td>Feeney</td><td>KFEENEY</td><td>650.507.9822</td><td>3000</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Salary 2999–5001 inclusive, sorted DESC, column aliased "name".</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 3 -->
+<div class="card">
+  <h3><span class="badge">Task 3</span> Department Count</h3>
+  <p><strong>Requirement:</strong> List different departments with a count of employees. Ignore departments with only one employee. List highest occurrences first.</p>
+  <p><strong>Concepts:</strong> <code>GROUP BY</code>, <code>COUNT()</code>, <code>HAVING</code>, <code>ORDER BY ... DESC</code></p>
+  <pre><code>SELECT department_id, COUNT(*) "total"
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 1
+ORDER BY COUNT(*) DESC;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>DEPARTMENT_ID</th><th>total</th></tr></thead><tbody>
+      <tr><td>50</td><td>45</td></tr>
+      <tr><td>80</td><td>34</td></tr>
+      <tr><td>100</td><td>6</td></tr>
+      <tr><td colspan="2"><em>... (11 rows total)</em></td></tr>
+      <tr><td>40</td><td>2</td></tr>
+      <tr><td>70</td><td>2</td></tr>
+      <tr><td>10</td><td>2</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">COUNT() > 1, sorted by occurrences descending.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 4 -->
+<div class="card">
+  <h3><span class="badge">Task 4</span> Total Salary by Job</h3>
+  <p><strong>Requirement:</strong> What is the total salary bill for the different job ids? Use <code>SUM()</code> and <code>GROUP BY</code>.</p>
+  <p><strong>Concepts:</strong> <code>SUM()</code>, <code>GROUP BY</code>, column alias</p>
+  <pre><code>SELECT job_id, SUM(salary) "total salary"
+FROM employees
+GROUP BY job_id;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output <em>(reconstructed; original as image)</em></summary>
+    <div class="out-content">
+    <table><thead><tr><th>JOB_ID</th><th>total salary</th></tr></thead><tbody>
+      <tr><td>AD_PRES</td><td>24000</td></tr>
+      <tr><td>AD_VP</td><td>34000</td></tr>
+      <tr><td>AD_ASST</td><td>4400</td></tr>
+      <tr><td>FI_MGR</td><td>12008</td></tr>
+      <tr><td>FI_ACCOUNT</td><td>39600</td></tr>
+      <tr><td colspan="2"><em>... (19 rows total)</em></td></tr>
+      <tr><td>MK_REP</td><td>6000</td></tr>
+      <tr><td>HR_REP</td><td>6500</td></tr>
+      <tr><td>PR_REP</td><td>10000</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">SUM(salary) grouped by JOB_ID, aliased "total salary".</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 5 -->
+<div class="card">
+  <h3><span class="badge">Task 5</span> Name Pattern Match</h3>
+  <p><strong>Requirement:</strong> List employees whose first name starts with OR ends with the letter 's'. <strong>Exclude</strong> (排除) all department_id = 50 employees. Display employee id, first name, job_id, department, salary.</p>
+  <p><strong>Concepts:</strong> <code>LIKE</code> with <code>%</code> <strong>wildcard</strong> (通配符), <code>LOWER()</code>, <code>&lt;&gt;</code>, <code>OR</code>, <strong>case-insensitive</strong> (不区分大小写) matching</p>
+  <pre><code>SELECT employee_id "employees", first_name, last_name, job_id, department_id, salary
+FROM employees
+WHERE department_id &lt;&gt; 50
+  AND (LOWER(first_name) LIKE 's%' OR LOWER(first_name) LIKE '%s');</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>employees</th><th>FIRST_NAME</th><th>LAST_NAME</th><th>JOB_ID</th><th>DEPARTMENT_ID</th><th>SALARY</th></tr></thead><tbody>
+      <tr><td>100</td><td>Steven</td><td>King</td><td>AD_PRES</td><td>90</td><td>24000</td></tr>
+      <tr><td>113</td><td>Luis</td><td>Popp</td><td>FI_ACCOUNT</td><td>100</td><td>6900</td></tr>
+      <tr><td>116</td><td>Shelli</td><td>Baida</td><td>PU_CLERK</td><td>30</td><td>2900</td></tr>
+      <tr><td colspan="6"><em>... (10 rows total)</em></td></tr>
+      <tr><td>179</td><td>Charles</td><td>Johnson</td><td>SA_REP</td><td>80</td><td>6200</td></tr>
+      <tr><td>203</td><td>Susan</td><td>Mavris</td><td>HR_REP</td><td>40</td><td>6500</td></tr>
+      <tr><td>205</td><td>Shelley</td><td>Higgins</td><td>AC_MGR</td><td>110</td><td>12008</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">First name starts/ends with 'S', department 50 excluded.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 6 -->
+<div class="card">
+  <h3><span class="badge">Task 6</span> Job History for ST_CLERK</h3>
+  <p><strong>Requirement:</strong> Create a report of all job history made by job id "ST_CLERK". Show employee id, name, salary, start date and end date. Sort by employee id and start date.</p>
+  <p><strong>Concepts:</strong> Multi-table <code>JOIN</code>, <code>ORDER BY</code> multiple columns</p>
+  <pre><code>SELECT e.employee_id, e.first_name, e.last_name, salary, jh.start_date, jh.end_date
+FROM job_history jh, employees e
+WHERE jh.employee_id = e.employee_id
+  AND jh.job_id = 'ST_CLERK'
+ORDER BY e.employee_id, jh.start_date;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>EMPLOYEE_ID</th><th>FIRST_NAME</th><th>LAST_NAME</th><th>SALARY</th><th>START_DATE</th><th>END_DATE</th></tr></thead><tbody>
+      <tr><td>125</td><td>Julia</td><td>Nayer</td><td>3200</td><td>16-JUL-05</td><td>31-DEC-06</td></tr>
+      <tr><td>126</td><td>Irene</td><td>Mikkilineni</td><td>2700</td><td>28-SEP-06</td><td>31-DEC-07</td></tr>
+      <tr><td>127</td><td>James</td><td>Landry</td><td>2400</td><td>14-JAN-07</td><td>31-DEC-07</td></tr>
+      <tr><td colspan="6"><em>... (15 rows total)</em></td></tr>
+      <tr><td>180</td><td>Winston</td><td>Taylor</td><td>3200</td><td>24-JAN-06</td><td>31-DEC-07</td></tr>
+      <tr><td>181</td><td>Jean</td><td>Fleaur</td><td>3100</td><td>23-FEB-06</td><td>31-DEC-06</td></tr>
+      <tr><td>182</td><td>Martha</td><td>Sullivan</td><td>2500</td><td>21-JUN-07</td><td>31-DEC-07</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Job history for ST_CLERK, joined with employees, sorted by employee_id then start_date.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 7 -->
+<div class="card">
+  <h3><span class="badge">Task 7</span> Departments per Manager</h3>
+  <p><strong>Requirement:</strong> List the number of departments each department manager is responsible for. Include manager's full name together with the count. Sort by manager's name.</p>
+  <p><strong>Concepts:</strong> <code>JOIN</code> on manager_id, <code>GROUP BY</code>, <code>COUNT()</code></p>
+  <pre><code>SELECT first_name, last_name, COUNT(departments.department_id) "number of departments"
+FROM employees, departments
+WHERE employees.employee_id = departments.manager_id
+GROUP BY employees.employee_id, first_name, last_name
+ORDER BY first_name, last_name;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>FIRST_NAME</th><th>LAST_NAME</th><th>number of departments</th></tr></thead><tbody>
+      <tr><td>Adam</td><td>Fripp</td><td>4</td></tr>
+      <tr><td>Alexander</td><td>Hunold</td><td>1</td></tr>
+      <tr><td>Den</td><td>Raphaely</td><td>1</td></tr>
+      <tr><td colspan="3"><em>... (13 rows total)</em></td></tr>
+      <tr><td>Payam</td><td>Kaufling</td><td>1</td></tr>
+      <tr><td>Shanta</td><td>Vollman</td><td>2</td></tr>
+      <tr><td>Steven</td><td>King</td><td>3</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Managers matched via manager_id, COUNT of departments each manages, sorted by name.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 8 -->
+<div class="card">
+  <h3><span class="badge">Task 8</span> Department Address Filter</h3>
+  <p><strong>Requirement:</strong> List departments whose street address includes "rd" or "st". Show department id, name, city and country id.</p>
+  <p><strong>Concepts:</strong> <code>JOIN</code>, <code>LIKE</code> with <code>%...%</code>, <code>LOWER()</code> for case-insensitive matching, <code>OR</code></p>
+  <pre><code>SELECT department_id, department_name, city, country_id
+FROM departments, locations
+WHERE departments.location_id = locations.location_id
+  AND (LOWER(street_address) LIKE '%st%' OR LOWER(street_address) LIKE '%rd%')
+ORDER BY department_id;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>DEPARTMENT_ID</th><th>DEPARTMENT_NAME</th><th>CITY</th><th>COUNTRY_ID</th></tr></thead><tbody>
+      <tr><td>10</td><td>Administration</td><td>Seattle</td><td>US</td></tr>
+      <tr><td>30</td><td>Purchasing</td><td>Seattle</td><td>US</td></tr>
+      <tr><td>40</td><td>Human Resources</td><td>London</td><td>UK</td></tr>
+      <tr><td>60</td><td>IT</td><td>Southlake</td><td>US</td></tr>
+      <tr><td>70</td><td>Public Relations</td><td>Munich</td><td>DE</td></tr>
+      <tr><td colspan="4"><em>... (26 rows total)</em></td></tr>
+      <tr><td>260</td><td>Recruiting</td><td>Seattle</td><td>US</td></tr>
+      <tr><td>270</td><td>Payroll</td><td>Seattle</td><td>US</td></tr>
+      <tr><td>280</td><td>Recreation</td><td>Seattle</td><td>US</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Departments where street_address contains "rd" or "st", joined with locations.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 9 -->
+<div class="card">
+  <h3><span class="badge">Task 9</span> Total Salary by Manager</h3>
+  <p><strong>Requirement:</strong> What is the total cost of salary managed by each manager? Display the manager's id, date of hire and the total cost. Sort by manager's id and date of hire.</p>
+  <p><strong>Concepts:</strong> <code>SUM()</code>, <code>GROUP BY</code> on multiple columns, <code>ORDER BY</code> multiple columns</p>
+  <pre><code>SELECT manager_id, hire_date, SUM(salary)
+FROM employees
+GROUP BY manager_id, hire_date
+ORDER BY manager_id, hire_date;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>MANAGER_ID</th><th>HIRE_DATE</th><th>SUM(SALARY)</th></tr></thead><tbody>
+      <tr><td>100</td><td>01-OCT-04</td><td>14000</td></tr>
+      <tr><td>100</td><td>29-JAN-08</td><td>10500</td></tr>
+      <tr><td>101</td><td>07-JUN-02</td><td>28508</td></tr>
+      <tr><td>103</td><td>05-FEB-06</td><td>4800</td></tr>
+      <tr><td>105</td><td>25-JUN-05</td><td>4200</td></tr>
+      <tr><td colspan="3"><em>... (22 rows total)</em></td></tr>
+      <tr><td>148</td><td>24-DEC-06</td><td>9600</td></tr>
+      <tr><td>148</td><td>23-FEB-07</td><td>7400</td></tr>
+      <tr><td>149</td><td>11-MAY-04</td><td>11000</td></tr>
+      <tr><td>149</td><td>24-MAY-07</td><td>7000</td></tr>
+      <tr><td>149</td><td>04-JAN-08</td><td>6200</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">SUM(salary) grouped by manager_id and hire_date, sorted accordingly.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 10 -->
+<div class="card">
+  <h3><span class="badge">Task 10</span> Phone &amp; Hire Date Filter</h3>
+  <p><strong>Requirement:</strong> Display employees that have phone number containing '650' AND were hired during July 2006. Show hire date, employee name, job id, department name. Sort by hire date.</p>
+  <p><strong>Concepts:</strong> <code>TO_CHAR()</code>, date formatting (<code>'yyyy-mm'</code>), <code>JOIN</code>, <code>LIKE</code>, <code>AND</code></p>
+  <pre><code>SELECT hire_date, first_name, job_id, department_name, phone_number
+FROM employees e, departments d
+WHERE e.department_id = d.department_id
+  AND phone_number LIKE '%650%'
+  AND TO_CHAR(hire_date, 'yyyy-mm') = '2006-07'
+ORDER BY hire_date;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>HIRE_DATE</th><th>FIRST_NAME</th><th>JOB_ID</th><th>DEPARTMENT_NAME</th><th>PHONE_NUMBER</th></tr></thead><tbody>
+      <tr><td>01-JUL-06</td><td>David</td><td>IT_PROG</td><td>IT</td><td>650.xxx.xxxx</td></tr>
+      <tr><td>14-JUL-06</td><td>Kimberely</td><td>SA_REP</td><td>Sales</td><td>650.xxx.xxxx</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Hired July 2006 with '650' in phone number, sorted by hire_date.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 11 -->
+<div class="card">
+  <h3><span class="badge">Task 11</span> Aggregate (聚合) Functions for Executive Department</h3>
+  <p><strong>Requirement:</strong> Find the <strong>average</strong>, <strong>minimum</strong>, <strong>maximum</strong> and <strong>total</strong> salary of employees in department 'Executive' who are managed by Manager 100. Display department name alongside the calculations.</p>
+  <p><strong>Concepts:</strong> <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code>, <code>SUM()</code> — four <strong>aggregate</strong> (聚合) functions together, <code>GROUP BY</code>, column aliases, multiple <code>WHERE</code> conditions with <code>AND</code></p>
+  <pre><code>SELECT d.department_name,
+       AVG(salary) "Average",
+       MIN(salary) "Min",
+       MAX(salary) "Max",
+       SUM(salary) "Total"
+FROM employees e, departments d
+WHERE e.department_id = d.department_id
+  AND e.manager_id = 100
+  AND d.department_name = 'Executive'
+GROUP BY department_name;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>DEPARTMENT_NAME</th><th>Average</th><th>Min</th><th>Max</th><th>Total</th></tr></thead><tbody>
+      <tr><td>Executive</td><td>17000</td><td>17000</td><td>17000</td><td>34000</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">AVG, MIN, MAX, SUM for Executive department under manager 100 — single row result.</p>
+    </div>
+  </details>
+</div>
+
+<!-- TASK 12 -->
+<div class="card">
+  <h3><span class="badge">Task 12</span> Multi-Table Join for Employee 200</h3>
+  <p><strong>Requirement:</strong> Make a list of job title, department name, and start date for employee id = '200'. Display employee name, hire date together with job title, department name, and location id. Sort by employee id and hire date.</p>
+  <p><strong>Concepts:</strong> Four-table <code>JOIN</code> (employees + departments + job_history + jobs), multi-condition <code>WHERE</code>, <code>ORDER BY</code> multiple columns</p>
+  <pre><code>SELECT first_name, last_name, hire_date, job_title, department_name
+FROM employees e, departments d, job_history j, jobs
+WHERE e.department_id = d.department_id
+  AND e.job_id = j.job_id
+  AND e.job_id = jobs.job_id
+  AND e.employee_id = '200'
+ORDER BY e.employee_id, hire_date;</code></pre>
+  <details class="expected-output">
+    <summary>&#128065; Expected Output</summary>
+    <div class="out-content">
+    <table><thead><tr><th>FIRST_NAME</th><th>LAST_NAME</th><th>HIRE_DATE</th><th>JOB_TITLE</th><th>DEPARTMENT_NAME</th></tr></thead><tbody>
+      <tr><td>Jennifer</td><td>Whalen</td><td>17-SEP-03</td><td>Administration Assistant</td><td>Administration</td></tr>
+    </tbody></table>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Four-table JOIN for employee 200 — single row result.</p>
+    </div>
+  </details>
+</div>
+
+<!-- ==================== KEY CONCEPTS GLOSSARY ==================== -->
+<h2>&#128270; Key SQL Concepts Glossary</h2>
+<div class="card">
+  <table>
+    <tr><th>SQL Feature</th><th>Purpose</th></tr>
+    <tr><td><code>SELECT</code></td><td>Retrieve data from a table</td></tr>
+    <tr><td><code>FROM</code></td><td>Specify the source table(s)</td></tr>
+    <tr><td><code>WHERE</code></td><td>Filter rows based on condition</td></tr>
+    <tr><td><code>ORDER BY</code></td><td>Sort results (ASC / DESC)</td></tr>
+    <tr><td><code>GROUP BY</code></td><td>Group rows for aggregation</td></tr>
+    <tr><td><code>HAVING</code></td><td>Filter groups (after GROUP BY)</td></tr>
+    <tr><td><code>JOIN</code> (implicit)</td><td>Combine rows from multiple tables via <code>WHERE tableA.pk = tableB.fk</code></td></tr>
+    <tr><td><code>COUNT()</code></td><td>Count number of rows</td></tr>
+    <tr><td><code>SUM()</code></td><td>Calculate total sum</td></tr>
+    <tr><td><code>AVG()</code></td><td>Calculate average</td></tr>
+    <tr><td><code>MIN()</code> / <code>MAX()</code></td><td>Minimum / maximum value</td></tr>
+    <tr><td><code>BETWEEN X AND Y</code></td><td>Range filter (inclusive)</td></tr>
+    <tr><td><code>LIKE</code></td><td>Pattern matching with <code>%</code> (any chars) and <code>_</code> (one char)</td></tr>
+    <tr><td><code>LOWER()</code> / <code>UPPER()</code></td><td>Case conversion for case-insensitive matching</td></tr>
+    <tr><td><code>TO_CHAR()</code></td><td>Convert date/number to formatted string</td></tr>
+    <tr><td><code>&lt;&gt;</code> (or <code>!=</code>)</td><td>Not equal to</td></tr>
+    <tr><td>Column Alias <code>"name"</code></td><td>Rename a column heading in output</td></tr>
+    <tr><td><code>SPOOL</code></td><td>SQL*Plus command to save output to a file</td></tr>
+    <tr><td><code>ECHO ON</code></td><td>SQL*Plus command to display executed commands</td></tr>
+  </table>
+</div>
+
+<!-- ==================== TASK SKILLS MATRIX ==================== -->
+<h2>&#128202; Skills × Tasks Matrix</h2>
+<div class="card">
+  <table>
+    <tr>
+      <th>Skill</th>
+      <th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>T10</th><th>T11</th><th>T12</th>
+    </tr>
+    <tr><td>Basic SELECT &amp; FROM</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+    <tr><td>WHERE filter</td><td></td><td>&#10003;</td><td></td><td></td><td>&#10003;</td><td>&#10003;</td><td></td><td>&#10003;</td><td></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+    <tr><td>ORDER BY</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td></td><td></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td></td><td>&#10003;</td></tr>
+    <tr><td>Column Alias</td><td></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td></td><td>&#10003;</td><td></td><td></td><td></td><td>&#10003;</td><td></td></tr>
+    <tr><td>Multi-table JOIN</td><td>&#10003;</td><td></td><td></td><td></td><td></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td><td></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+    <tr><td>GROUP BY</td><td></td><td></td><td>&#10003;</td><td>&#10003;</td><td></td><td></td><td>&#10003;</td><td></td><td>&#10003;</td><td></td><td>&#10003;</td><td></td></tr>
+    <tr><td>Aggregate Functions</td><td></td><td></td><td>&#10003;</td><td>&#10003;</td><td></td><td></td><td>&#10003;</td><td></td><td>&#10003;</td><td></td><td>&#10003;</td><td></td></tr>
+    <tr><td>HAVING</td><td></td><td></td><td>&#10003;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>LIKE / Pattern Match</td><td></td><td></td><td></td><td></td><td>&#10003;</td><td></td><td></td><td>&#10003;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>BETWEEN</td><td></td><td>&#10003;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>LOWER() / UPPER()</td><td></td><td></td><td></td><td></td><td>&#10003;</td><td></td><td></td><td>&#10003;</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>TO_CHAR()</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>&#10003;</td><td></td><td></td></tr>
+  </table>
+</div>
+
+<!-- ==================== COMMON PITFALLS ==================== -->
+<h2>&#9888; Common Pitfalls &amp; Tips</h2>
+<div class="card">
+<ul>
+  <li><strong>Implicit JOIN syntax</strong>: This course uses <code>FROM a, b WHERE a.id = b.id</code> (old-style). Modern SQL uses <code>JOIN ... ON</code>.</li>
+  <li><strong>Column alias with spaces</strong>: Must use double quotes, e.g. <code>"total salary"</code>. Without spaces, quotes are optional.</li>
+  <li><strong>WHERE vs HAVING</strong>: <code>WHERE</code> filters rows <em>before</em> grouping; <code>HAVING</code> filters <em>after</em> grouping.</li>
+  <li><strong>Every non-aggregate column in SELECT must appear in GROUP BY</strong>.</li>
+  <li><strong>BETWEEN is inclusive</strong>: <code>BETWEEN 2999 AND 5001</code> includes both 2999 and 5001.</li>
+  <li><strong>LIKE is case-sensitive</strong> in Oracle; use <code>LOWER()</code> or <code>UPPER()</code> for case-insensitive matching.</li>
+  <li><strong>SPOOL</strong>: <code>SPOOL path\file.txt</code> starts recording; <code>SPOOL OFF</code> stops. Must be in every command file.</li>
+  <li><strong>ECHO ON</strong>: Displays SQL commands in the spool output as they execute — required for evidence.</li>
+</ul>
+</div>
+
+<footer>
+  Generated for SQL Outcome 2 Tutoring &mdash; All 12 Tasks Covered
+</footer>
+
+</div><!-- /container -->
+
+<!-- ===== Theme Toggle Script ===== -->
+<script>
+(function() {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  var saved = localStorage.getItem('sql-theme');
+  if (saved) { root.setAttribute('data-theme', saved); }
+  btn.textContent = (root.getAttribute('data-theme') === 'dark') ? '\u2600' : '\u263D';
+
+  btn.addEventListener('click', function() {
+    var current = root.getAttribute('data-theme');
+    var next = (current === 'dark') ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('sql-theme', next);
+    btn.textContent = (next === 'dark') ? '\u2600' : '\u263D';
+  });
+})();
+</script>
+
+</body>
+</html>
