@@ -1,6 +1,6 @@
 {
   "password": "123456",
-  "port": 8080,
+  "port": 8899,
   "maxFileSize": 10485760,
   "sessionSecret": "studyweb-secret-key-change-this"
 }
