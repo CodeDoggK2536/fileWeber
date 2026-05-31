@@ -9,9 +9,38 @@ const config = JSON.parse(fs.readFileSync('./config.json', 'utf8'));
 const app = express();
 const PORT = config.port || 3000;
 const RESOURCE_DIR = path.join(__dirname, 'resource');
+const IGNORED_FILE = path.join(__dirname, 'ignored.json');
 
 if (!fs.existsSync(RESOURCE_DIR)) {
   fs.mkdirSync(RESOURCE_DIR, { recursive: true });
+}
+
+function loadIgnored() {
+  try {
+    if (!fs.existsSync(IGNORED_FILE)) return [];
+    return JSON.parse(fs.readFileSync(IGNORED_FILE, 'utf8'));
+  } catch {
+    return [];
+  }
+}
+
+function saveIgnored(list) {
+  fs.writeFileSync(IGNORED_FILE, JSON.stringify(list, null, 2), 'utf8');
+}
+
+function filterIgnored(items, ignoredSet) {
+  return items
+    .map(item => {
+      if (item.type === 'directory') {
+        const children = filterIgnored(item.children, ignoredSet);
+        return { ...item, children };
+      }
+      return item;
+    })
+    .filter(item => {
+      if (item.type === 'file') return !ignoredSet.has(item.path);
+      return item.children && item.children.length > 0;
+    });
 }
 
 app.use(session({
@@ -111,7 +140,31 @@ function scanDir(dirPath, relativePath = '') {
 
 app.get('/api/catalog', requireAuth, (req, res) => {
   const catalog = scanDir(RESOURCE_DIR);
-  return res.json(catalog);
+  const ignored = new Set(loadIgnored());
+  return res.json(filterIgnored(catalog, ignored));
+});
+
+app.get('/api/ignored', requireAuth, (req, res) => {
+  return res.json(loadIgnored());
+});
+
+app.post('/api/ignore', requireAuth, (req, res) => {
+  const { filePath } = req.body;
+  if (!filePath) return res.status(400).json({ error: 'No file specified' });
+  const list = loadIgnored();
+  if (!list.includes(filePath)) {
+    list.push(filePath);
+    saveIgnored(list);
+  }
+  return res.json({ success: true });
+});
+
+app.post('/api/unignore', requireAuth, (req, res) => {
+  const { filePath } = req.body;
+  if (!filePath) return res.status(400).json({ error: 'No file specified' });
+  const list = loadIgnored().filter(p => p !== filePath);
+  saveIgnored(list);
+  return res.json({ success: true });
 });
 
 app.post('/api/upload', requireAuth, upload.single('file'), (req, res) => {

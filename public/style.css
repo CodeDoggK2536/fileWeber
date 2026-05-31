@@ -644,6 +644,26 @@ body {
     cursor: not-allowed;
 }
 
+.btn-ignore {
+    padding: 8px 20px;
+    background: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-ignore:hover {
+    background: #e67e22;
+}
+
+.btn-ignore:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
 .btn-cancel {
     padding: 8px 20px;
     background: #95a5a6;
@@ -679,4 +699,63 @@ body {
 
 .hidden {
     display: none !important;
+}
+
+.ignored-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.ignored-section h4 {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.ignored-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.ignored-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    background: #fafafa;
+}
+
+.ignored-name {
+    font-size: 13px;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    margin-right: 10px;
+}
+
+.btn-unignore {
+    padding: 4px 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s;
+    flex-shrink: 0;
+}
+
+.btn-unignore:hover {
+    background: #2980b9;
+}
+
+.btn-unignore:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
 }

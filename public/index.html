@@ -21,7 +21,7 @@
             <div class="loading">Loading...</div>
         </div>
         <div class="sidebar-footer">
-            <button class="btn-upload" id="uploadBtn">+ Upload File</button>
+            <button class="btn-upload" id="uploadBtn">+ Manage File</button>
             <button class="btn-logout" id="logoutBtn" title="Logout">Logout</button>
         </div>
     </div>
@@ -39,7 +39,7 @@
     <div class="modal-overlay" id="uploadModal" style="display:none;">
         <div class="modal">
             <div class="modal-header">
-                <h3>Upload File</h3>
+                <h3>Manage File</h3>
                 <button class="modal-close" id="modalClose">&times;</button>
             </div>
             <div class="modal-body">
@@ -63,6 +63,10 @@
                     <span class="progress-text" id="progressText">Uploading...</span>
                 </div>
                 <p class="upload-result" id="uploadResult"></p>
+                <div class="ignored-section" id="ignoredSection" style="display:none;">
+                    <h4>Ignored Files</h4>
+                    <div class="ignored-list" id="ignoredList"></div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button class="btn-cancel" id="uploadCancel">Cancel</button>
@@ -89,6 +93,7 @@
                 <p class="upload-result" id="moveResult"></p>
             </div>
             <div class="modal-footer">
+                <button class="btn-ignore" id="moveIgnore">Ignore</button>
                 <button class="btn-delete" id="moveDelete">Delete</button>
                 <div class="modal-footer-right">
                     <button class="btn-cancel" id="moveCancel">Cancel</button>

@@ -253,6 +253,7 @@ function initMove() {
     const moveCancel = document.getElementById('moveCancel');
     const moveConfirm = document.getElementById('moveConfirm');
     const moveDelete = document.getElementById('moveDelete');
+    const moveIgnore = document.getElementById('moveIgnore');
     const moveResult = document.getElementById('moveResult');
 
     moveModalClose.addEventListener('click', () => {
@@ -267,6 +268,42 @@ function initMove() {
         if (e.target === moveModal) {
             moveModal.style.display = 'none';
         }
+    });
+
+    moveIgnore.addEventListener('click', async () => {
+        if (!moveTargetFile) return;
+
+        moveIgnore.disabled = true;
+        moveResult.textContent = '';
+
+        try {
+            const res = await fetch('/api/ignore', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ filePath: moveTargetFile.path })
+            });
+            const data = await res.json();
+            if (data.success) {
+                moveResult.textContent = 'Ignored!';
+                moveResult.className = 'upload-result success';
+                loadCatalog();
+                if (currentFile && currentFile.path === moveTargetFile.path) {
+                    localStorage.removeItem('lastFile');
+                    showWelcome();
+                }
+                setTimeout(() => {
+                    moveModal.style.display = 'none';
+                }, 800);
+            } else {
+                moveResult.textContent = data.error || 'Ignore failed';
+                moveResult.className = 'upload-result error';
+            }
+        } catch (err) {
+            moveResult.textContent = 'Ignore failed';
+            moveResult.className = 'upload-result error';
+        }
+
+        moveIgnore.disabled = false;
     });
 
     moveDelete.addEventListener('click', async () => {
@@ -361,6 +398,60 @@ function initMove() {
     });
 }
 
+async function loadIgnoredList() {
+    const ignoredSection = document.getElementById('ignoredSection');
+    const ignoredList = document.getElementById('ignoredList');
+
+    try {
+        const res = await fetch('/api/ignored');
+        const ignored = await res.json();
+
+        if (ignored.length === 0) {
+            ignoredSection.style.display = 'none';
+            return;
+        }
+
+        ignoredSection.style.display = 'block';
+        ignoredList.innerHTML = '';
+
+        for (const filePath of ignored) {
+            const item = document.createElement('div');
+            item.className = 'ignored-item';
+
+            const name = document.createElement('span');
+            name.className = 'ignored-name';
+            name.textContent = filePath;
+
+            const unignoreBtn = document.createElement('button');
+            unignoreBtn.className = 'btn-unignore';
+            unignoreBtn.textContent = 'Unignore';
+            unignoreBtn.addEventListener('click', async () => {
+                unignoreBtn.disabled = true;
+                try {
+                    const res = await fetch('/api/unignore', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ filePath })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        loadCatalog();
+                        loadIgnoredList();
+                    }
+                } catch (err) {
+                    unignoreBtn.disabled = false;
+                }
+            });
+
+            item.appendChild(name);
+            item.appendChild(unignoreBtn);
+            ignoredList.appendChild(item);
+        }
+    } catch (err) {
+        ignoredSection.style.display = 'none';
+    }
+}
+
 function initUpload() {
     const uploadBtn = document.getElementById('uploadBtn');
     const uploadModal = document.getElementById('uploadModal');
@@ -383,6 +474,7 @@ function initUpload() {
         uploadResult.className = 'upload-result';
         uploadProgress.style.display = 'none';
         loadCatalog();
+        loadIgnoredList();
     });
 
     modalClose.addEventListener('click', () => {
