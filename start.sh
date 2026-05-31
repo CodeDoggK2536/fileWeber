@@ -1,6 +1,6 @@
 #!/bin/bash
 echo "========================================"
-echo "  StudyWeb - Learning Material Server"
+echo "  fileWeber - File Server"
 echo "========================================"
 echo ""
 

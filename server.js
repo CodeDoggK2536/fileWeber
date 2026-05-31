@@ -276,6 +276,6 @@ app.get('/', requireAuth, (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`fileWeber running at http://localhost:${PORT}`);
   console.log(`Default password: ${config.password}`);
 });
