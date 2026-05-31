@@ -5,25 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GU1 Exam Review Summary</title>
     <style>
-        :root {
-            --bg: #f6f8fb; --text: #1f2937; --card-bg: #ffffff; --shadow: rgba(15,23,42,0.08);
-            --q-bg: #f8fafc; --ans-bg: #eff6ff; --ans-border: #bfdbfe; --ans-label: #1d4ed8;
-            --exp-bg: #f0f9ff; --exp-border: #2563eb; --struct-bg: #fff7ed; --struct-border: #d97706;
-            --nav-bg: #eaf2ff; --nav-text: #1f2937; --h2-bg: #eaf2ff; --h2-text: #1f2937;
-            --h3-color: #2563eb; --h1-color: #1f2937; --code-bg: #0f172a; --code-text: #e2e8f0;
-            --table-border: #dbe3ea; --tr-even: #f8fafc; --tag-bg: #eef5ff; --tag-color: #2563eb;
-            --hl-bg: #fff7ed; --multi-color: #b45309; --cn-color: #b45309; --footer-border: #dbe3ea;
-        }
-        .dark {
-            --bg: #0f172a; --text: #e5e7eb; --card-bg: #111827; --shadow: rgba(0,0,0,0.35);
-            --q-bg: #0f172a; --ans-bg: #172554; --ans-border: #3b82f6; --ans-label: #93c5fd;
-            --exp-bg: #082f49; --exp-border: #38bdf8; --struct-bg: #431407; --struct-border: #f59e0b;
-            --nav-bg: #111827; --nav-text: #e5e7eb; --h2-bg: #111827;
-            --h2-text: #e5e7eb; --h3-color: #93c5fd; --h1-color: #e5e7eb; --code-bg: #020617;
-            --code-text: #cbd5e1; --table-border: #334155; --tr-even: #0f172a; --tag-bg: #172554;
-            --tag-color: #93c5fd; --hl-bg: #431407; --multi-color: #f59e0b; --cn-color: #fca5a5;
-            --footer-border: #334155;
-        }
+        @import url("/theme.css");
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; transition: background 0.3s, color 0.3s; }
         .container { max-width: 1100px; margin: 0 auto; }
@@ -936,14 +919,17 @@ END FOR
     <button class="theme-toggle" id="themeBtn"></button>
     <script>
         const btn=document.getElementById('themeBtn');
-        const isDark=localStorage.getItem('theme')==='dark';
-        if(isDark)document.documentElement.classList.add('dark');
-        btn.innerHTML=isDark?'☀':'🌙';
+        const saved=localStorage.getItem('theme')||'dark';
+        document.documentElement.setAttribute('data-theme',saved);
+        document.documentElement.classList.toggle('dark',saved==='dark');
+        btn.textContent=saved==='dark'?'☀':'🌙';
         btn.onclick=()=>{
-            document.documentElement.classList.toggle('dark');
-            const d=document.documentElement.classList.contains('dark');
-            btn.innerHTML=d?'☀':'🌙';
-            localStorage.setItem('theme',d?'dark':'light');
+            const cur=document.documentElement.getAttribute('data-theme');
+            const next=cur==='dark'?'light':'dark';
+            document.documentElement.setAttribute('data-theme',next);
+            document.documentElement.classList.toggle('dark',next==='dark');
+            btn.textContent=next==='dark'?'☀':'🌙';
+            localStorage.setItem('theme',next);
         };
     </script>
 </body>

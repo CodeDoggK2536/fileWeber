@@ -5,41 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SQL Tutoring For Outcome 2 — Knowledge Summary &amp; Task Guide</title>
 <style>
-  /* ===== CSS Variables / Themes ===== */
-  :root {
-    --bg: #f6f8fb;
-    --bg-card: #ffffff;
-    --bg-code: #eef5ff;
-    --bg-table-h: #eaf2ff;
-    --text: #1f2937;
-    --text-muted: #64748b;
-    --text-code: #1d4ed8;
-    --border: #dbe3ea;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --shadow: 0 2px 8px rgba(15,23,42,0.08);
-    --toggle-bg: #eaf2ff;
-    --badge-bg: #dbeafe;
-    --badge-text: #1d4ed8;
-    --highlight: #fff7ed;
-  }
-  [data-theme="dark"] {
-    --bg: #0d1117;
-    --bg-card: #161b22;
-    --bg-code: #1c2333;
-    --bg-table-h: #21262d;
-    --text: #c9d1d9;
-    --text-muted: #8b949e;
-    --text-code: #ff7b72;
-    --border: #30363d;
-    --accent: #58a6ff;
-    --accent-soft: #1a2332;
-    --shadow: 0 2px 12px rgba(0,0,0,0.5);
-    --toggle-bg: #d2991d;
-    --badge-bg: #1a2e4a;
-    --badge-text: #79c0ff;
-    --highlight: #2e2818;
-  }
+  @import url("/theme.css");
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -694,7 +660,7 @@ ORDER BY e.employee_id, hire_date;</code></pre>
 (function() {
   var btn = document.getElementById('themeBtn');
   var root = document.documentElement;
-  var saved = localStorage.getItem('sql-theme');
+  var saved = localStorage.getItem('theme');
   if (saved) { root.setAttribute('data-theme', saved); }
   btn.textContent = (root.getAttribute('data-theme') === 'dark') ? '\u2600' : '\u263D';
 
@@ -702,7 +668,7 @@ ORDER BY e.employee_id, hire_date;</code></pre>
     var current = root.getAttribute('data-theme');
     var next = (current === 'dark') ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('sql-theme', next);
+    localStorage.setItem('theme', next);
     btn.textContent = (next === 'dark') ? '\u2600' : '\u263D';
   });
 })();

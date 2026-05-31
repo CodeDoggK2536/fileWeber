@@ -5,50 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GU1 Exam Review Summary 考前复习汇总</title>
 <style>
-  :root {
-    --bg: #f6f8fb;
-    --card-bg: #ffffff;
-    --border: #dbe3ea;
-    --text: #1f2937;
-    --text-secondary: #64748b;
-    --accent: #2563eb;
-    --correct: #15803d;
-    --wrong: #dc2626;
-    --highlight: rgba(37,99,235,0.10);
-    --option-bg: #f8fafc;
-    --tag-bg: #dbeafe; --tag-text: #1d4ed8;
-    --cn-color: #b45309;
-    --header-bg: #eaf2ff;
-    --header-hover: #dbeafe;
-    --heading-color: #1f2937;
-    --subheading-color: #475569;
-    --code-bg: #eef5ff;
-    --legislation-color: #c2410c;
-    --toggle-bg: #eaf2ff;
-    --toggle-icon: "🌙";
-  }
-  html[data-theme="light"] {
-    --bg: #f6f8fb;
-    --card-bg: #ffffff;
-    --border: #dbe3ea;
-    --text: #1f2937;
-    --text-secondary: #64748b;
-    --accent: #2563eb;
-    --correct: #15803d;
-    --wrong: #dc2626;
-    --highlight: rgba(37,99,235,0.10);
-    --option-bg: #f8fafc;
-    --tag-bg: #dbeafe; --tag-text: #1d4ed8;
-    --cn-color: #b45309;
-    --header-bg: #eaf2ff;
-    --header-hover: #dbeafe;
-    --heading-color: #1f2937;
-    --subheading-color: #475569;
-    --code-bg: #eef5ff;
-    --legislation-color: #c2410c;
-    --toggle-bg: #eaf2ff;
-    --toggle-icon: "☀️";
-  }
+  @import url("/theme.css");
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height: 1.7; padding: 20px; }
   .container { max-width: 1000px; margin: 0 auto; }
