@@ -368,6 +368,35 @@ body {
 .icon-pdf { color: #e74c3c; }
 .icon-file { color: #95a5a6; }
 
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 9;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        z-index: 10;
+    }
+    .sidebar-overlay {
+        z-index: 5;
+    }
+    .sidebar:not(.collapsed) ~ .sidebar-overlay {
+        display: block;
+    }
+    .sidebar.collapsed ~ .btn-toggle-sidebar {
+        display: flex;
+    }
+    .content {
+        margin-left: 0;
+    }
+}
+
 .content {
     margin-left: 280px;
     height: 100vh;

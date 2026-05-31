@@ -153,6 +153,13 @@ function openFile(item) {
     const welcomeMsg = document.getElementById('welcomeMsg');
     const contentFrame = document.getElementById('contentFrame');
 
+    if (isMobile()) {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.add('collapsed');
+        document.getElementById('toggleSidebar').style.display = 'flex';
+        document.getElementById('sidebarOverlay').style.display = 'none';
+    }
+
     if (item.ext === '.html' || item.ext === '.htm') {
         welcomeMsg.style.display = 'none';
         contentFrame.style.display = 'block';
@@ -468,19 +475,66 @@ function initLogout() {
     });
 }
 
+function isMobile() {
+    return window.innerWidth < 768;
+}
+
 function initSidebarToggle() {
     const toggleBtn = document.getElementById('toggleSidebar');
     const collapseBtn = document.getElementById('collapseBtn');
     const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const content = document.getElementById('contentArea');
 
-    toggleBtn.addEventListener('click', () => {
+    function openSidebar() {
         sidebar.classList.remove('collapsed');
         toggleBtn.style.display = 'none';
-    });
+        if (isMobile()) overlay.style.display = 'block';
+    }
 
-    collapseBtn.addEventListener('click', () => {
+    function closeSidebar() {
         sidebar.classList.add('collapsed');
         toggleBtn.style.display = 'flex';
+        overlay.style.display = 'none';
+    }
+
+    if (isMobile()) {
+        sidebar.classList.add('collapsed');
+        toggleBtn.style.display = 'flex';
+    }
+
+    toggleBtn.addEventListener('click', openSidebar);
+    collapseBtn.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    content.addEventListener('click', (e) => {
+        if (isMobile() && !sidebar.classList.contains('collapsed')) {
+            closeSidebar();
+        }
+    });
+
+    let touchStartX = 0;
+    sidebar.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    sidebar.addEventListener('touchmove', (e) => {
+        const dx = e.touches[0].clientX - touchStartX;
+        if (dx < -50) {
+            closeSidebar();
+        }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        if (isMobile()) {
+            sidebar.classList.add('collapsed');
+            toggleBtn.style.display = 'flex';
+            overlay.style.display = 'none';
+        } else {
+            sidebar.classList.remove('collapsed');
+            toggleBtn.style.display = 'none';
+            overlay.style.display = 'none';
+        }
     });
 }
 
