@@ -84,7 +84,7 @@
             <div class="modal-body">
                 <p class="move-file-name" id="moveFileName"></p>
                 <div class="form-group">
-                    <label>Move to:</label>
+                    <label>Action - Move to:</label>
                     <select id="moveFolderSelect">
                         <option value="">Root (/)</option>
                     </select>
@@ -93,11 +93,14 @@
                 <p class="upload-result" id="moveResult"></p>
             </div>
             <div class="modal-footer">
-                <button class="btn-ignore" id="moveIgnore">Ignore</button>
-                <button class="btn-delete" id="moveDelete">Delete</button>
+                <div class="modal-footer-left">
+                    <button class="btn-download" id="moveDownload">Download</button>
+                    <button class="btn-ignore" id="moveIgnore">Ignore</button>
+                    <button class="btn-delete" id="moveDelete">Delete</button>
+                </div>
                 <div class="modal-footer-right">
                     <button class="btn-cancel" id="moveCancel">Cancel</button>
-                    <button class="btn-confirm" id="moveConfirm">Move</button>
+                    <button class="btn-confirm" id="moveConfirm">Action</button>
                 </div>
             </div>
         </div>

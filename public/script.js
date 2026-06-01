@@ -102,7 +102,7 @@ function renderCatalog(items, container = null, searchTerm = '') {
             const moveBtn = document.createElement('button');
             moveBtn.className = 'action-btn';
             moveBtn.innerHTML = '&#x2195;';
-            moveBtn.title = 'Move';
+            moveBtn.title = 'Action';
             moveBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 openMoveModal(item);
@@ -233,7 +233,7 @@ function openMoveModal(item) {
     const moveFolderSelect = document.getElementById('moveFolderSelect');
     const moveNewFolderInput = document.getElementById('moveNewFolderInput');
 
-    moveFileName.textContent = `Moving: ${item.name}`;
+    moveFileName.textContent = `Action: ${item.name}`;
     moveFileName.title = item.path;
     moveResult.textContent = '';
     moveResult.className = 'upload-result';
@@ -344,6 +344,14 @@ function initMove() {
         moveDelete.disabled = false;
     });
 
+    const moveDownload = document.getElementById('moveDownload');
+    moveDownload.addEventListener('click', () => {
+        if (!moveTargetFile) return;
+        downloadFile(moveTargetFile.path);
+        moveResult.textContent = 'Download started!';
+        moveResult.className = 'upload-result success';
+    });
+
     moveConfirm.addEventListener('click', async () => {
         if (!moveTargetFile) return;
 
@@ -377,7 +385,7 @@ function initMove() {
             });
             const data = await res.json();
             if (data.success) {
-                moveResult.textContent = 'Move success!';
+                moveResult.textContent = 'Action success!';
                 moveResult.className = 'upload-result success';
                 loadCatalog();
                 localStorage.removeItem('lastFile');
@@ -386,11 +394,11 @@ function initMove() {
                     moveModal.style.display = 'none';
                 }, 1000);
             } else {
-                moveResult.textContent = data.error || 'Move failed';
+                moveResult.textContent = data.error || 'Action failed';
                 moveResult.className = 'upload-result error';
             }
         } catch (err) {
-            moveResult.textContent = 'Move failed';
+            moveResult.textContent = 'Action failed';
             moveResult.className = 'upload-result error';
         }
 
