@@ -18,9 +18,13 @@
         .question-title { font-weight: bold; color: var(--h1-color); margin-bottom: 10px; font-size: 1.05em; }
         .options { margin: 10px 0 10px 20px; }
         .option { margin: 5px 0; padding: 4px 0; }
-        .answer { background: var(--ans-bg); border: 1px solid var(--ans-border); padding: 10px 15px; border-radius: 6px; margin: 10px 0; }
+        .answer { background: var(--ans-bg); border: 1px solid var(--ans-border); padding: 10px 15px; border-radius: 6px; margin: 10px 0; display: none; }
         .answer-label { font-weight: bold; color: var(--ans-label); }
-        .explanation { background: var(--exp-bg); border-left: 3px solid var(--exp-border); padding: 10px 15px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 0.95em; }
+        .explanation { background: var(--exp-bg); border-left: 3px solid var(--exp-border); padding: 10px 15px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 0.95em; display: none; }
+        .toggle-answer { display: inline-block; background: var(--h3-color); color: #fff; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 0.9em; margin: 8px 0; transition: background 0.2s, transform 0.1s; user-select: none; }
+        .toggle-answer:hover { background: #1d4ed8; transform: translateY(-1px); }
+        .toggle-answer:active { transform: translateY(0); }
+        .answer.visible, .explanation.visible { display: block; }
         .cn { color: var(--cn-color); font-size: 0.9em; }
         .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-color); padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin: 2px 4px 2px 0; }
         .multi-select { color: var(--multi-color); font-weight: bold; font-size: 0.9em; }
@@ -68,6 +72,7 @@
                     <div class="option">C. EEPROM</div>
                     <div class="option">D. Cache <span class="cn">(高速缓存)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: C</span></div>
                 <div class="explanation">EEPROM = Electrically Erasable Programmable Read-Only Memory <span class="cn">(电可擦除可编程只读存储器)</span>, used for BIOS/firmware. ROM is read-only but generally not electrically erasable.</div>
             </div>
@@ -80,6 +85,7 @@
                     <div class="option">C. Carries binary data during I/O operations</div>
                     <div class="option">D. Manages virtual memory mapping <span class="cn">(虚拟内存映射)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
                 <div class="explanation">Data bus carries binary data between components. B is the address bus <span class="cn">(地址总线)</span>; D is managed by memory controller/OS.</div>
             </div>
@@ -92,6 +98,7 @@
                     <div class="option">C. Word processors <span class="cn">(文字处理器)</span></div>
                     <div class="option">D. Operating system kernels <span class="cn">(操作系统内核)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B</span></div>
                 <div class="explanation">Utility software maintains/optimizes the system. Word processor = application software; OS kernel = system software.</div>
             </div>
@@ -104,6 +111,7 @@
                     <div class="option">C. 10010101</div>
                     <div class="option">D. 11111111</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A</span></div>
                 <div class="explanation">Bitwise AND <span class="cn">(按位与)</span> rule: 1 AND 1 = 1; otherwise 0.<br>11011010<br>AND 01101101<br>= 01001000</div>
             </div>
@@ -116,6 +124,7 @@
                     <div class="option">C. System <span class="cn">(系统)</span></div>
                     <div class="option">D. Read-only <span class="cn">(只读)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: B</span></div>
                 <div class="explanation">The archive attribute is automatically cleared after a full backup to mark the file as backed up.</div>
             </div>
@@ -128,6 +137,7 @@
                     <div class="option">C. Data Protection Act <span class="cn">(数据保护法)</span></div>
                     <div class="option">D. Freedom of Information Act <span class="cn">(信息自由法)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: B</span></div>
                 <div class="explanation">Unauthorized copying of proprietary software violates the Copyright, Designs and Patents Act.</div>
             </div>
@@ -140,6 +150,7 @@
                     <div class="option">C. Share data with third parties <span class="cn">(第三方)</span> freely</div>
                     <div class="option">D. Ignore user correction requests</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: B</span></div>
                 <div class="explanation">Data protection principles require data to be processed only for the original stated purpose.</div>
             </div>
@@ -152,6 +163,7 @@
                     <div class="option">C. IET (Institution of Engineering and Technology) <span class="cn">(工程技术学会)</span></div>
                     <div class="option">D. Royal College of Physicians <span class="cn">(皇家内科医师学会)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
                 <div class="explanation">BCS and IET are relevant for computing. CIPD is for HR; Royal College of Physicians is medical.</div>
             </div>
@@ -164,6 +176,7 @@
                     <div class="option">C. Health and safety policy</div>
                     <div class="option">D. Salary agreement</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: B</span></div>
                 <div class="explanation">An Acceptable Use Policy (AUP) defines rules for workplace computers, networks, and software.</div>
             </div>
@@ -176,6 +189,7 @@
                     <div class="option">C. Recruitment policy</div>
                     <div class="option">D. Training schedule</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: B</span></div>
                 <div class="explanation">Members of a professional body must follow its code of conduct.</div>
             </div>
@@ -188,6 +202,7 @@
                     <div class="option">C. Case / Switch</div>
                     <div class="option">D. Do...while</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
                 <div class="explanation">Selection constructs make decisions. For loop and Do...while are iteration <span class="cn">(迭代/循环)</span> constructs.</div>
             </div>
@@ -200,6 +215,7 @@
                     <div class="option">C. Integer <span class="cn">(整数)</span></div>
                     <div class="option">D. String <span class="cn">(字符串)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: C</span></div>
                 <div class="explanation">Integer stores whole numbers only. Real = decimals; Character = single symbol; String = text.</div>
             </div>
@@ -212,6 +228,7 @@
                     <div class="option">C. Reducing line spaces</div>
                     <div class="option">D. Removing all functions</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A</span></div>
                 <div class="explanation">Internal documentation uses explanatory comments to help developers understand code.</div>
             </div>
@@ -224,6 +241,7 @@
                     <div class="option">C. Sequence, selection, iteration <span class="cn">(顺序、选择、迭代)</span></div>
                     <div class="option">D. Input, process, output</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: C</span></div>
                 <div class="explanation">The three basic programming constructs are sequence <span class="cn">(顺序)</span>, selection <span class="cn">(选择)</span>, iteration/loop <span class="cn">(循环)</span>.</div>
             </div>
@@ -236,6 +254,7 @@
                     <div class="option">C. Use built-in functions where suitable</div>
                     <div class="option">D. Use only global variables <span class="cn">(全局变量)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, C</span></div>
                 <div class="explanation">Overuse of global variables is poor practice. Other good practices include using Camel naming style <span class="cn">(驼峰命名法)</span>.</div>
             </div>
@@ -524,6 +543,7 @@
                     <div class="option">C. Operating System</div>
                     <div class="option">D. Solid State Drive (SSD) <span class="cn">(固态硬盘)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">CPU, RAM and SSD are physical hardware. Operating system belongs to system software.</div>
             </div>
@@ -536,6 +556,7 @@
                     <div class="option">C. Photoshop</div>
                     <div class="option">D. Device driver program <span class="cn">(设备驱动程序)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">Operating systems and drivers are system software; Photoshop is application software.</div>
             </div>
@@ -548,6 +569,7 @@
                     <div class="option">C. Bluetooth wireless signal</div>
                     <div class="option">D. Mechanical hard disk <span class="cn">(机械硬盘)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, C</span></div>
                 <div class="explanation">Optical fiber, twisted pair and wireless signal serve data transmission; hard disk is storage hardware.</div>
             </div>
@@ -560,6 +582,7 @@
                     <div class="option">C. Polymorphism <span class="cn">(多态)</span></div>
                     <div class="option">D. Iteration <span class="cn">(迭代)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, C</span></div>
                 <div class="explanation">Encapsulation, inheritance and polymorphism are three core OOP <span class="cn">(面向对象编程)</span> characteristics; iteration is loop logic.</div>
             </div>
@@ -572,6 +595,7 @@
                     <div class="option">C. NOT gate</div>
                     <div class="option">D. NAND gate <span class="cn">(与非门)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A</span></div>
                 <div class="explanation">AND gate only outputs true result on the condition that all input signals are valid.</div>
             </div>
@@ -584,6 +608,7 @@
                     <div class="option">C. 10.0.0.55</div>
                     <div class="option">D. 172.16.0.210</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C, D</span></div>
                 <div class="explanation">Each segment of IPv4 <span class="cn">(互联网协议第四版)</span> address ranges from 0 to 255; 256 is invalid.</div>
             </div>
@@ -596,6 +621,7 @@
                     <div class="option">C. Binary tree <span class="cn">(二叉树)</span></div>
                     <div class="option">D. Queue <span class="cn">(队列)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">Linked list, stack and queue are linear structures; binary tree is nonlinear structure <span class="cn">(非线性结构)</span>.</div>
             </div>
@@ -615,6 +641,7 @@ PRINT sum
                     <div class="option">C. Loop body executes 9 times totally</div>
                     <div class="option">D. Variable sum stores cumulative calculation result <span class="cn">(累积计算结果)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">The loop runs 10 times, calculating sum from 1 to 10, result = 55. Variable sum accumulates data continuously.</div>
             </div>
@@ -627,6 +654,7 @@ PRINT sum
                     <div class="option">C. Normal router power supply</div>
                     <div class="option">D. Overdistance between device and router <span class="cn">(设备与路由器距离过远)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">Wrong password, disabled adapter and excessive distance will cause Wi-Fi connection failure; normal power supply will not lead to fault.</div>
             </div>
@@ -639,6 +667,7 @@ PRINT sum
                     <div class="option">C. Report system vulnerabilities <span class="cn">(漏洞)</span> to official developer</div>
                     <div class="option">D. Spread false information and malicious programs online</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">Privacy invasion, pirated software <span class="cn">(盗版软件)</span> and malicious information break professional ethics; vulnerability reporting <span class="cn">(漏洞报告)</span> is proper behavior.</div>
             </div>
@@ -651,6 +680,7 @@ PRINT sum
                     <div class="option">C. Randomly delete system core files</div>
                     <div class="option">D. Scan and clean malicious software</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">Restart, hardware inspection and virus cleaning help fix crash; deleting system files will aggravate faults.</div>
             </div>
@@ -663,6 +693,7 @@ PRINT sum
                     <div class="option">C. Back up important data regularly to avoid loss</div>
                     <div class="option">D. Modify others' stored data arbitrarily <span class="cn">(随意修改他人存储数据)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
                 <div class="explanation">Confidentiality protection and regular data backup conform to data ethics; unauthorized sharing and arbitrary modification are improper.</div>
             </div>
@@ -675,6 +706,7 @@ PRINT sum
                     <div class="option">C. Sufficient router working memory</div>
                     <div class="option">D. Background large file downloading occupation <span class="cn">(后台大文件下载占用)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
                 <div class="explanation">Overload access, damaged line and large file download all slow down network speed.</div>
             </div>
@@ -687,6 +719,7 @@ PRINT sum
                     <div class="option">C. Abide by relevant network laws and regulations</div>
                     <div class="option">D. Respect intellectual property rights of works <span class="cn">(尊重作品知识产权)</span></div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C, D</span></div>
                 <div class="explanation">Safety guarantee, law compliance and intellectual property protection are basic duties; hiding defects violates professional responsibility.</div>
             </div>
@@ -709,6 +742,7 @@ END IF
                     <div class="option">C. This code adopts branch selection structure <span class="cn">(采用分支选择结构)</span></div>
                     <div class="option">D. The judgment condition num>20 will be satisfied</div>
                 </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
                 <div class="explanation">The code uses branch structure, 18 meets the condition greater than 10, so output "Medium". num>20 is not satisfied; variable value can be modified.</div>
             </div>
@@ -931,6 +965,24 @@ END FOR
             btn.textContent=next==='dark'?'☀':'🌙';
             localStorage.setItem('theme',next);
         };
+    </script>
+    <script>
+        function toggleAnswer(btn) {
+            const question = btn.parentElement;
+            const answer = question.querySelector('.answer');
+            const explanation = question.querySelector('.explanation');
+            const isVisible = answer.classList.contains('visible');
+            
+            if (isVisible) {
+                answer.classList.remove('visible');
+                explanation.classList.remove('visible');
+                btn.textContent = 'Show Answer & Explanation';
+            } else {
+                answer.classList.add('visible');
+                explanation.classList.add('visible');
+                btn.textContent = 'Hide Answer & Explanation';
+            }
+        }
     </script>
 </body>
 </html>

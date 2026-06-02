@@ -39,7 +39,11 @@
   .tag-type { background: var(--header-bg); color: var(--text-secondary); border: 1px solid var(--border); }
   .answer-box { background: rgba(21,128,61,0.08); border: 1px solid rgba(21,128,61,0.22); border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
   .answer-box .label { color: var(--correct); font-weight: bold; margin-bottom: 6px; }
-  .explanation { margin: 8px 0; padding: 8px 12px; background: rgba(37,99,235,0.06); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
+  .explanation { margin: 8px 0; padding: 8px 12px; background: rgba(37,99,235,0.06); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; display: none; }
+  .explanation.visible { display: block; }
+  .toggle-explanation { display: inline-block; background: var(--accent); color: #fff; padding: 5px 14px; border-radius: 5px; cursor: pointer; font-size: 0.88em; margin: 8px 0; transition: background 0.2s, transform 0.1s; user-select: none; border: none; }
+  .toggle-explanation:hover { background: var(--heading-color); transform: translateY(-1px); }
+  .toggle-explanation:active { transform: translateY(0); }
   html[data-theme="light"] .explanation { background: rgba(37,99,235,0.06); }
   html[data-theme="light"] .answer-box { background: rgba(21,128,61,0.06); }
   .cn-note { color: var(--cn-color); font-style: italic; font-size: 0.92em; }
@@ -111,6 +115,7 @@
     <div class="option">B. ROM <span class="cn-note">— 只读存储器, not electrically erasable（不可电擦除）</span></div>
     <div class="option">D. Cache <span class="cn-note">— 高速缓冲存储器</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> EEPROM (Electrically Erasable Programmable Read-Only Memory) is used for BIOS/firmware and flash memory. RAM is volatile (temporary). ROM is generally not electrically erasable. Cache is high-speed CPU buffer memory.<br>
     <span class="cn-note">EEPROM 用于 BIOS 和固件存储，支持电擦除。RAM 是易失性临时存储。ROM 不可电擦除。Cache 是高速 CPU 缓冲。</span>
@@ -132,6 +137,7 @@
     <div class="option correct"><span class="letter">✓ C.</span> Carries binary data during I/O operations <span class="cn-note">（在输入/输出操作中传输二进制数据）</span></div>
     <div class="option">D. Manages virtual memory mapping → <strong>Memory controller / OS</strong></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> The data bus is <strong>bi-directional</strong> <span class="cn-note">（双向的）</span> and carries data between components. The address bus identifies memory locations (B). Virtual memory mapping (D) is managed by the memory controller / operating system, not the data bus.
   </div>
@@ -152,6 +158,7 @@
     <div class="option">C. Word processors → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
     <div class="option">D. Operating system kernels → <strong>System software</strong> <span class="cn-note">（系统软件）</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> Utility software maintains and optimizes the system. Antivirus and disk defragmenters are utilities. Word processors are <strong>application software</strong>. OS kernels are <strong>system software</strong>.<br>
     <span class="cn-note">实用工具软件用于维护和优化系统。杀毒和磁盘碎片整理属于工具软件。文字处理软件属于应用软件，操作系统内核属于系统软件。</span>
@@ -173,6 +180,7 @@
     <div class="option">C. 10010101</div>
     <div class="option">D. 11111111</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> <strong>Bitwise AND</strong> <span class="cn-note">（按位与）</span> rule: 1 AND 1 = 1; otherwise 0.<br>
     <code>11011010</code> AND <code>01101101</code> = <code>01001000</code> (only bit positions where both are 1 yield 1).
@@ -194,6 +202,7 @@
     <div class="option">C. System <span class="cn-note">（系统）</span></div>
     <div class="option">D. Read-only <span class="cn-note">（只读）</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> The <strong>archive attribute</strong> <span class="cn-note">（存档属性）</span> is cleared after a full backup to mark that the file has been backed up. The next time the file is modified, the archive attribute is set again, indicating it needs backing up again.<br>
     <span class="cn-note">完整备份后，存档属性会被清除以标记文件已备份。下次文件被修改时，存档属性会重新设置，表示需要再次备份。</span>
@@ -215,6 +224,7 @@
     <div class="option">C. Data Protection Act <span class="cn-note">（数据保护法）</span></div>
     <div class="option">D. Freedom of Information Act <span class="cn-note">（信息自由法）</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> Unauthorized copying of proprietary software violates the <strong class="legislation">Copyright, Designs and Patents Act</strong>. This act protects intellectual property, including software source code.<br>
     <span class="cn-note">未经授权复制专有软件违反了版权、设计和专利法。该法案保护知识产权，包括软件源代码。</span>
@@ -236,6 +246,7 @@
     <div class="option">C. Share data with third parties freely</div>
     <div class="option">D. Ignore user correction requests</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> Under the <strong>Data Protection Act</strong> <span class="cn-note">（数据保护法）</span>, personal data must be processed only for the originally stated purpose, must be accurate, not kept longer than necessary, and individuals have the right to request corrections.
   </div>
@@ -273,6 +284,7 @@
     <div class="option">C. Health and safety policy</div>
     <div class="option">D. Salary agreement</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> An <strong>Acceptable Use Policy (AUP)</strong> defines the rules and guidelines for using workplace computers, networks, and software. It typically covers what users can and cannot do with company IT resources.
   </div>
@@ -293,6 +305,7 @@
     <div class="option">C. Recruitment policy <span class="cn-note">（招聘政策）</span></div>
     <div class="option">D. Training schedule <span class="cn-note">（培训日程）</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> Professional bodies like BCS have a <strong>code of conduct</strong> that sets ethical standards and professional guidelines. Members are required to adhere to it, and disciplinary actions can be taken for breaches.
   </div>
@@ -313,6 +326,7 @@
     <div class="option correct"><span class="letter">✓ C.</span> Case / Switch <span class="cn-note">（分支选择）</span></div>
     <div class="option">D. Do…while → <strong>Iteration</strong> <span class="cn-note">（迭代）</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> Selection constructs make <strong>decisions</strong> based on conditions: If…then…else and Case/Switch. For loop and Do…while are <strong>iteration</strong> <span class="cn-note">（迭代）</span> constructs. The three basic constructs are: <strong>Sequence, Selection, Iteration</strong> <span class="cn-note">（顺序、选择、迭代）</span>.
   </div>
@@ -350,6 +364,7 @@
     <div class="option">C. Reducing line spaces <span class="cn-note">— reduces readability</span></div>
     <div class="option">D. Removing all functions <span class="cn-note">— destructive</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> Internal documentation primarily uses <strong>comments</strong> and meaningful names. Short variable names, reduced line spaces, and removing functions are <em>not</em> good documentation practices.
   </div>
@@ -370,6 +385,7 @@
     <div class="option correct"><span class="letter">✓ C.</span> Sequence, selection, iteration <span class="cn-note">（顺序、选择、迭代）</span></div>
     <div class="option">D. Input, process, output</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     <strong>Explanation:</strong> The three fundamental programming constructs are: <strong>Sequence</strong> (executing in order), <strong>Selection</strong> (making decisions with if/else, switch), and <strong>Iteration</strong> (loops: for, while, do-while).
   </div>
@@ -856,6 +872,7 @@ loopend</code></pre>
     <div class="option">C. Operating System → <strong>Software</strong></div>
     <div class="option correct"><span class="letter">✓ D.</span> Solid State Drive (SSD) <span class="cn-note">（固态硬盘）</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     CPU, RAM, and SSD are physical <strong>hardware</strong> <span class="cn-note">（硬件）</span>. Operating System is <strong>system software</strong> <span class="cn-note">（系统软件）</span>.
   </div>
@@ -876,6 +893,7 @@ loopend</code></pre>
     <div class="option">C. Photoshop → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
     <div class="option correct"><span class="letter">✓ D.</span> Device driver program <span class="cn-note">（设备驱动程序）</span></div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     Operating systems and device drivers are system software. Photoshop is application software.
   </div>
@@ -896,6 +914,7 @@ loopend</code></pre>
     <div class="option correct"><span class="letter">✓ C.</span> Bluetooth wireless signal <span class="cn-note">（蓝牙无线信号）</span></div>
     <div class="option">D. Mechanical hard disk → Storage, not transmission</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     Optical fiber, twisted pair, and wireless signals are <strong>transmission media</strong> <span class="cn-note">（传输介质）</span>. A hard disk is a storage device, not a transmission medium.
   </div>
@@ -916,6 +935,7 @@ loopend</code></pre>
     <div class="option correct"><span class="letter">✓ C.</span> Polymorphism <span class="cn-note">（多态）</span> — Many forms of the same interface</div>
     <div class="option">D. Iteration → Loop logic, not an OOP pillar</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     The three pillars of OOP are <strong>Encapsulation, Inheritance, and Polymorphism</strong>. Iteration is a control flow concept.
   </div>
@@ -951,6 +971,7 @@ loopend</code></pre>
     <div class="option correct"><span class="letter">✓ C.</span> 10.0.0.55</div>
     <div class="option correct"><span class="letter">✓ D.</span> 172.16.0.210</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     IPv4 addresses consist of 4 octets <span class="cn-note">（4个八位位组）</span>, each ranging from <strong>0 to 255</strong>. 256 is out of range.
   </div>
@@ -988,6 +1009,7 @@ loopend</code></pre>
     <div class="option">C. Loop body executes 9 times → <strong>Wrong!</strong> Executes 10 times</div>
     <div class="option correct"><span class="letter">✓ D.</span> Variable <code>sum</code> stores cumulative calculation result</div>
   </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
   <div class="explanation">
     The loop runs 10 times (1 through 10). Sum = 1+2+...+10 = <strong>55</strong>. This is a common <strong>accumulation algorithm</strong> <span class="cn-note">（累加算法）</span>.
   </div>
@@ -1472,6 +1494,20 @@ function updateToggle(theme){
   } else {
     btn.innerHTML = '<span class="icon">☀️</span> Light Mode 浅色模式';
   }
+}
+
+function toggleExplanation(btn) {
+    const explanation = btn.nextElementSibling;
+    if (explanation && explanation.classList.contains('explanation')) {
+        const isVisible = explanation.classList.contains('visible');
+        if (isVisible) {
+            explanation.classList.remove('visible');
+            btn.textContent = 'Show Explanation 显示解析';
+        } else {
+            explanation.classList.add('visible');
+            btn.textContent = 'Hide Explanation 隐藏解析';
+        }
+    }
 }
 </script>
 
