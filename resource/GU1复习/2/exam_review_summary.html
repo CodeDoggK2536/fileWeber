@@ -76,11 +76,15 @@
   .question { font-weight: 600; color: var(--heading-color); margin-bottom: 12px; }
   .options { margin: 8px 0 12px; }
   .option { display: block; padding: 5px 10px; margin: 3px 0; border-radius: 4px; }
-  .option .letter { font-weight: bold; margin-right: 6px; color: var(--accent); }
-  .option.correct { background: rgba(21,128,61,0.10); border-left: 3px solid var(--correct); }
-  html[data-theme="light"] .option.correct { background: rgba(21,128,61,0.10); }
+  .option .letter { font-weight: 600; }
+  .option .chk { display: none; }
+  .answer-visible .option .chk { display: inline; }
+  .option.correct { }
+  .answer-visible .option.correct { border-left: 3px solid var(--correct); background: rgba(21,128,61,0.10); }
+  html[data-theme="light"] .answer-visible .option.correct { background: rgba(21,128,61,0.10); }
   .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 600; margin-right: 4px; }
-  .tag-answer { background: var(--correct); color: #fff; }
+  .tag-answer { display: none; background: var(--correct); color: #fff; }
+  .tag-answer.visible { display: inline-block; }
   .tag-type { background: var(--header-bg); color: var(--text-secondary); border: 1px solid var(--border); }
   .answer-box { display: none; background: rgba(21,128,61,0.08); border: 1px solid rgba(21,128,61,0.22); border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
   .answer-box.visible { display: block; }
@@ -156,10 +160,10 @@
 <div class="card-body">
   <p class="question">Which type of memory is primarily used for <strong>firmware</strong> <span class="cn-note">（固件）</span> storage and is <strong>electrically erasable</strong> <span class="cn-note">（可电擦除的）</span>?</p>
   <div class="options">
-    <div class="option">A. RAM</div>
-    <div class="option correct"><span class="letter">✓ C.</span> EEPROM</div>
-    <div class="option">B. ROM</div>
-    <div class="option">D. Cache</div>
+    <div class="option"><span class="letter">A.</span> RAM</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> EEPROM</div>
+    <div class="option"><span class="letter">B.</span> ROM</div>
+    <div class="option"><span class="letter">D.</span> Cache</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -178,10 +182,10 @@
 <div class="card-body">
   <p class="question">The <strong>data bus</strong> <span class="cn-note">（数据总线）</span> performs which of the following roles? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Transfers data between memory and CPU</div>
-    <div class="option">B. Identifies memory locations for read operations → <strong>Address bus</strong></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Carries binary data during I/O operations</div>
-    <div class="option">D. Manages virtual memory mapping → <strong>Memory controller / OS</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Transfers data between memory and CPU</div>
+    <div class="option"><span class="letter">B.</span> Identifies memory locations for read operations → <strong>Address bus</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Carries binary data during I/O operations</div>
+    <div class="option"><span class="letter">D.</span> Manages virtual memory mapping → <strong>Memory controller / OS</strong></div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -199,10 +203,10 @@
 <div class="card-body">
   <p class="question">Which of the following are types of <strong>utility software</strong> <span class="cn-note">（实用工具软件）</span>? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Antivirus tools</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Disk defragmenters</div>
-    <div class="option">C. Word processors → <strong>Application software</strong></div>
-    <div class="option">D. Operating system kernels → <strong>System software</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Antivirus tools</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Disk defragmenters</div>
+    <div class="option"><span class="letter">C.</span> Word processors → <strong>Application software</strong></div>
+    <div class="option"><span class="letter">D.</span> Operating system kernels → <strong>System software</strong></div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -221,10 +225,10 @@
 <div class="card-body">
   <p class="question">What is the result of the binary logic operation: <code>11011010</code> AND <code>01101101</code>?</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> 01001000</div>
-    <div class="option">B. 01100011</div>
-    <div class="option">C. 10010101</div>
-    <div class="option">D. 11111111</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> 01001000</div>
+    <div class="option"><span class="letter">B.</span> 01100011</div>
+    <div class="option"><span class="letter">C.</span> 10010101</div>
+    <div class="option"><span class="letter">D.</span> 11111111</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -243,10 +247,10 @@
 <div class="card-body">
   <p class="question">Which file attribute is cleared <strong>automatically</strong> after a full system backup?</p>
   <div class="options">
-    <div class="option">A. Hidden</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Archive</div>
-    <div class="option">C. System</div>
-    <div class="option">D. Read-only</div>
+    <div class="option"><span class="letter">A.</span> Hidden</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Archive</div>
+    <div class="option"><span class="letter">C.</span> System</div>
+    <div class="option"><span class="letter">D.</span> Read-only</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -265,10 +269,10 @@
 <div class="card-body">
   <p class="question">A worker copies <strong>proprietary software</strong> <span class="cn-note">（专有软件）</span> from a company computer without permission. Which legislation applies?</p>
   <div class="options">
-    <div class="option">A. Health and Safety Act</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Copyright, Designs and Patents Act</div>
-    <div class="option">C. Data Protection Act</div>
-    <div class="option">D. Freedom of Information Act</div>
+    <div class="option"><span class="letter">A.</span> Health and Safety Act</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Copyright, Designs and Patents Act</div>
+    <div class="option"><span class="letter">C.</span> Data Protection Act</div>
+    <div class="option"><span class="letter">D.</span> Freedom of Information Act</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -287,10 +291,10 @@
 <div class="card-body">
   <p class="question">Under data protection rules, an organization holding personal data must:</p>
   <div class="options">
-    <div class="option">A. Keep data forever</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Use data only for the original stated purpose</div>
-    <div class="option">C. Share data with third parties freely</div>
-    <div class="option">D. Ignore user correction requests</div>
+    <div class="option"><span class="letter">A.</span> Keep data forever</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Use data only for the original stated purpose</div>
+    <div class="option"><span class="letter">C.</span> Share data with third parties freely</div>
+    <div class="option"><span class="letter">D.</span> Ignore user correction requests</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -308,10 +312,14 @@
 <div class="card-body">
   <p class="question">Which professional body is most relevant for <strong>computing practitioners</strong> <span class="cn-note">（计算从业者）</span>? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> BCS — Chartered Institute for IT</div>
-    <div class="option">B. CIPD → HR professional body</div>
-    <div class="option correct"><span class="letter">✓ C.</span> IET — Institution of Engineering and Technology</div>
-    <div class="option">D. Royal College of Physicians → Medical</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> BCS — Chartered Institute for IT</div>
+    <div class="option"><span class="letter">B.</span> CIPD → HR professional body</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> IET — Institution of Engineering and Technology</div>
+    <div class="option"><span class="letter">D.</span> Royal College of Physicians → Medical</div>
+  </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+  <div class="explanation">
+    <strong>Explanation:</strong> BCS and IET are relevant for computing. CIPD is for HR; Royal College of Physicians is medical.
   </div>
 </div>
 </div>
@@ -325,10 +333,10 @@
 <div class="card-body">
   <p class="question">A document that defines acceptable use of workplace computers, networks, and software is called:</p>
   <div class="options">
-    <div class="option">A. Employee contract</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Acceptable Use Policy</div>
-    <div class="option">C. Health and safety policy</div>
-    <div class="option">D. Salary agreement</div>
+    <div class="option"><span class="letter">A.</span> Employee contract</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Acceptable Use Policy</div>
+    <div class="option"><span class="letter">C.</span> Health and safety policy</div>
+    <div class="option"><span class="letter">D.</span> Salary agreement</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -346,10 +354,10 @@
 <div class="card-body">
   <p class="question">Members of a professional computing body must follow the organization's:</p>
   <div class="options">
-    <div class="option">A. Membership fee rules</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Code of conduct</div>
-    <div class="option">C. Recruitment policy</div>
-    <div class="option">D. Training schedule</div>
+    <div class="option"><span class="letter">A.</span> Membership fee rules</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Code of conduct</div>
+    <div class="option"><span class="letter">C.</span> Recruitment policy</div>
+    <div class="option"><span class="letter">D.</span> Training schedule</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -367,10 +375,10 @@
 <div class="card-body">
   <p class="question">Which of the following are examples of <strong>selection</strong> programming constructs <span class="cn-note">（选择结构）</span>? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> If…then…else</div>
-    <div class="option">B. For loop → <strong>Iteration</strong></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Case / Switch</div>
-    <div class="option">D. Do…while → <strong>Iteration</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> If…then…else</div>
+    <div class="option"><span class="letter">B.</span> For loop → <strong>Iteration</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Case / Switch</div>
+    <div class="option"><span class="letter">D.</span> Do…while → <strong>Iteration</strong></div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -388,10 +396,14 @@
 <div class="card-body">
   <p class="question">Which variable type is used to store <strong>whole numbers only</strong> <span class="cn-note">（仅存储整数）</span>?</p>
   <div class="options">
-    <div class="option">A. Real → decimals</div>
-    <div class="option">B. Character → single symbol</div>
-    <div class="option correct"><span class="letter">✓ C.</span> Integer</div>
-    <div class="option">D. String → text</div>
+    <div class="option"><span class="letter">A.</span> Real → decimals</div>
+    <div class="option"><span class="letter">B.</span> Character → single symbol</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Integer</div>
+    <div class="option"><span class="letter">D.</span> String → text</div>
+  </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+  <div class="explanation">
+    <strong>Explanation:</strong> Integer stores whole numbers only. Real = decimals; Character = single symbol; String = text.
   </div>
 </div>
 </div>
@@ -405,10 +417,10 @@
 <div class="card-body">
   <p class="question">Internal program documentation helps developers understand code by:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Adding explanatory comments</div>
-    <div class="option">B. Using short variable names</div>
-    <div class="option">C. Reducing line spaces</div>
-    <div class="option">D. Removing all functions</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Adding explanatory comments</div>
+    <div class="option"><span class="letter">B.</span> Using short variable names</div>
+    <div class="option"><span class="letter">C.</span> Reducing line spaces</div>
+    <div class="option"><span class="letter">D.</span> Removing all functions</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -426,10 +438,10 @@
 <div class="card-body">
   <p class="question">The three basic programming constructs are:</p>
   <div class="options">
-    <div class="option">A. Variables, loops, functions</div>
-    <div class="option">B. Parameters, conditions, output</div>
-    <div class="option correct"><span class="letter">✓ C.</span> Sequence, selection, iteration <span class="cn-note">（顺序、选择、迭代）</span></div>
-    <div class="option">D. Input, process, output</div>
+    <div class="option"><span class="letter">A.</span> Variables, loops, functions</div>
+    <div class="option"><span class="letter">B.</span> Parameters, conditions, output</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Sequence, selection, iteration <span class="cn-note">（顺序、选择、迭代）</span></div>
+    <div class="option"><span class="letter">D.</span> Input, process, output</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -447,10 +459,14 @@
 <div class="card-body">
   <p class="question">Which are <strong>good programming practices</strong>? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Use meaningful variable names</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Use whitespace for readability</div>
-    <div class="option correct"><span class="letter">✓ C.</span> Use built-in functions where suitable</div>
-    <div class="option">D. Use only global variables → <strong>Poor practice!</strong> Should minimize globals</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Use meaningful variable names</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Use whitespace for readability</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Use built-in functions where suitable</div>
+    <div class="option"><span class="letter">D.</span> Use only global variables → <strong>Poor practice!</strong> Should minimize globals</div>
+  </div>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+  <div class="explanation">
+    <strong>Explanation:</strong> Meaningful variable names, whitespace for readability, and using built-in functions are good practices. Overuse of global variables is poor practice.
   </div>
 </div>
 </div>
@@ -914,10 +930,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Which of the following belong to basic computer hardware components?</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Central Processing Unit (CPU)</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Random Access Memory (RAM)</div>
-    <div class="option">C. Operating System → <strong>Software</strong></div>
-    <div class="option correct"><span class="letter">✓ D.</span> Solid State Drive (SSD) <span class="cn-note">（固态硬盘）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Central Processing Unit (CPU)</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Random Access Memory (RAM)</div>
+    <div class="option"><span class="letter">C.</span> Operating System → <strong>Software</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Solid State Drive (SSD) <span class="cn-note">（固态硬盘）</span></div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -935,10 +951,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Which items are classified as <strong>system software</strong> <span class="cn-note">（系统软件）</span>?</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Windows 11</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Android OS</div>
-    <div class="option">C. Photoshop → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
-    <div class="option correct"><span class="letter">✓ D.</span> Device driver program <span class="cn-note">（设备驱动程序）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Windows 11</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Android OS</div>
+    <div class="option"><span class="letter">C.</span> Photoshop → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Device driver program <span class="cn-note">（设备驱动程序）</span></div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -956,10 +972,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Common network transmission media include:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Optical fiber cable <span class="cn-note">（光纤）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Twisted pair wire <span class="cn-note">（双绞线）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Bluetooth wireless signal <span class="cn-note">（蓝牙无线信号）</span></div>
-    <div class="option">D. Mechanical hard disk → Storage, not transmission</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Optical fiber cable <span class="cn-note">（光纤）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Twisted pair wire <span class="cn-note">（双绞线）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Bluetooth wireless signal <span class="cn-note">（蓝牙无线信号）</span></div>
+    <div class="option"><span class="letter">D.</span> Mechanical hard disk → Storage, not transmission</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -977,10 +993,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">In object-oriented programming, core features include:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Encapsulation <span class="cn-note">（封装）</span> — Hiding internal details</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Inheritance <span class="cn-note">（继承）</span> — Deriving new classes from existing</div>
-    <div class="option correct"><span class="letter">✓ C.</span> Polymorphism <span class="cn-note">（多态）</span> — Many forms of the same interface</div>
-    <div class="option">D. Iteration → Loop logic, not an OOP pillar</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Encapsulation <span class="cn-note">（封装）</span> — Hiding internal details</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Inheritance <span class="cn-note">（继承）</span> — Deriving new classes from existing</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Polymorphism <span class="cn-note">（多态）</span> — Many forms of the same interface</div>
+    <div class="option"><span class="letter">D.</span> Iteration → Loop logic, not an OOP pillar</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -998,8 +1014,8 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Which logic gate outputs high level only when <strong>all inputs are true</strong>?</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> AND gate — All inputs must be 1 to output 1</div>
-    <div class="option">B. OR gate — Outputs 1 if <em>any</em> input is 1</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> AND gate — All inputs must be 1 to output 1</div>
+    <div class="option"><span class="letter">B.</span> OR gate — Outputs 1 if <em>any</em> input is 1</div>
   </div>
 </div>
 </div>
@@ -1013,10 +1029,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Valid IP address formats are:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> 192.168.1.10</div>
-    <div class="option">B. 256.30.12.9 → <strong>Invalid:</strong> each octet range is 0–255 <span class="cn-note">（每个八位位组范围0-255）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> 10.0.0.55</div>
-    <div class="option correct"><span class="letter">✓ D.</span> 172.16.0.210</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> 192.168.1.10</div>
+    <div class="option"><span class="letter">B.</span> 256.30.12.9 → <strong>Invalid:</strong> each octet range is 0–255 <span class="cn-note">（每个八位位组范围0-255）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> 10.0.0.55</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> 172.16.0.210</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -1034,10 +1050,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Which data structures belong to <strong>linear structure</strong> <span class="cn-note">（线性结构）</span>?</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Linked list <span class="cn-note">（链表）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Stack <span class="cn-note">（栈）</span> — LIFO (Last-In-First-Out)</div>
-    <div class="option">C. Binary tree → <strong>Non-linear</strong> <span class="cn-note">（非线性结构）</span></div>
-    <div class="option correct"><span class="letter">✓ D.</span> Queue <span class="cn-note">（队列）</span> — FIFO (First-In-First-Out)</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Linked list <span class="cn-note">（链表）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Stack <span class="cn-note">（栈）</span> — LIFO (Last-In-First-Out)</div>
+    <div class="option"><span class="letter">C.</span> Binary tree → <strong>Non-linear</strong> <span class="cn-note">（非线性结构）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Queue <span class="cn-note">（队列）</span> — FIFO (First-In-First-Out)</div>
   </div>
 </div>
 </div>
@@ -1051,10 +1067,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Analyze the pseudocode: <code>SET sum = 0; FOR i FROM 1 TO 10; sum = sum + i; END FOR; PRINT sum</code></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Calculates sum of integers from 1 to 10</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Final output is <strong>55</strong></div>
-    <div class="option">C. Loop body executes 9 times → <strong>Wrong!</strong> Executes 10 times</div>
-    <div class="option correct"><span class="letter">✓ D.</span> Variable <code>sum</code> stores cumulative calculation result</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Calculates sum of integers from 1 to 10</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Final output is <strong>55</strong></div>
+    <div class="option"><span class="letter">C.</span> Loop body executes 9 times → <strong>Wrong!</strong> Executes 10 times</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Variable <code>sum</code> stores cumulative calculation result</div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
@@ -1072,10 +1088,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">A laptop fails to connect to local Wi-Fi. Possible causes are:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Wrong wireless connection password</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Disabled network adapter <span class="cn-note">（网络适配器被禁用）</span></div>
-    <div class="option">C. Normal router power supply → <strong>Not</strong> a cause of failure</div>
-    <div class="option correct"><span class="letter">✓ D.</span> Overdistance between device and router <span class="cn-note">（设备与路由器距离过远）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Wrong wireless connection password</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Disabled network adapter <span class="cn-note">（网络适配器被禁用）</span></div>
+    <div class="option"><span class="letter">C.</span> Normal router power supply → <strong>Not</strong> a cause of failure</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Overdistance between device and router <span class="cn-note">（设备与路由器距离过远）</span></div>
   </div>
 </div>
 </div>
@@ -1089,10 +1105,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Which behaviors <strong>violate</strong> computing professional ethics <span class="cn-note">（违反职业道德）</span>?</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Unauthorized access to others' private data <span class="cn-note">（未经授权访问他人隐私数据）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Copy commercial software without purchasing license <span class="cn-note">（未购买许可复制商业软件）</span></div>
-    <div class="option">C. Report system vulnerabilities → <strong>Good practice!</strong> <span class="cn-note">（正确行为！）</span></div>
-    <div class="option correct"><span class="letter">✓ D.</span> Spread false information and malicious programs <span class="cn-note">（传播虚假信息和恶意程序）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Unauthorized access to others' private data <span class="cn-note">（未经授权访问他人隐私数据）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Copy commercial software without purchasing license <span class="cn-note">（未购买许可复制商业软件）</span></div>
+    <div class="option"><span class="letter">C.</span> Report system vulnerabilities → <strong>Good practice!</strong> <span class="cn-note">（正确行为！）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Spread false information and malicious programs <span class="cn-note">（传播虚假信息和恶意程序）</span></div>
   </div>
 </div>
 </div>
@@ -1106,10 +1122,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Effective troubleshooting methods for computer system crash include:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Force restart the device</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Check overheating and hardware loose connection</div>
-    <div class="option">C. Randomly delete system core files → <strong>Dangerous!</strong></div>
-    <div class="option correct"><span class="letter">✓ D.</span> Scan and clean malicious software <span class="cn-note">（扫描并清除恶意软件）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Force restart the device</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Check overheating and hardware loose connection</div>
+    <div class="option"><span class="letter">C.</span> Randomly delete system core files → <strong>Dangerous!</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Scan and clean malicious software <span class="cn-note">（扫描并清除恶意软件）</span></div>
   </div>
 </div>
 </div>
@@ -1123,10 +1139,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Which statements comply with computing data protection ethics?</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Keep confidential business information undisclosed</div>
-    <div class="option">B. Share client personal information without permission → <strong>Unethical</strong></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Back up important data regularly to avoid loss <span class="cn-note">（定期备份重要数据）</span></div>
-    <div class="option">D. Modify others' stored data arbitrarily → <strong>Unethical</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Keep confidential business information undisclosed</div>
+    <div class="option"><span class="letter">B.</span> Share client personal information without permission → <strong>Unethical</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Back up important data regularly to avoid loss <span class="cn-note">（定期备份重要数据）</span></div>
+    <div class="option"><span class="letter">D.</span> Modify others' stored data arbitrarily → <strong>Unethical</strong></div>
   </div>
 </div>
 </div>
@@ -1140,10 +1156,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Factors leading to slow network running speed include:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Excessive concurrent access of network devices</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Damaged network cable interface</div>
-    <div class="option">C. Sufficient router working memory → <strong>Does not cause slowness</strong></div>
-    <div class="option correct"><span class="letter">✓ D.</span> Background large file downloading occupation</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Excessive concurrent access of network devices</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Damaged network cable interface</div>
+    <div class="option"><span class="letter">C.</span> Sufficient router working memory → <strong>Does not cause slowness</strong></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Background large file downloading occupation</div>
   </div>
 </div>
 </div>
@@ -1157,10 +1173,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Professional obligations of computer practitioners include:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Guarantee software operation safety and stability</div>
-    <div class="option">B. Conceal known program defects → <strong>Violation!</strong> <span class="cn-note">（违规！）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Abide by relevant network laws and regulations</div>
-    <div class="option correct"><span class="letter">✓ D.</span> Respect intellectual property rights <span class="cn-note">（尊重知识产权）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Guarantee software operation safety and stability</div>
+    <div class="option"><span class="letter">B.</span> Conceal known program defects → <strong>Violation!</strong> <span class="cn-note">（违规！）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Abide by relevant network laws and regulations</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Respect intellectual property rights <span class="cn-note">（尊重知识产权）</span></div>
   </div>
 </div>
 </div>
@@ -1174,10 +1190,10 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question"><code>SET num = 18; IF num > 20 THEN PRINT "Large" ELSE IF num > 10 THEN PRINT "Medium" ELSE PRINT "Small"</code></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Output is "Medium" (18 > 10 is true)</div>
-    <div class="option">B. Variable value cannot be modified → Can be changed</div>
-    <div class="option correct"><span class="letter">✓ C.</span> Code uses <strong>branch/selection structure</strong> <span class="cn-note">（分支/选择结构）</span></div>
-    <div class="option">D. num > 20 is satisfied → <strong>False:</strong> 18 is not > 20</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Output is "Medium" (18 > 10 is true)</div>
+    <div class="option"><span class="letter">B.</span> Variable value cannot be modified → Can be changed</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Code uses <strong>branch/selection structure</strong> <span class="cn-note">（分支/选择结构）</span></div>
+    <div class="option"><span class="letter">D.</span> num > 20 is satisfied → <strong>False:</strong> 18 is not > 20</div>
   </div>
 </div>
 </div>
@@ -1545,11 +1561,12 @@ function updateToggle(theme){
 }
 
 function toggleExplanation(btn) {
-    const cardBody = btn.closest('.card-body');
-    const isVisible = cardBody.querySelector('.explanation, .answer-box')?.classList.contains('visible');
-    cardBody.querySelectorAll('.answer-box, .explanation').forEach(el => {
+    const card = btn.closest('.card');
+    const isVisible = card.querySelector('.tag-answer, .explanation, .answer-box')?.classList.contains('visible');
+    card.querySelectorAll('.tag-answer, .answer-box, .explanation').forEach(el => {
         el.classList.toggle('visible', !isVisible);
     });
+    card.classList.toggle('answer-visible', !isVisible);
     btn.textContent = isVisible ? 'Show Answer 显示答案' : 'Hide Answer 隐藏答案';
 }
 </script>
