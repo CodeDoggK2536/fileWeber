@@ -167,7 +167,7 @@
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    <strong>Explanation:</strong> EEPROM (Electrically Erasable Programmable Read-Only Memory) is used for BIOS/firmware and flash memory. RAM is volatile (temporary). ROM is generally not electrically erasable. Cache is high-speed CPU buffer memory.<br>
+    <strong>Explanation:</strong> EEPROM (Electrically Erasable Programmable Read-Only Memory) is used for BIOS/firmware and <strong>flash memory</strong> <span class="cn-note">（闪存）</span>. RAM is <strong>volatile</strong> <span class="cn-note">（易失性的）</span> (temporary). ROM is generally not electrically erasable. <strong>Cache</strong> <span class="cn-note">（高速缓存）</span> is high-speed CPU buffer memory.<br>
 
   </div>
 </div>
@@ -276,7 +276,7 @@
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    <strong>Explanation:</strong> Unauthorized copying of proprietary software violates the <strong class="legislation">Copyright, Designs and Patents Act</strong>. This act protects intellectual property, including software source code.<br>
+    <strong>Explanation:</strong> <strong>Unauthorized copying</strong> <span class="cn-note">（未经授权的复制）</span> of proprietary software violates the <strong class="legislation">Copyright, Designs and Patents Act</strong>. This act protects <strong>intellectual property</strong> <span class="cn-note">（知识产权）</span>, including software source code.<br>
 
   </div>
 </div>
@@ -361,7 +361,7 @@
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    <strong>Explanation:</strong> Professional bodies like BCS have a <strong>code of conduct</strong> that sets ethical standards and professional guidelines. Members are required to adhere to it, and disciplinary actions can be taken for breaches.
+    <strong>Explanation:</strong> Professional bodies like BCS have a <strong>code of conduct</strong> that sets <strong>ethical standards</strong> <span class="cn-note">（道德标准）</span> and professional guidelines. Members are required to adhere to it, and <strong>disciplinary actions</strong> <span class="cn-note">（纪律处分）</span> can be taken for breaches.
   </div>
 </div>
 </div>
@@ -445,7 +445,7 @@
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    <strong>Explanation:</strong> The three fundamental programming constructs are: <strong>Sequence</strong> (executing in order), <strong>Selection</strong> (making decisions with if/else, switch), and <strong>Iteration</strong> (loops: for, while, do-while).
+    <strong>Explanation:</strong> The three <strong>fundamental programming constructs</strong> <span class="cn-note">（基本编程结构）</span> are: <strong>Sequence</strong> (executing in order), <strong>Selection</strong> (making decisions with if/else, switch), and <strong>Iteration</strong> (loops: for, while, do-while).
   </div>
 </div>
 </div>
@@ -481,7 +481,7 @@
 <div class="card-body">
 
 <h3>Problem Description</h3>
-<p>A program accepts integer inputs, terminates on <strong>999</strong>, and only allows values between <strong>1 and 15</strong>. It calculates the average of valid inputs and shows an error for out-of-range entries.</p>
+<p>A program accepts <strong>integer inputs</strong> <span class="cn-note">（整数输入）</span>, terminates on <strong>999</strong>, and only allows values between <strong>1 and 15</strong>. It calculates the average of valid inputs and shows an error for <strong>out-of-range</strong> <span class="cn-note">（超出范围）</span> entries.</p>
 
 <h3>Design Outline</h3>
 <ol class="points">
@@ -538,9 +538,9 @@ loopend</code></pre>
 <p><strong class="legislation">Copyright, Designs and Patents Act</strong> <span class="cn-note">（版权、设计和专利法）</span> protects software source code as intellectual property <span class="cn-note">（知识产权）</span>.</p>
 <p><strong>Copyright</strong> <span class="cn-note">（版权）</span>:</p>
 <ul class="points">
-  <li>Need creator's permission to copy</li>
-  <li>Valid for a fixed term</li>
-  <li>Protects original work automatically</li>
+  <li>Need <strong>creator's permission</strong> <span class="cn-note">（创作者许可）</span> to copy</li>
+  <li>Valid for a <strong>fixed term</strong> <span class="cn-note">（固定期限）</span></li>
+  <li>Protects <strong>original work</strong> <span class="cn-note">（原创作品）</span> automatically</li>
 </ul>
 <p><strong>Patent</strong> <span class="cn-note">（专利）</span>:</p>
 <ul class="points">
@@ -594,7 +594,7 @@ loopend</code></pre>
 <ul class="points">
   <li>Used as <strong>main primary memory (RAM)</strong></li>
   <li>Larger storage capacity</li>
-  <li>Slower than SRAM, faster than virtual memory</li>
+  <li>Slower than SRAM, faster than virtual memory <span class="cn-note">（比SRAM慢，比虚拟内存快）</span></li>
   <li>Made of <strong>transistor + capacitor</strong> <span class="cn-note">（晶体管+电容）</span></li>
   <li>Requires <strong>periodic refreshing</strong> <span class="cn-note">（需定期刷新）</span></li>
   <li>Unavailable during refresh cycles</li>
@@ -639,7 +639,7 @@ loopend</code></pre>
 <h4>Control Bus <span class="cn-note">控制总线</span></h4>
 <ul class="points">
   <li>Individual lines operate <strong>independently</strong> <span class="cn-note">（各线路独立运行）</span></li>
-  <li>Each line has a specific dedicated function</li>
+  <li>Each line has a specific <strong>dedicated function</strong> <span class="cn-note">（专用功能）</span></li>
   <li>Transmits control/timing signals</li>
   <li>Examples: Read, Write, Reset, NMI, Clock</li>
 </ul>
@@ -650,7 +650,7 @@ loopend</code></pre>
   <li>Dedicated control bus line sending an interrupt to CPU</li>
   <li><strong>Cannot be masked or ignored</strong> <span class="cn-note">（不能被屏蔽/忽略）</span></li>
   <li>Used for serious/unrecoverable hardware errors</li>
-  <li>Examples: <strong>power failure</strong>, <strong>memory parity error</strong>, <strong>system hardware fault</strong></li>
+  <li>Examples: <strong>power failure</strong> <span class="cn-note">（电源故障）</span>, <strong>memory parity error</strong> <span class="cn-note">（内存奇偶校验错误）</span>, <strong>system hardware fault</strong></li>
   <li>Forces CPU to pause current tasks and handle the emergency</li>
 </ul>
 
@@ -668,7 +668,7 @@ loopend</code></pre>
 <h4>1. Requirements Specification <span class="cn-note">需求规格说明</span></h4>
 <ul class="points">
   <li>Clear description of what the program must do</li>
-  <li>States aims, purpose, and functional requirements</li>
+  <li>States aims, purpose, and <strong>functional requirements</strong> <span class="cn-note">（功能需求）</span></li>
 </ul>
 </div>
 
@@ -697,8 +697,8 @@ loopend</code></pre>
 <ul class="points">
   <li>Testing approach: white-box / black-box <span class="cn-note">（白盒/黑盒）</span></li>
   <li><strong>Stub testing</strong> <span class="cn-note">（桩测试）</span></li>
-  <li>Stand-alone function testing</li>
-  <li>Performance and integration testing</li>
+  <li><strong>Stand-alone function testing</strong> <span class="cn-note">（独立函数测试）</span></li>
+  <li>Performance and <strong>integration testing</strong> <span class="cn-note">（集成测试）</span></li>
 </ul>
 </div>
 
@@ -706,8 +706,8 @@ loopend</code></pre>
 <h4>5. Completed Test Log <span class="cn-note">完成的测试日志</span></h4>
 <ul class="points">
   <li>Records actual results of all tests</li>
-  <li>Documents errors found and re-testing details</li>
-  <li>Full test cases, test data, screenshots of outputs</li>
+  <li>Documents errors found and <strong>re-testing</strong> <span class="cn-note">（重新测试）</span> details</li>
+  <li>Full test cases, test data, <strong>screenshots</strong> <span class="cn-note">（截图）</span> of outputs</li>
 </ul>
 </div>
 
@@ -765,7 +765,7 @@ loopend</code></pre>
 
 <h4>(a) Data Protection Act Compliance <span class="cn-note">数据保护法合规</span></h4>
 <ul class="points">
-  <li>Process data in compliance with Data Protection Act</li>
+  <li>Process data in <strong>compliance</strong> <span class="cn-note">（合规）</span> with Data Protection Act</li>
   <li>Respond to customer requests about their data</li>
   <li><strong>Retain data only as long as necessary</strong> <span class="cn-note">（数据仅在必要时保留）</span></li>
   <li>Keep data accurate and up to date</li>
@@ -784,9 +784,9 @@ loopend</code></pre>
   <li>Offer a <strong>statutory 'cooling off' period</strong> <span class="cn-note">（法定冷静期）</span> to cancel the order</li>
   <li>Send official email confirmation of all purchases</li>
   <li>Goods must be of <strong>satisfactory quality</strong> and fit for purpose <span class="cn-note">（质量合格且符合用途）</span></li>
-  <li>Consumer entitled to return faulty/unsuitable goods</li>
-  <li>Same legal rights as face-to-face retail transactions</li>
-  <li>All hidden charges must be disclosed upfront</li>
+  <li>Consumer entitled to return <strong>faulty/unsuitable goods</strong> <span class="cn-note">（有缺陷/不合适的商品）</span></li>
+  <li>Same legal rights as <strong>face-to-face retail transactions</strong> <span class="cn-note">（面对面零售交易）</span></li>
+  <li>All <strong>hidden charges</strong> <span class="cn-note">（隐藏收费）</span> must be disclosed upfront</li>
 </ul>
 
 </div>
@@ -844,7 +844,7 @@ loopend</code></pre>
 <ul class="points">
   <li>Document the chosen solution with step-by-step instructions</li>
   <li>Record any tools or resources used</li>
-  <li>Note any configuration changes made</li>
+  <li>Note any <strong>configuration changes</strong> <span class="cn-note">（配置更改）</span> made</li>
   <li>Include <strong>justification</strong> <span class="cn-note">（理由说明）</span> for the chosen approach</li>
   <li>Record alternative solutions considered and why they were rejected</li>
 </ul>
@@ -857,7 +857,7 @@ loopend</code></pre>
   <li>Document test data used and expected vs actual results</li>
   <li>Include <strong>screenshots</strong> of successful operation</li>
   <li>Note any <strong>regression testing</strong> <span class="cn-note">（回归测试）</span> performed</li>
-  <li>Confirm no new issues introduced</li>
+  <li>Confirm <strong>no new issues introduced</strong> <span class="cn-note">（确认未引入新问题）</span></li>
 </ul>
 </div>
 
@@ -932,7 +932,7 @@ loopend</code></pre>
   <div class="options">
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Central Processing Unit (CPU)</div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Random Access Memory (RAM)</div>
-    <div class="option"><span class="letter">C.</span> Operating System → <strong>Software</strong></div>
+    <div class="option"><span class="letter">C.</span> Operating System → <strong>Software</strong> <span class="cn-note">（软件）</span></div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Solid State Drive (SSD) <span class="cn-note">（固态硬盘）</span></div>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
@@ -958,7 +958,7 @@ loopend</code></pre>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    Operating systems and device drivers are system software. Photoshop is application software.
+    <strong>Operating systems</strong> <span class="cn-note">（操作系统）</span> and device drivers are system software. Photoshop is <strong>application software</strong> <span class="cn-note">（应用软件）</span>.
   </div>
 </div>
 </div>
@@ -979,7 +979,7 @@ loopend</code></pre>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    Optical fiber, twisted pair, and wireless signals are <strong>transmission media</strong> <span class="cn-note">（传输介质）</span>. A hard disk is a storage device, not a transmission medium.
+    <strong>Optical fiber</strong> <span class="cn-note">（光纤）</span>, <strong>twisted pair</strong> <span class="cn-note">（双绞线）</span>, and wireless signals are <strong>transmission media</strong> <span class="cn-note">（传输介质）</span>. A hard disk is a storage device, not a transmission medium.
   </div>
 </div>
 </div>
@@ -1000,7 +1000,7 @@ loopend</code></pre>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    The three pillars of OOP are <strong>Encapsulation, Inheritance, and Polymorphism</strong>. Iteration is a control flow concept.
+    The three <strong>pillars of OOP</strong> <span class="cn-note">（面向对象编程的三大支柱）</span> are <strong>Encapsulation, Inheritance, and Polymorphism</strong>. Iteration is a <strong>control flow</strong> <span class="cn-note">（控制流）</span> concept.
   </div>
 </div>
 </div>
@@ -1036,7 +1036,7 @@ loopend</code></pre>
   </div>
   <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    IPv4 addresses consist of 4 octets <span class="cn-note">（4个八位位组）</span>, each ranging from <strong>0 to 255</strong>. 256 is out of range.
+    <strong>IPv4</strong> <span class="cn-note">（互联网协议第四版）</span> addresses consist of 4 octets <span class="cn-note">（4个八位位组）</span>, each ranging from <strong>0 to 255</strong>. 256 is <strong>out of range</strong> <span class="cn-note">（超出范围）</span>.
   </div>
 </div>
 </div>
@@ -1088,7 +1088,7 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">A laptop fails to connect to local Wi-Fi. Possible causes are:</p>
   <div class="options">
-    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Wrong wireless connection password</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Wrong <strong>wireless connection password</strong> <span class="cn-note">（无线连接密码错误）</span></div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Disabled network adapter <span class="cn-note">（网络适配器被禁用）</span></div>
     <div class="option"><span class="letter">C.</span> Normal router power supply → <strong>Not</strong> a cause of failure</div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Overdistance between device and router <span class="cn-note">（设备与路由器距离过远）</span></div>
@@ -1105,7 +1105,7 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Which behaviors <strong>violate</strong> computing professional ethics <span class="cn-note">（违反职业道德）</span>?</p>
   <div class="options">
-    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Unauthorized access to others' private data <span class="cn-note">（未经授权访问他人隐私数据）</span></div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> <strong>Unauthorized access</strong> <span class="cn-note">（未经授权访问）</span> to others' private data</div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Copy commercial software without purchasing license <span class="cn-note">（未购买许可复制商业软件）</span></div>
     <div class="option"><span class="letter">C.</span> Report system vulnerabilities → <strong>Good practice!</strong> <span class="cn-note">（正确行为！）</span></div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Spread false information and malicious programs <span class="cn-note">（传播虚假信息和恶意程序）</span></div>
@@ -1123,7 +1123,7 @@ loopend</code></pre>
   <p class="question">Effective troubleshooting methods for computer system crash include:</p>
   <div class="options">
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Force restart the device</div>
-    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Check overheating and hardware loose connection</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>B.</span> Check overheating and <strong>hardware loose connection</strong> <span class="cn-note">（硬件连接松动）</span></div>
     <div class="option"><span class="letter">C.</span> Randomly delete system core files → <strong>Dangerous!</strong></div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Scan and clean malicious software <span class="cn-note">（扫描并清除恶意软件）</span></div>
   </div>
@@ -1173,7 +1173,7 @@ loopend</code></pre>
 <div class="card-body">
   <p class="question">Professional obligations of computer practitioners include:</p>
   <div class="options">
-    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Guarantee software operation safety and stability</div>
+    <div class="option correct"><span class="letter"><span class="chk">✓ </span>A.</span> Guarantee <strong>software operation safety</strong> <span class="cn-note">（软件运行安全）</span> and stability</div>
     <div class="option"><span class="letter">B.</span> Conceal known program defects → <strong>Violation!</strong> <span class="cn-note">（违规！）</span></div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>C.</span> Abide by relevant network laws and regulations</div>
     <div class="option correct"><span class="letter"><span class="chk">✓ </span>D.</span> Respect intellectual property rights <span class="cn-note">（尊重知识产权）</span></div>
@@ -1247,16 +1247,16 @@ loopend</code></pre>
   <td><strong>Non-volatile</strong> <span class="cn-note">（非易失性）</span></td>
 </tr>
 <tr>
-  <td>Data lost when power is off</td>
-  <td>Data retained without electricity</td>
+  <td>Data lost when power is off <span class="cn-note">（断电后数据丢失）</span></td>
+  <td>Data retained without electricity <span class="cn-note">（断电后数据保留）</span></td>
 </tr>
 <tr>
   <td>Used for <strong>real-time program running</strong> <span class="cn-note">（运行中的程序）</span></td>
   <td>Stores <strong>basic startup programs</strong> and fixed system programs <span class="cn-note">（存储基本启动程序）</span></td>
 </tr>
 <tr>
-  <td>Read/Write</td>
-  <td>Primarily Read-Only</td>
+  <td><strong>Read/Write</strong> <span class="cn-note">（读写）</span></td>
+  <td><strong>Primarily Read-Only</strong> <span class="cn-note">（主要只读）</span></td>
 </tr>
 </table>
 </div>
@@ -1297,10 +1297,10 @@ loopend</code></pre>
 <p><strong>Principle:</strong> Stack follows <strong>LIFO</strong> <span class="cn-note">（后进先出 Last-In-First-Out）</span> rule. New data is pushed onto the top; only the top element can be popped (removed).</p>
 <p><strong>Applications:</strong></p>
 <ul class="points">
-  <li>Program function calls (call stack)</li>
+  <li><strong>Program function calls (call stack)</strong> <span class="cn-note">（程序函数调用/调用栈）</span></li>
   <li>Arithmetic expression calculation <span class="cn-note">（算术表达式计算）</span></li>
   <li>Browser page back/forward navigation <span class="cn-note">（浏览器页面回退）</span></li>
-  <li>Undo operations in software</li>
+  <li><strong>Undo operations</strong> <span class="cn-note">（撤销操作）</span> in software</li>
 </ul>
 </div>
 </div>
@@ -1328,10 +1328,10 @@ loopend</code></pre>
 <tr><th>Wired 有线</th><th>Wireless 无线</th></tr>
 <tr>
   <td>Stable speed, low delay</td>
-  <td>No wiring limitation, supports mobility</td>
+  <td>No wiring limitation, supports <strong>mobility</strong> <span class="cn-note">（移动性）</span></td>
 </tr>
 <tr>
-  <td>Suitable for fixed office hosts and servers</td>
+  <td>Suitable for <strong>fixed office hosts</strong> <span class="cn-note">（固定办公主机）</span> and servers</td>
   <td>Fit for laptops and mobile terminals</td>
 </tr>
 <tr>
@@ -1389,7 +1389,7 @@ loopend</code></pre>
 <div class="card-body">
 
 <h3>Scenario</h3>
-<p>A small program accepts whole numbers, terminates at <strong>1000</strong>. Valid inputs: <strong>0–12</strong>; out-of-range values trigger an error. It displays the average of valid numbers.</p>
+<p>A small program accepts <strong>whole numbers</strong> <span class="cn-note">（整数）</span>, <strong>terminates at</strong> <span class="cn-note">（终止于）</span> <strong>1000</strong>. Valid inputs: <strong>0–12</strong>; <strong>out-of-range</strong> <span class="cn-note">（超出范围）</span> values trigger an error. It displays the average of valid numbers.</p>
 
 <h3>Design Provided:</h3>
 <pre><code>1  set total and counter to 0
