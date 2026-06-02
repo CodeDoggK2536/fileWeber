@@ -1,6 +1,7 @@
 # StudyWeb Unified Color Scheme
 
-> 来源：`public/theme.css` — 所有 HTML 文件通过 `@import url("/theme.css")` 统一引用。
+> 本文件定义 `resource/` 目录下所有 HTML 文件应遵循的配色标准。
+> 每个 HTML 文件应将下文定义的 CSS 变量直接写在 `<style>` 中（而非 `@import` 外部文件）。
 > 切换方式：在 `<html>` 上设置 `data-theme="dark"` 或 `data-theme="light"`，JS 通过 `localStorage` 持久化。
 
 ---
@@ -164,49 +165,9 @@
 
 ---
 
-## 12. 快速参考：HTML 模板片段
+## 12. 快速参考：模板说明
 
-```html
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Title</title>
-  <style>
-    @import url("/theme.css");
-
-    /* 页面自己的样式写在后面 */
-  </style>
-</head>
-<body>
-
-  <!-- 内容 -->
-
-  <!-- 主题切换按钮 -->
-  <button class="theme-toggle" id="themeBtn">&#9788;</button>
-
-  <!-- 主题切换 JS -->
-  <script>
-    (function() {
-      var btn = document.getElementById('themeBtn');
-      var root = document.documentElement;
-      var saved = localStorage.getItem('theme');
-      if (saved) { root.setAttribute('data-theme', saved); }
-      btn.textContent = (root.getAttribute('data-theme') === 'dark') ? '\u2600' : '\u263D';
-
-      btn.addEventListener('click', function() {
-        var current = root.getAttribute('data-theme');
-        var next = (current === 'dark') ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        btn.textContent = (next === 'dark') ? '\u2600' : '\u263D';
-      });
-    })();
-  </script>
-</body>
-</html>
-```
+将上文 "01. 基础色调" ~ "10. 问答 / 解析区" 中定义的 `:root { ... }` 和 `[data-theme="dark"] { ... }` CSS 变量块直接写入 HTML `<style>` 中，再编写页面自身的样式。不需要 `@import`。
 
 ### 常用功能区块 CSS（可直接复用）
 

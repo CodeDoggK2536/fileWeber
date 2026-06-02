@@ -5,7 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GU1 Exam Review Summary 考前复习汇总</title>
 <style>
-  @import url("/theme.css");
+  :root {
+    --bg: #f5f5f5; --text: #333; --text-secondary: #777; --text-muted: #777; --muted: #777;
+    --border: #e0e0e0; --table-border: #e0e0e0; --accent: #4a7ed4; --shadow: 0 2px 8px rgba(0,0,0,0.05);
+    --card: #fff; --card-bg: #fff; --bg-card: #fff;
+    --code-bg: #f0f0f5; --bg-code: #f0f0f5; --pre-bg: #f0f0f5; --code-text: #2a6bb0; --text-code: #2a6bb0;
+    --th-bg: #eeeef3; --bg-table-h: #eeeef3; --tr-even: #f7f7f7; --table-stripe: #f7f7f7;
+    --tag-bg: #e0e6ef; --tag-text: #3a6aaa; --tag-color: #3a6aaa; --badge-bg: #e0e6ef; --badge-text: #3a6aaa;
+    --badge-easy-bg: #dff0df; --badge-mid-bg: #f5edd6; --badge-hard-bg: #f5e0e0;
+    --correct: #2a8a4a; --wrong: #c0392b; --green: #2a8a4a; --orange: #b85a0e; --red: #c0392b; --purple: #7a5295;
+    --highlight: rgba(74,126,212,0.07); --note-bg: #faf3e0; --hl-bg: #faf3e0;
+    --header-bg: #eeeef3; --header-hover: #e2e2ea; --toggle-bg: #eeeef3;
+    --nav-bg: #eeeef3; --nav-text: #333; --nav-tag-bg: #e0e6ef; --nav-tag-hover: #d0d6e2;
+    --cn-color: #b85a0e; --schema-bg: #f7f7f7; --option-bg: #f7f7f7; --comp-bg: #f7f7f7;
+    --comp-border: #e0e0e0; --flow-bg: #f7f7f7; --footer-border: #e0e0e0;
+    --tag-sql-bg: #e0e6ef; --tag-func-bg: #e8e0f0; --tag-key-bg: #dff0df;
+    --topic-accent: #3a6aaa; --subheading-color: #555; --heading-color: #333; --legislation-color: #b85a0e;
+    --ans-bg: #f0f4fa; --ans-border: #c0d4ee; --ans-label: #3a6aaa; --exp-bg: #f0f7f7; --exp-border: #4a7ed4;
+    --struct-bg: #faf3e0; --struct-border: #c08820; --multi-color: #b85a0e;
+    --key-bg: #f0f4fa; --key-border: #4a7ed4; --warn-bg: #faf3e0; --warn-border: #c08820;
+    --imp-bg: #f8e8e8; --imp-border: #c0392b; --ex-bg: #f0f7f7; --ex-border: #2a8a8a;
+    --h1-color: #333; --h2-text: #333; --h2-bg: #eeeef3; --h3-color: #4a7ed4; --h4-color: #555; --q-bg: #f7f7f7;
+    --accent-soft: #f0f4fa;
+  }
+  [data-theme="dark"], .dark {
+    --bg: #15161a; --text: #e0e0e0; --text-secondary: #888; --text-muted: #888; --muted: #888;
+    --border: #2a2c32; --table-border: #2a2c32; --accent: #5b8af7; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+    --card: #1b1d21; --card-bg: #1b1d21; --bg-card: #1b1d21;
+    --code-bg: #1e2026; --bg-code: #1e2026; --pre-bg: #0e0f12; --code-text: #c0c0c0; --text-code: #e07070;
+    --th-bg: #1b1d21; --bg-table-h: #1b1d21; --tr-even: #141618; --table-stripe: #141618;
+    --tag-bg: #222429; --tag-text: #7aaaef; --tag-color: #7aaaef; --badge-bg: #222429; --badge-text: #7aaaef;
+    --badge-easy-bg: #1a2e1a; --badge-mid-bg: #2e2416; --badge-hard-bg: #2e1a1a;
+    --correct: #5aad7a; --wrong: #d06050; --green: #5aad7a; --orange: #d09040; --red: #d06050; --purple: #9a7ab5;
+    --highlight: rgba(91,138,247,0.1); --note-bg: #2e2416; --hl-bg: #2e2416;
+    --header-bg: #1b1d21; --header-hover: #292a30; --toggle-bg: #1b1d21;
+    --nav-bg: #1b1d21; --nav-text: #e0e0e0; --nav-tag-bg: #222429; --nav-tag-hover: #303336;
+    --cn-color: #d0a0a0; --schema-bg: #141618; --option-bg: #141618; --comp-bg: #141618;
+    --comp-border: #2a2c32; --flow-bg: #141618; --footer-border: #2a2c32;
+    --tag-sql-bg: #1a202f; --tag-func-bg: #221a2f; --tag-key-bg: #1a2e1a;
+    --topic-accent: #7aaaef; --subheading-color: #aaa; --heading-color: #e0e0e0; --legislation-color: #d09040;
+    --ans-bg: #1a202f; --ans-border: #3a6aaa; --ans-label: #7aaaef; --exp-bg: #1a242a; --exp-border: #5b8af7;
+    --struct-bg: #2e2416; --struct-border: #c08820; --multi-color: #d09040;
+    --key-bg: #1a202f; --key-border: #5b8af7; --warn-bg: #2e2416; --warn-border: #c08820;
+    --imp-bg: #2e1a1a; --imp-border: #d06050; --ex-bg: #1a242a; --ex-border: #3a8a8a;
+    --h1-color: #e0e0e0; --h2-text: #e0e0e0; --h2-bg: #1b1d21; --h3-color: #7aaaef; --h4-color: #aaa; --q-bg: #141618;
+    --accent-soft: #1a1b29;
+  }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height: 1.7; padding: 20px; }
@@ -37,12 +82,13 @@
   .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 600; margin-right: 4px; }
   .tag-answer { background: var(--correct); color: #fff; }
   .tag-type { background: var(--header-bg); color: var(--text-secondary); border: 1px solid var(--border); }
-  .answer-box { background: rgba(21,128,61,0.08); border: 1px solid rgba(21,128,61,0.22); border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
+  .answer-box { display: none; background: rgba(21,128,61,0.08); border: 1px solid rgba(21,128,61,0.22); border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
+  .answer-box.visible { display: block; }
   .answer-box .label { color: var(--correct); font-weight: bold; margin-bottom: 6px; }
   .explanation { margin: 8px 0; padding: 8px 12px; background: rgba(37,99,235,0.06); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; display: none; }
   .explanation.visible { display: block; }
   .toggle-explanation { display: inline-block; background: var(--accent); color: #fff; padding: 5px 14px; border-radius: 5px; cursor: pointer; font-size: 0.88em; margin: 8px 0; transition: background 0.2s, transform 0.1s; user-select: none; border: none; }
-  .toggle-explanation:hover { background: var(--heading-color); transform: translateY(-1px); }
+  .toggle-explanation:hover { background: #3a5a8a; transform: translateY(-1px); }
   .toggle-explanation:active { transform: translateY(0); }
   html[data-theme="light"] .explanation { background: rgba(37,99,235,0.06); }
   html[data-theme="light"] .answer-box { background: rgba(21,128,61,0.06); }
@@ -110,15 +156,15 @@
 <div class="card-body">
   <p class="question">Which type of memory is primarily used for <strong>firmware</strong> <span class="cn-note">（固件）</span> storage and is <strong>electrically erasable</strong> <span class="cn-note">（可电擦除的）</span>?</p>
   <div class="options">
-    <div class="option">A. RAM <span class="cn-note">— 随机存取存储器, volatile（易失性）, temporary storage</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> EEPROM <span class="cn-note">— 电可擦除可编程只读存储器</span></div>
-    <div class="option">B. ROM <span class="cn-note">— 只读存储器, not electrically erasable（不可电擦除）</span></div>
-    <div class="option">D. Cache <span class="cn-note">— 高速缓冲存储器</span></div>
+    <div class="option">A. RAM</div>
+    <div class="option correct"><span class="letter">✓ C.</span> EEPROM</div>
+    <div class="option">B. ROM</div>
+    <div class="option">D. Cache</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> EEPROM (Electrically Erasable Programmable Read-Only Memory) is used for BIOS/firmware and flash memory. RAM is volatile (temporary). ROM is generally not electrically erasable. Cache is high-speed CPU buffer memory.<br>
-    <span class="cn-note">EEPROM 用于 BIOS 和固件存储，支持电擦除。RAM 是易失性临时存储。ROM 不可电擦除。Cache 是高速 CPU 缓冲。</span>
+
   </div>
 </div>
 </div>
@@ -133,13 +179,13 @@
   <p class="question">The <strong>data bus</strong> <span class="cn-note">（数据总线）</span> performs which of the following roles? <em>(Select all that apply)</em></p>
   <div class="options">
     <div class="option correct"><span class="letter">✓ A.</span> Transfers data between memory and CPU</div>
-    <div class="option">B. Identifies memory locations for read operations → <strong>Address bus</strong> <span class="cn-note">（地址总线）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Carries binary data during I/O operations <span class="cn-note">（在输入/输出操作中传输二进制数据）</span></div>
+    <div class="option">B. Identifies memory locations for read operations → <strong>Address bus</strong></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Carries binary data during I/O operations</div>
     <div class="option">D. Manages virtual memory mapping → <strong>Memory controller / OS</strong></div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
-    <strong>Explanation:</strong> The data bus is <strong>bi-directional</strong> <span class="cn-note">（双向的）</span> and carries data between components. The address bus identifies memory locations (B). Virtual memory mapping (D) is managed by the memory controller / operating system, not the data bus.
+    <strong>Explanation:</strong> The data bus is <strong>bi-directional</strong> and carries data between components. The address bus identifies memory locations (B). Virtual memory mapping (D) is managed by the memory controller / operating system, not the data bus.
   </div>
 </div>
 </div>
@@ -153,15 +199,15 @@
 <div class="card-body">
   <p class="question">Which of the following are types of <strong>utility software</strong> <span class="cn-note">（实用工具软件）</span>? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Antivirus tools <span class="cn-note">（杀毒工具）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Disk defragmenters <span class="cn-note">（磁盘碎片整理工具）</span></div>
-    <div class="option">C. Word processors → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
-    <div class="option">D. Operating system kernels → <strong>System software</strong> <span class="cn-note">（系统软件）</span></div>
+    <div class="option correct"><span class="letter">✓ A.</span> Antivirus tools</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Disk defragmenters</div>
+    <div class="option">C. Word processors → <strong>Application software</strong></div>
+    <div class="option">D. Operating system kernels → <strong>System software</strong></div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> Utility software maintains and optimizes the system. Antivirus and disk defragmenters are utilities. Word processors are <strong>application software</strong>. OS kernels are <strong>system software</strong>.<br>
-    <span class="cn-note">实用工具软件用于维护和优化系统。杀毒和磁盘碎片整理属于工具软件。文字处理软件属于应用软件，操作系统内核属于系统软件。</span>
+
   </div>
 </div>
 </div>
@@ -180,7 +226,7 @@
     <div class="option">C. 10010101</div>
     <div class="option">D. 11111111</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> <strong>Bitwise AND</strong> <span class="cn-note">（按位与）</span> rule: 1 AND 1 = 1; otherwise 0.<br>
     <code>11011010</code> AND <code>01101101</code> = <code>01001000</code> (only bit positions where both are 1 yield 1).
@@ -197,15 +243,15 @@
 <div class="card-body">
   <p class="question">Which file attribute is cleared <strong>automatically</strong> after a full system backup?</p>
   <div class="options">
-    <div class="option">A. Hidden <span class="cn-note">（隐藏）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Archive <span class="cn-note">（存档）</span></div>
-    <div class="option">C. System <span class="cn-note">（系统）</span></div>
-    <div class="option">D. Read-only <span class="cn-note">（只读）</span></div>
+    <div class="option">A. Hidden</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Archive</div>
+    <div class="option">C. System</div>
+    <div class="option">D. Read-only</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> The <strong>archive attribute</strong> <span class="cn-note">（存档属性）</span> is cleared after a full backup to mark that the file has been backed up. The next time the file is modified, the archive attribute is set again, indicating it needs backing up again.<br>
-    <span class="cn-note">完整备份后，存档属性会被清除以标记文件已备份。下次文件被修改时，存档属性会重新设置，表示需要再次备份。</span>
+
   </div>
 </div>
 </div>
@@ -220,14 +266,14 @@
   <p class="question">A worker copies <strong>proprietary software</strong> <span class="cn-note">（专有软件）</span> from a company computer without permission. Which legislation applies?</p>
   <div class="options">
     <div class="option">A. Health and Safety Act</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Copyright, Designs and Patents Act <span class="cn-note">（版权、设计和专利法）</span></div>
-    <div class="option">C. Data Protection Act <span class="cn-note">（数据保护法）</span></div>
-    <div class="option">D. Freedom of Information Act <span class="cn-note">（信息自由法）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Copyright, Designs and Patents Act</div>
+    <div class="option">C. Data Protection Act</div>
+    <div class="option">D. Freedom of Information Act</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> Unauthorized copying of proprietary software violates the <strong class="legislation">Copyright, Designs and Patents Act</strong>. This act protects intellectual property, including software source code.<br>
-    <span class="cn-note">未经授权复制专有软件违反了版权、设计和专利法。该法案保护知识产权，包括软件源代码。</span>
+
   </div>
 </div>
 </div>
@@ -242,11 +288,11 @@
   <p class="question">Under data protection rules, an organization holding personal data must:</p>
   <div class="options">
     <div class="option">A. Keep data forever</div>
-    <div class="option correct"><span class="letter">✓ B.</span> Use data only for the original stated purpose <span class="cn-note">（仅用于原始指定目的）</span></div>
+    <div class="option correct"><span class="letter">✓ B.</span> Use data only for the original stated purpose</div>
     <div class="option">C. Share data with third parties freely</div>
     <div class="option">D. Ignore user correction requests</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> Under the <strong>Data Protection Act</strong> <span class="cn-note">（数据保护法）</span>, personal data must be processed only for the originally stated purpose, must be accurate, not kept longer than necessary, and individuals have the right to request corrections.
   </div>
@@ -262,10 +308,10 @@
 <div class="card-body">
   <p class="question">Which professional body is most relevant for <strong>computing practitioners</strong> <span class="cn-note">（计算从业者）</span>? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> BCS — Chartered Institute for IT <span class="cn-note">（英国特许信息技术学会）</span></div>
-    <div class="option">B. CIPD → HR professional body <span class="cn-note">（人力资源专业机构）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> IET — Institution of Engineering and Technology <span class="cn-note">（工程技术学会）</span></div>
-    <div class="option">D. Royal College of Physicians → Medical <span class="cn-note">（医学领域）</span></div>
+    <div class="option correct"><span class="letter">✓ A.</span> BCS — Chartered Institute for IT</div>
+    <div class="option">B. CIPD → HR professional body</div>
+    <div class="option correct"><span class="letter">✓ C.</span> IET — Institution of Engineering and Technology</div>
+    <div class="option">D. Royal College of Physicians → Medical</div>
   </div>
 </div>
 </div>
@@ -279,12 +325,12 @@
 <div class="card-body">
   <p class="question">A document that defines acceptable use of workplace computers, networks, and software is called:</p>
   <div class="options">
-    <div class="option">A. Employee contract <span class="cn-note">（员工合同）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Acceptable Use Policy <span class="cn-note">（可接受使用政策, AUP）</span></div>
+    <div class="option">A. Employee contract</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Acceptable Use Policy</div>
     <div class="option">C. Health and safety policy</div>
     <div class="option">D. Salary agreement</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> An <strong>Acceptable Use Policy (AUP)</strong> defines the rules and guidelines for using workplace computers, networks, and software. It typically covers what users can and cannot do with company IT resources.
   </div>
@@ -300,12 +346,12 @@
 <div class="card-body">
   <p class="question">Members of a professional computing body must follow the organization's:</p>
   <div class="options">
-    <div class="option">A. Membership fee rules <span class="cn-note">（会员费规则）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Code of conduct <span class="cn-note">（行为准则）</span></div>
-    <div class="option">C. Recruitment policy <span class="cn-note">（招聘政策）</span></div>
-    <div class="option">D. Training schedule <span class="cn-note">（培训日程）</span></div>
+    <div class="option">A. Membership fee rules</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Code of conduct</div>
+    <div class="option">C. Recruitment policy</div>
+    <div class="option">D. Training schedule</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> Professional bodies like BCS have a <strong>code of conduct</strong> that sets ethical standards and professional guidelines. Members are required to adhere to it, and disciplinary actions can be taken for breaches.
   </div>
@@ -322,11 +368,11 @@
   <p class="question">Which of the following are examples of <strong>selection</strong> programming constructs <span class="cn-note">（选择结构）</span>? <em>(Select all that apply)</em></p>
   <div class="options">
     <div class="option correct"><span class="letter">✓ A.</span> If…then…else</div>
-    <div class="option">B. For loop → <strong>Iteration</strong> <span class="cn-note">（迭代）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Case / Switch <span class="cn-note">（分支选择）</span></div>
-    <div class="option">D. Do…while → <strong>Iteration</strong> <span class="cn-note">（迭代）</span></div>
+    <div class="option">B. For loop → <strong>Iteration</strong></div>
+    <div class="option correct"><span class="letter">✓ C.</span> Case / Switch</div>
+    <div class="option">D. Do…while → <strong>Iteration</strong></div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> Selection constructs make <strong>decisions</strong> based on conditions: If…then…else and Case/Switch. For loop and Do…while are <strong>iteration</strong> <span class="cn-note">（迭代）</span> constructs. The three basic constructs are: <strong>Sequence, Selection, Iteration</strong> <span class="cn-note">（顺序、选择、迭代）</span>.
   </div>
@@ -342,10 +388,10 @@
 <div class="card-body">
   <p class="question">Which variable type is used to store <strong>whole numbers only</strong> <span class="cn-note">（仅存储整数）</span>?</p>
   <div class="options">
-    <div class="option">A. Real → decimals <span class="cn-note">（实数/小数）</span></div>
-    <div class="option">B. Character → single symbol <span class="cn-note">（单个字符）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Integer <span class="cn-note">（整型）</span></div>
-    <div class="option">D. String → text <span class="cn-note">（字符串/文本）</span></div>
+    <div class="option">A. Real → decimals</div>
+    <div class="option">B. Character → single symbol</div>
+    <div class="option correct"><span class="letter">✓ C.</span> Integer</div>
+    <div class="option">D. String → text</div>
   </div>
 </div>
 </div>
@@ -359,12 +405,12 @@
 <div class="card-body">
   <p class="question">Internal program documentation helps developers understand code by:</p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Adding explanatory comments <span class="cn-note">（添加解释性注释）</span></div>
-    <div class="option">B. Using short variable names <span class="cn-note">— poor practice</span></div>
-    <div class="option">C. Reducing line spaces <span class="cn-note">— reduces readability</span></div>
-    <div class="option">D. Removing all functions <span class="cn-note">— destructive</span></div>
+    <div class="option correct"><span class="letter">✓ A.</span> Adding explanatory comments</div>
+    <div class="option">B. Using short variable names</div>
+    <div class="option">C. Reducing line spaces</div>
+    <div class="option">D. Removing all functions</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> Internal documentation primarily uses <strong>comments</strong> and meaningful names. Short variable names, reduced line spaces, and removing functions are <em>not</em> good documentation practices.
   </div>
@@ -385,7 +431,7 @@
     <div class="option correct"><span class="letter">✓ C.</span> Sequence, selection, iteration <span class="cn-note">（顺序、选择、迭代）</span></div>
     <div class="option">D. Input, process, output</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     <strong>Explanation:</strong> The three fundamental programming constructs are: <strong>Sequence</strong> (executing in order), <strong>Selection</strong> (making decisions with if/else, switch), and <strong>Iteration</strong> (loops: for, while, do-while).
   </div>
@@ -401,10 +447,10 @@
 <div class="card-body">
   <p class="question">Which are <strong>good programming practices</strong>? <em>(Select all that apply)</em></p>
   <div class="options">
-    <div class="option correct"><span class="letter">✓ A.</span> Use meaningful variable names <span class="cn-note">（使用有意义的变量名）</span></div>
-    <div class="option correct"><span class="letter">✓ B.</span> Use whitespace for readability <span class="cn-note">（使用空白提高可读性）</span></div>
-    <div class="option correct"><span class="letter">✓ C.</span> Use built-in functions where suitable <span class="cn-note">（适当使用内置函数）</span></div>
-    <div class="option">D. Use only global variables → <strong>Poor practice!</strong> Should minimize globals <span class="cn-note">（应尽量减少全局变量）</span></div>
+    <div class="option correct"><span class="letter">✓ A.</span> Use meaningful variable names</div>
+    <div class="option correct"><span class="letter">✓ B.</span> Use whitespace for readability</div>
+    <div class="option correct"><span class="letter">✓ C.</span> Use built-in functions where suitable</div>
+    <div class="option">D. Use only global variables → <strong>Poor practice!</strong> Should minimize globals</div>
   </div>
 </div>
 </div>
@@ -443,14 +489,15 @@
   <tr><td>Invalid entries</td><td>-2, 20</td><td>error msg</td><td style="color:var(--wrong)">no error</td></tr>
 </table>
 
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
 <div class="answer-box">
 <div class="label">(a) Troubleshooting Steps (11 marks)</div>
 <h4>Debugging Steps 调试步骤:</h4>
 <ul class="points">
-  <li><strong>Verify design matches requirements</strong> <span class="cn-note">（验证设计与需求一致）</span></li>
-  <li><strong>Verify source code matches design logic</strong> <span class="cn-note">（验证源代码与设计逻辑一致）</span></li>
-  <li><strong>Verify test plan covers all requirements</strong> <span class="cn-note">（验证测试计划涵盖所有需求）</span></li>
-  <li><strong>Check testing process for manual mistakes</strong>; if found, redo testing <span class="cn-note">（检查测试过程中的手动错误，如有则重测）</span></li>
+  <li><strong>Verify design matches requirements</strong></li>
+  <li><strong>Verify source code matches design logic</strong></li>
+  <li><strong>Verify test plan covers all requirements</strong></li>
+  <li><strong>Check testing process for manual mistakes</strong>; if found, redo testing</li>
 </ul>
 
 <h4>Bugs Found 发现的错误:</h4>
@@ -467,7 +514,7 @@
     endif
     get value
 loopend</code></pre>
-<p class="cn-note">关键在于：无效值的错误提示必须显示，但计数器和总和只有在有效值时才增加，否则平均值会计算错误。</p>
+
 </div>
 
 <div class="answer-box">
@@ -475,16 +522,16 @@ loopend</code></pre>
 <p><strong class="legislation">Copyright, Designs and Patents Act</strong> <span class="cn-note">（版权、设计和专利法）</span> protects software source code as intellectual property <span class="cn-note">（知识产权）</span>.</p>
 <p><strong>Copyright</strong> <span class="cn-note">（版权）</span>:</p>
 <ul class="points">
-  <li>Need creator's permission to copy <span class="cn-note">（复制需获得创作者许可）</span></li>
-  <li>Valid for a fixed term <span class="cn-note">（在固定期限内有效）</span></li>
-  <li>Protects original work automatically <span class="cn-note">（自动保护原创作品）</span></li>
+  <li>Need creator's permission to copy</li>
+  <li>Valid for a fixed term</li>
+  <li>Protects original work automatically</li>
 </ul>
 <p><strong>Patent</strong> <span class="cn-note">（专利）</span>:</p>
 <ul class="points">
-  <li>Creator may apply for a patent <span class="cn-note">（创作者可申请专利）</span></li>
-  <li>Grants exclusive rights if approved <span class="cn-note">（如获批则授予专有权）</span></li>
-  <li>Patents can be sold or licensed <span class="cn-note">（专利可出售或许可）</span></li>
-  <li>Protects functional inventions <span class="cn-note">（保护功能性发明）</span></li>
+  <li>Creator may apply for a patent</li>
+  <li>Grants exclusive rights if approved</li>
+  <li>Patents can be sold or licensed</li>
+  <li>Protects functional inventions</li>
 </ul>
 </div>
 
@@ -510,7 +557,7 @@ loopend</code></pre>
   <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
   <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
 </table>
-<p class="cn-note">提示：AND 运算只有全真才真；OR 运算有真则真；NOT 取反。逐列计算即可。</p>
+
 
 <h4>(b) SRAM &amp; DRAM <span class="cn-note">（静态RAM与动态RAM）</span></h4>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
@@ -523,7 +570,7 @@ loopend</code></pre>
   <li>Made of <strong>flip-flops</strong> <span class="cn-note">（由触发器构成）</span></li>
   <li>No periodic refreshing needed</li>
   <li>More expensive, lower density, higher power</li>
-  <li>Volatile <span class="cn-note">（易失性，断电数据丢失）</span></li>
+  <li>Volatile</li>
 </ul>
 </div>
 <div class="key-point">
@@ -536,7 +583,7 @@ loopend</code></pre>
   <li>Requires <strong>periodic refreshing</strong> <span class="cn-note">（需定期刷新）</span></li>
   <li>Unavailable during refresh cycles</li>
   <li>Cheaper, higher density, lower power</li>
-  <li>Volatile <span class="cn-note">（断电数据丢失）</span></li>
+  <li>Volatile</li>
 </ul>
 </div>
 </div>
@@ -872,7 +919,7 @@ loopend</code></pre>
     <div class="option">C. Operating System → <strong>Software</strong></div>
     <div class="option correct"><span class="letter">✓ D.</span> Solid State Drive (SSD) <span class="cn-note">（固态硬盘）</span></div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     CPU, RAM, and SSD are physical <strong>hardware</strong> <span class="cn-note">（硬件）</span>. Operating System is <strong>system software</strong> <span class="cn-note">（系统软件）</span>.
   </div>
@@ -893,7 +940,7 @@ loopend</code></pre>
     <div class="option">C. Photoshop → <strong>Application software</strong> <span class="cn-note">（应用软件）</span></div>
     <div class="option correct"><span class="letter">✓ D.</span> Device driver program <span class="cn-note">（设备驱动程序）</span></div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     Operating systems and device drivers are system software. Photoshop is application software.
   </div>
@@ -914,7 +961,7 @@ loopend</code></pre>
     <div class="option correct"><span class="letter">✓ C.</span> Bluetooth wireless signal <span class="cn-note">（蓝牙无线信号）</span></div>
     <div class="option">D. Mechanical hard disk → Storage, not transmission</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     Optical fiber, twisted pair, and wireless signals are <strong>transmission media</strong> <span class="cn-note">（传输介质）</span>. A hard disk is a storage device, not a transmission medium.
   </div>
@@ -935,7 +982,7 @@ loopend</code></pre>
     <div class="option correct"><span class="letter">✓ C.</span> Polymorphism <span class="cn-note">（多态）</span> — Many forms of the same interface</div>
     <div class="option">D. Iteration → Loop logic, not an OOP pillar</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     The three pillars of OOP are <strong>Encapsulation, Inheritance, and Polymorphism</strong>. Iteration is a control flow concept.
   </div>
@@ -971,7 +1018,7 @@ loopend</code></pre>
     <div class="option correct"><span class="letter">✓ C.</span> 10.0.0.55</div>
     <div class="option correct"><span class="letter">✓ D.</span> 172.16.0.210</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     IPv4 addresses consist of 4 octets <span class="cn-note">（4个八位位组）</span>, each ranging from <strong>0 to 255</strong>. 256 is out of range.
   </div>
@@ -1009,7 +1056,7 @@ loopend</code></pre>
     <div class="option">C. Loop body executes 9 times → <strong>Wrong!</strong> Executes 10 times</div>
     <div class="option correct"><span class="letter">✓ D.</span> Variable <code>sum</code> stores cumulative calculation result</div>
   </div>
-  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Explanation 显示解析</button>
+  <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
   <div class="explanation">
     The loop runs 10 times (1 through 10). Sum = 1+2+...+10 = <strong>55</strong>. This is a common <strong>accumulation algorithm</strong> <span class="cn-note">（累加算法）</span>.
   </div>
@@ -1355,6 +1402,7 @@ loopend</code></pre>
 <tr><td>Only values > 10</td><td>16,14,1000</td><td>Errors + Average = 0</td><td style="color:var(--wrong)">Errors + Average = 15 ✗</td></tr>
 </table>
 
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
 <div class="answer-box">
 <div class="label">(a) Debugging Steps (11 marks)</div>
 
@@ -1497,17 +1545,12 @@ function updateToggle(theme){
 }
 
 function toggleExplanation(btn) {
-    const explanation = btn.nextElementSibling;
-    if (explanation && explanation.classList.contains('explanation')) {
-        const isVisible = explanation.classList.contains('visible');
-        if (isVisible) {
-            explanation.classList.remove('visible');
-            btn.textContent = 'Show Explanation 显示解析';
-        } else {
-            explanation.classList.add('visible');
-            btn.textContent = 'Hide Explanation 隐藏解析';
-        }
-    }
+    const cardBody = btn.closest('.card-body');
+    const isVisible = cardBody.querySelector('.explanation, .answer-box')?.classList.contains('visible');
+    cardBody.querySelectorAll('.answer-box, .explanation').forEach(el => {
+        el.classList.toggle('visible', !isVisible);
+    });
+    btn.textContent = isVisible ? 'Show Answer 显示答案' : 'Hide Answer 隐藏答案';
 }
 </script>
 

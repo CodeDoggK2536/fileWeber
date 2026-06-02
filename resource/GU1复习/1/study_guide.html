@@ -5,7 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GU1 Study Guide - Complete Knowledge Points</title>
     <style>
-        @import url("/theme.css");
+        :root {
+          --bg: #f5f5f5; --text: #333; --text-secondary: #777; --text-muted: #777; --muted: #777;
+          --border: #e0e0e0; --table-border: #e0e0e0; --accent: #4a7ed4; --shadow: 0 2px 8px rgba(0,0,0,0.05);
+          --card: #fff; --card-bg: #fff; --bg-card: #fff;
+          --code-bg: #f0f0f5; --bg-code: #f0f0f5; --pre-bg: #f0f0f5; --code-text: #2a6bb0; --text-code: #2a6bb0;
+          --th-bg: #eeeef3; --bg-table-h: #eeeef3; --tr-even: #f7f7f7; --table-stripe: #f7f7f7;
+          --tag-bg: #e0e6ef; --tag-text: #3a6aaa; --tag-color: #3a6aaa; --badge-bg: #e0e6ef; --badge-text: #3a6aaa;
+          --badge-easy-bg: #dff0df; --badge-mid-bg: #f5edd6; --badge-hard-bg: #f5e0e0;
+          --correct: #2a8a4a; --wrong: #c0392b; --green: #2a8a4a; --orange: #b85a0e; --red: #c0392b; --purple: #7a5295;
+          --highlight: rgba(74,126,212,0.07); --note-bg: #faf3e0; --hl-bg: #faf3e0;
+          --header-bg: #eeeef3; --header-hover: #e2e2ea; --toggle-bg: #eeeef3;
+          --nav-bg: #eeeef3; --nav-text: #333; --nav-tag-bg: #e0e6ef; --nav-tag-hover: #d0d6e2;
+          --cn-color: #b85a0e; --schema-bg: #f7f7f7; --option-bg: #f7f7f7; --comp-bg: #f7f7f7;
+          --comp-border: #e0e0e0; --flow-bg: #f7f7f7; --footer-border: #e0e0e0;
+          --tag-sql-bg: #e0e6ef; --tag-func-bg: #e8e0f0; --tag-key-bg: #dff0df;
+          --topic-accent: #3a6aaa; --subheading-color: #555; --heading-color: #333; --legislation-color: #b85a0e;
+          --ans-bg: #f0f4fa; --ans-border: #c0d4ee; --ans-label: #3a6aaa; --exp-bg: #f0f7f7; --exp-border: #4a7ed4;
+          --struct-bg: #faf3e0; --struct-border: #c08820; --multi-color: #b85a0e;
+          --key-bg: #f0f4fa; --key-border: #4a7ed4; --warn-bg: #faf3e0; --warn-border: #c08820;
+          --imp-bg: #f8e8e8; --imp-border: #c0392b; --ex-bg: #f0f7f7; --ex-border: #2a8a8a;
+          --h1-color: #333; --h2-text: #333; --h2-bg: #eeeef3; --h3-color: #4a7ed4; --h4-color: #555; --q-bg: #f7f7f7;
+          --accent-soft: #f0f4fa;
+        }
+        [data-theme="dark"], .dark {
+          --bg: #15161a; --text: #e0e0e0; --text-secondary: #888; --text-muted: #888; --muted: #888;
+          --border: #2a2c32; --table-border: #2a2c32; --accent: #5b8af7; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+          --card: #1b1d21; --card-bg: #1b1d21; --bg-card: #1b1d21;
+          --code-bg: #1e2026; --bg-code: #1e2026; --pre-bg: #0e0f12; --code-text: #c0c0c0; --text-code: #e07070;
+          --th-bg: #1b1d21; --bg-table-h: #1b1d21; --tr-even: #141618; --table-stripe: #141618;
+          --tag-bg: #222429; --tag-text: #7aaaef; --tag-color: #7aaaef; --badge-bg: #222429; --badge-text: #7aaaef;
+          --badge-easy-bg: #1a2e1a; --badge-mid-bg: #2e2416; --badge-hard-bg: #2e1a1a;
+          --correct: #5aad7a; --wrong: #d06050; --green: #5aad7a; --orange: #d09040; --red: #d06050; --purple: #9a7ab5;
+          --highlight: rgba(91,138,247,0.1); --note-bg: #2e2416; --hl-bg: #2e2416;
+          --header-bg: #1b1d21; --header-hover: #292a30; --toggle-bg: #1b1d21;
+          --nav-bg: #1b1d21; --nav-text: #e0e0e0; --nav-tag-bg: #222429; --nav-tag-hover: #303336;
+          --cn-color: #d0a0a0; --schema-bg: #141618; --option-bg: #141618; --comp-bg: #141618;
+          --comp-border: #2a2c32; --flow-bg: #141618; --footer-border: #2a2c32;
+          --tag-sql-bg: #1a202f; --tag-func-bg: #221a2f; --tag-key-bg: #1a2e1a;
+          --topic-accent: #7aaaef; --subheading-color: #aaa; --heading-color: #e0e0e0; --legislation-color: #d09040;
+          --ans-bg: #1a202f; --ans-border: #3a6aaa; --ans-label: #7aaaef; --exp-bg: #1a242a; --exp-border: #5b8af7;
+          --struct-bg: #2e2416; --struct-border: #c08820; --multi-color: #d09040;
+          --key-bg: #1a202f; --key-border: #5b8af7; --warn-bg: #2e2416; --warn-border: #c08820;
+          --imp-bg: #2e1a1a; --imp-border: #d06050; --ex-bg: #1a242a; --ex-border: #3a8a8a;
+          --h1-color: #e0e0e0; --h2-text: #e0e0e0; --h2-bg: #1b1d21; --h3-color: #7aaaef; --h4-color: #aaa; --q-bg: #141618;
+          --accent-soft: #1a1b29;
+        }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 20px; transition: background 0.3s, color 0.3s; }
