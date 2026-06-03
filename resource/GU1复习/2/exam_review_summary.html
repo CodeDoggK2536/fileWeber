@@ -481,28 +481,30 @@
 <div class="card-body">
 
 <h3>Problem Description</h3>
-<p>A program accepts <strong>integer inputs</strong> <span class="cn-note">（整数输入）</span>, terminates on <strong>999</strong>, and only allows values between <strong>1 and 15</strong>. It calculates the average of valid inputs and shows an error for <strong>out-of-range</strong> <span class="cn-note">（超出范围）</span> entries.</p>
+<p>A program accepts <strong>whole numbers</strong> <span class="cn-note">（整数）</span>, terminates on <strong>1000</strong>, and only allows values between <strong>0 and 12</strong>. It calculates the average of valid inputs and shows an error for <strong>out-of-range</strong> <span class="cn-note">（超出范围）</span> entries.</p>
 
 <h3>Design Outline</h3>
 <ol class="points">
-  <li>Initialize <code>sum</code> and <code>count</code> to <strong>0</strong></li>
+  <li>Set <code>total</code> and <code>counter</code> to <strong>0</strong></li>
   <li>Get input <code>value</code></li>
-  <li>Loop while value ≠ <strong>999</strong></li>
-  <li>If value < 1 OR value > 15 → display error</li>
-  <li>Else: add value to <code>sum</code>, increment <code>count</code></li>
+  <li>Loop while value ≠ <strong>1000</strong></li>
+  <li>If value &lt; 0 OR value &gt; 12 → display error</li>
+  <li>Add 1 to <code>counter</code></li>
+  <li>Add value to <code>total</code></li>
   <li>Get next input</li>
   <li>End loop</li>
-  <li>If count = 0 → average = 0</li>
-  <li>Else: average = sum / count</li>
+  <li>If counter = 0 → average = 0</li>
+  <li>Else: average = total / counter</li>
   <li>Display average</li>
 </ol>
 
 <h3>Test Results (Mismatches)</h3>
 <table>
-  <tr><th>Test</th><th>Data</th><th>Expected</th><th>Actual</th></tr>
-  <tr><td>Only 999 entered</td><td>999</td><td>0</td><td style="color:var(--wrong)">5</td></tr>
-  <tr><td>Valid entries</td><td>2,3,4,999</td><td>3</td><td style="color:var(--wrong)">wrong</td></tr>
-  <tr><td>Invalid entries</td><td>-2, 20</td><td>error msg</td><td style="color:var(--wrong)">no error</td></tr>
+  <tr><th>Test Case</th><th>Data</th><th>Expected</th><th>Actual</th></tr>
+  <tr><td>Only terminating value entered</td><td>1000</td><td>Average = 0</td><td style="color:var(--correct)">Average = 0 ✓</td></tr>
+  <tr><td>5 valid values entered</td><td>6, 5, 4, 5, 5, 1000</td><td>Average = 5</td><td style="color:var(--correct)">Average = 5 ✓</td></tr>
+  <tr><td>Mix of valid and invalid values</td><td>4, 6, -5, 1000</td><td>Error for -5; Average = 5</td><td style="color:var(--wrong)">Error for -5; Average = 1.6</td></tr>
+  <tr><td>Only values &gt; 10 entered</td><td>16, 14, 1000</td><td>Error for 16; Error for 14; Average = 0</td><td style="color:var(--wrong)">Error for 16; Error for 14; Average = 15</td></tr>
 </table>
 
 <button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
@@ -520,9 +522,9 @@
 <p>The main bug is that <strong>invalid values</strong> <span class="cn-note">（无效值）</span> still cause <code>counter</code> and <code>total</code> to be incremented, leading to incorrect averages. The error message is displayed, but the invalid value is still included in the calculation.</p>
 
 <h4>Fix 修复方案:</h4>
-<p>Move lines 6–7 (<code>add 1 to counter</code>, <code>add value to total</code>) inside an <code>else</code> block so they only execute for valid values:</p>
-<pre><code>loop while value != 999
-    if value < 1 or value > 12 then
+<p>The <strong>pseudocode</strong> <span class="cn-note">（伪代码）</span> lacks an <code>else</code> clause <span class="cn-note">（缺少else分支）</span>. Lines that increment <code>counter</code> and <code>total</code> must be moved inside an <code>else</code> block so they only execute for <strong>valid</strong> values:</p>
+<pre><code>loop while value != 1000
+    if value &lt; 0 or value &gt; 12 then
         display error
     else
         add 1 to counter

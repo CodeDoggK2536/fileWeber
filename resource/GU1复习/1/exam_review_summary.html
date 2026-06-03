@@ -310,32 +310,38 @@
         <div class="exam-section">
             <div class="structured">
                 <div class="question-title">Program Description:</div>
-                <p>A program accepts integer inputs, terminates on 999, and only allows values between 1 and 15. It calculates the average of valid inputs and shows an error for out-of-range entries.</p>
+                <p>A program accepts whole numbers <span class="cn">(整数)</span>, terminates on 1000, and only allows values between 0 and 12. It calculates the average of valid inputs and shows an error for out-of-range <span class="cn">(超出范围)</span> entries.</p>
                 <div class="code-block">
-1. Initialize sum and count to 0<br>
-2. Get input value<br>
-3. Loop while value ≠ 999<br>
-4. &nbsp;&nbsp;If value < 1 OR value > 15: display error<br>
-5. &nbsp;&nbsp;Else: add value to sum, increment count<br>
-6. &nbsp;&nbsp;Get next input<br>
-7. End loop<br>
-8. If count = 0: average = 0<br>
-9. Else: average = sum / count<br>
-10. Display average
+1. Set total and counter to 0<br>
+2. Get value<br>
+3. Loop while value ≠ 1000<br>
+4. &nbsp;&nbsp;If value &lt; 0 OR value &gt; 12: display error<br>
+5. &nbsp;&nbsp;End if<br>
+6. &nbsp;&nbsp;Add 1 to counter<br>
+7. &nbsp;&nbsp;Add value to total<br>
+8. &nbsp;&nbsp;Get next value<br>
+9. End loop<br>
+10. If counter = 0: average = 0<br>
+11. Else: average = total / counter<br>
+12. Display average
                 </div>
             </div>
 
             <h3>Testing Mismatches Found:</h3>
             <div class="question">
-                <div class="options">
-                    <div class="option">• Only 999 entered → average shows 5 (expected 0)</div>
-                    <div class="option">• Valid entries 2,3,4,999 → average wrong</div>
-                    <div class="option">• Invalid entries like -2 or 20 show no error message</div>
-                </div>
+                <table>
+                    <tr><th>Test Case</th><th>Data</th><th>Expected Result</th><th>Actual Result</th></tr>
+                    <tr><td>Only terminating value <span class="cn">(仅终止值)</span> entered</td><td>1000</td><td>Average = 0</td><td style="color:var(--correct)">Average = 0 ✓</td></tr>
+                    <tr><td>5 valid values entered</td><td>6, 5, 4, 5, 5, 1000</td><td>Average = 5</td><td style="color:var(--correct)">Average = 5 ✓</td></tr>
+                    <tr><td>Mix of valid and invalid <span class="cn">(混合有效与无效值)</span></td><td>4, 6, -5, 1000</td><td>Error for -5;<br>Average = 5</td><td style="color:var(--wrong)">Error for -5;<br>Average = 1.6</td></tr>
+                    <tr><td>Only values &gt; 10 entered</td><td>16, 14, 1000</td><td>Error for 16;<br>Error for 14;<br>Average = 0</td><td style="color:var(--wrong)">Error for 16;<br>Error for 14;<br>Average = 15</td></tr>
+                </table>
             </div>
 
-            <h3>(a) Troubleshooting steps (11 marks)</h3>
-            <div class="answer">
+            <div class="question">
+                <h3>(a) Troubleshooting steps (11 marks)</h3>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
                 <p><strong>According to SDLC <span class="cn">(软件开发生命周期)</span>, errors should be introduced in the following phases:</strong></p>
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Design phase <span class="cn">(设计阶段)</span></li>
@@ -351,15 +357,31 @@
                 </ul>
                 <p><strong>Potential bugs found:</strong></p>
                 <ul style="margin:10px 0 10px 20px;">
-                    <li>If we input an invalid value (such as 13), it reports an error message</li>
-                    <li>However, the variable counter <span class="cn">(计数器)</span> and total are increased, which makes incorrect average value</li>
+                    <li>If we input an invalid value (e.g. -5 or 16), it correctly reports an error message</li>
+                    <li>However, the variable counter <span class="cn">(计数器)</span> and total are still increased for invalid values, which makes the average incorrect</li>
                 </ul>
+                <p><strong>Fix <span class="cn">(修复方案)</span>:</strong></p>
+                <p>The pseudocode <span class="cn">(伪代码)</span> lacks an <code>else</code> clause <span class="cn">(缺少else分支)</span>. Lines that increment counter and total must be moved inside an <code>else</code> block so they only execute for valid values:</p>
+                <div class="code-block">
+Loop while value ≠ 1000<br>
+&nbsp;&nbsp;If value &lt; 0 OR value &gt; 12: display error<br>
+&nbsp;&nbsp;Else:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Add 1 to counter<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Add value to total<br>
+&nbsp;&nbsp;End if<br>
+&nbsp;&nbsp;Get next value<br>
+End loop
+                </div>
+            </div>
+                <div class="explanation" style="display:none"></div>
             </div>
 
-            <h3>(b) Legislation protecting source code as intellectual property (4 marks)</h3>
-            <div class="answer">
+            <div class="question">
+                <h3>(b) Legislation protecting source code as intellectual property (4 marks)</h3>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
                 <p><strong>Copyright, Designs and Patents Act <span class="cn">(版权、设计和专利法)</span></strong></p>
-                <p><strong>Copyright:</strong></p>
+                <p><strong>Copyright <span class="cn">(版权)</span>:</strong></p>
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Need creator's permission to copy</li>
                     <li>Valid for a fixed term <span class="cn">(固定期限)</span></li>
@@ -374,6 +396,8 @@
                     <li>Patents can be sold or licensed to others</li>
                     <li>Protects functional inventions <span class="cn">(保护功能性发明)</span></li>
                 </ul>
+            </div>
+                <div class="explanation" style="display:none"></div>
             </div>
         </div>
 
