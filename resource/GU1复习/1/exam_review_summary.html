@@ -408,22 +408,29 @@ End loop
             </div>
         </div>
 
-        <h2 id="exam1-s3">Mock Exam 1 - Section 3: Written Questions (10 marks each)</h2>
+        <h2 id="exam1-s3">Mock Exam 1 - Section 3: Written Questions</h2>
         <div class="exam-section">
+            <p class="multi-select">* Answer ANY 7 questions. Each question is worth 10 marks. (从8题中选做7题，每题10分)</p>
 
             <h3>Q1(a) Truth Table</h3>
             <div class="question">
+                <div class="question-title">Complete the <strong>truth table</strong> <span class="cn">(真值表)</span> for the <strong>logic expression</strong> <span class="cn">(逻辑表达式)</span>: <code>NOT ((A AND B) OR (NOT B))</code>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+            <div class="answer">
                 <table>
-                    <tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>A OR C</th><th>NOT A</th><th>NOT ((A AND B) OR (NOT B))</th></tr>
-                    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-                    <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
-                    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
-                    <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-                    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                    <tr><th>A</th><th>B</th><th>NOT B</th><th>A AND B</th><th>(A AND B) OR (NOT B)</th><th>NOT ((A AND B) OR (NOT B))</th></tr>
+                    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+                    <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
                 </table>
+            </div>
             </div>
 
             <h3>Q1(b) SRAM and DRAM</h3>
+            <div class="question">
+                <div class="question-title">Explain the purpose and operation of <strong>SRAM</strong> <span class="cn">(静态随机存取存储器)</span> and <strong>DRAM</strong> <span class="cn">(动态随机存取存储器)</span> in a computer system.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <p><strong>Static RAM (SRAM) <span class="cn">(静态随机存取存储器)</span>:</strong></p>
                 <ul style="margin:10px 0 10px 20px;">
@@ -448,8 +455,12 @@ End loop
                     <li>Volatile <span class="cn">(易失性)</span> memory; loses data when power is cut off</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q2(a) Three Buses</h3>
+            <div class="question">
+                <div class="question-title">Describe the function of the <strong>address bus</strong> <span class="cn">(地址总线)</span>, <strong>data bus</strong> <span class="cn">(数据总线)</span>, and <strong>control bus</strong> <span class="cn">(控制总线)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <p><strong>Address Bus <span class="cn">(地址总线)</span>:</strong></p>
                 <ul style="margin:10px 0 10px 20px;">
@@ -471,8 +482,12 @@ End loop
                     <li>Example signals: Read, Write, Reset, NMI, Clock</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q2(b) Non-Maskable Interrupt (NMI) <span class="cn">(不可屏蔽中断)</span></h3>
+            <div class="question">
+                <div class="question-title">Explain the purpose of a <strong>Non-Maskable Interrupt (NMI)</strong> <span class="cn">(不可屏蔽中断)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>NMI is a dedicated control bus line that sends an interrupt signal to the CPU</li>
@@ -482,8 +497,12 @@ End loop
                     <li>Forces the CPU to pause current tasks and handle critical emergencies immediately</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q3. Five Main Sections of a Technical Program Manual <span class="cn">(技术程序手册)</span></h3>
+            <div class="question">
+                <div class="question-title">A technical program manual includes five main sections. Name each section and explain its content.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <table>
                     <tr><th>Section</th><th>Content</th></tr>
@@ -494,16 +513,24 @@ End loop
                     <tr><td><strong>Completed Test Log</strong> <span class="cn">(测试日志)</span></td><td>Actual results of all tests; errors found and re-testing details; test data used; screenshots of test outputs</td></tr>
                 </table>
             </div>
+            </div>
 
             <h3>Q4(a) Built-in Functions <span class="cn">(内置函数)</span> Examples</h3>
+            <div class="question">
+                <div class="question-title">Give two examples of <strong>built-in functions</strong> <span class="cn">(内置函数)</span> in a common programming language.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Java: String.length(), String.trim(), String.substring(), String.contains()</li>
                     <li>C++: cin, cout, printf(), abs(), sqrt()</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q4(b) User-Defined Functions <span class="cn">(用户自定义函数)</span></h3>
+            <div class="question">
+                <div class="question-title">Explain the purpose of <strong>user-defined functions</strong> <span class="cn">(用户自定义函数)</span> and the role of <strong>parameters</strong> <span class="cn">(参数)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Enhance source code structure with modularity <span class="cn">(模块化)</span>, reusability <span class="cn">(可重用性)</span> and readability</li>
@@ -513,24 +540,36 @@ End loop
                     <li>Functions may contain local variables</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q4(c) Variable Types</h3>
+            <div class="question">
+                <div class="question-title">State the correct <strong>variable type</strong> <span class="cn">(变量类型)</span> for:<br>i) A value such as 19.85<br>ii) A customer's first name</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>19.85 → Real / Float <span class="cn">(浮点数)</span></li>
                     <li>Customer first name → String <span class="cn">(字符串)</span></li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q4(d) Local vs Global Variables <span class="cn">(局部变量与全局变量)</span></h3>
+            <div class="question">
+                <div class="question-title">Explain the difference between <strong>local</strong> <span class="cn">(局部)</span> and <strong>global variable scope</strong> <span class="cn">(全局变量作用域)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li><strong>Global variables</strong>: scope <span class="cn">(作用域)</span> across the entire program; can be accessed and modified by any function</li>
                     <li><strong>Local variables</strong>: only have scope <span class="cn">(作用域)</span> within the function where it is declared; only accessible inside their own function</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q4(e) White-Box Testing <span class="cn">(白盒测试)</span></h3>
+            <div class="question">
+                <div class="question-title">Explain why <strong>white-box testing</strong> <span class="cn">(白盒测试)</span> is suitable for program <strong>validation</strong> <span class="cn">(验证)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Developer has prior knowledge of how the program works</li>
@@ -538,8 +577,12 @@ End loop
                     <li>Validates correctness of algorithms <span class="cn">(算法)</span> and conditions</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q5(a) Data Protection Compliance <span class="cn">(数据保护合规)</span></h3>
+            <div class="question">
+                <div class="question-title">A business runs an online electronics store with a customer database. Explain how the company must comply with <strong>data protection law</strong> <span class="cn">(数据保护法)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Process personal information in compliance with the Data Protection Act</li>
@@ -554,8 +597,12 @@ End loop
                     <li>Obtain consent <span class="cn">(同意/授权)</span> before collecting and using personal data</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q5(b) Consumer Protection Compliance <span class="cn">(消费者保护合规)</span></h3>
+            <div class="question">
+                <div class="question-title">(Continued from Q5) Explain requirements to comply with <strong>consumer protection legislation</strong> <span class="cn">(消费者保护立法)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Full and clear product and contractual <span class="cn">(合同的)</span> information must be provided in advance</li>
@@ -567,8 +614,12 @@ End loop
                     <li>All hidden charges and additional fees must be fully disclosed <span class="cn">(披露)</span> upfront</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q6(a) Benefits of a Professional Computing Body</h3>
+            <div class="question">
+                <div class="question-title">A graduate plans to join a <strong>professional computing institute</strong> <span class="cn">(专业计算机学会)</span>. Name four benefits or services provided and explain the value of each.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <table>
                     <tr><th>Benefit</th><th>Description</th></tr>
@@ -579,8 +630,12 @@ End loop
                     <tr><td><strong>Professional Recognition</strong> <span class="cn">(专业认可)</span></td><td>Chartered <span class="cn">(特许的)</span> membership; professional indemnity insurance <span class="cn">(职业赔偿保险)</span>; industry standards compliance</td></tr>
                 </table>
             </div>
+            </div>
 
             <h3>Q6(b) Job Role & Professional Body</h3>
+            <div class="question">
+                <div class="question-title">Name one computing job role and a suitable <strong>professional body</strong> <span class="cn">(专业机构)</span> (not BCS).</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li>Systems Analyst → IAP (Institute of Analysts and Programmers) <span class="cn">(分析师与程序员学会)</span></li>
@@ -588,8 +643,21 @@ End loop
                     <li>Network Engineer → IEEE (Institution of Electrical and Electronics Engineers) <span class="cn">(电气与电子工程师学会)</span></li>
                 </ul>
             </div>
+            </div>
+
+            <h3>Q7. Documentation During Troubleshooting</h3>
+            <div class="question">
+                <div class="question-title">Explain the importance of <strong>documentation</strong> <span class="cn">(文档)</span> during <strong>troubleshooting</strong> <span class="cn">(故障排查)</span>. For a real hardware or software problem, describe the documentation content for TWO of the following stages:<br>• <strong>Investigation stage</strong> <span class="cn">(调查阶段)</span><br>• <strong>Solution stage</strong> <span class="cn">(解决阶段)</span><br>• <strong>Testing stage</strong> <span class="cn">(测试阶段)</span></div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+            <div class="answer">
+                <p><em>No standard model answer — the required content varies depending on the nature and scope of the problem. Candidates should elaborate on documentation points for each chosen stage with clear explanation and justification.</em></p>
+            </div>
+            </div>
 
             <h3>Q8. Computer Runs Extremely Slowly – 5 Causes & Fixes</h3>
+            <div class="question">
+                <div class="question-title">A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a <strong>practical fix</strong> <span class="cn">(实用的解决方法)</span> for each.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <table>
                     <tr><th>Cause</th><th>Fix</th></tr>
@@ -604,6 +672,7 @@ End loop
                     <tr><td>Too many visual effects enabled</td><td>Disable unnecessary visual effects</td></tr>
                     <tr><td>Overheating CPU/GPU <span class="cn">(过热)</span></td><td>Clean dust; replace thermal paste <span class="cn">(导热硅脂)</span>; improve ventilation <span class="cn">(通风)</span></td></tr>
                 </table>
+            </div>
             </div>
         </div>
 
@@ -832,7 +901,10 @@ END IF
                 <p>An office team encounters multiple abnormal situations: desktop computer cannot boot up, internal shared file access failure, and individual staff intend to copy paid business software for personal use. Meanwhile, staff need to write simple pseudocodes to count daily work data.</p>
             </div>
 
-            <h3>Q1. 4 feasible steps to troubleshoot the unbootable computer <span class="cn">(无法启动的电脑)</span></h3>
+            <h3>Q1. Unbootable Computer <span class="cn">(无法启动的电脑)</span></h3>
+            <div class="question">
+                <div class="question-title">List 4 feasible steps to <strong>troubleshoot</strong> <span class="cn">(排查)</span> the <strong>unbootable computer</strong> <span class="cn">(无法启动的电脑)</span> problem.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ol style="margin:10px 0 10px 20px;">
                     <li>Check power cable connection and power switch status, confirm normal power supply</li>
@@ -842,8 +914,12 @@ END IF
                 </ol>
                 <p><strong>Explanation:</strong> Judge faults from power supply, external equipment and internal hardware layer by layer.</p>
             </div>
+            </div>
 
-            <h3>Q2. 3 ethical norms <span class="cn">(道德规范)</span> for office computer and network use</h3>
+            <h3>Q2. Office Network Use Ethical Norms <span class="cn">(道德规范)</span></h3>
+            <div class="question">
+                <div class="question-title">Explain 3 <strong>ethical norms</strong> <span class="cn">(道德规范)</span> that employees must abide by when using office computers and network resources.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ol style="margin:10px 0 10px 20px;">
                     <li>Do not use office devices to access illegal websites or spread harmful content</li>
@@ -851,36 +927,52 @@ END IF
                     <li>Protect internal enterprise data, never leak confidential documents and employee private information</li>
                 </ol>
             </div>
+            </div>
         </div>
 
         <h2 id="exam2-s3">Mock Exam 2 - Section 3: Written Questions</h2>
         <div class="exam-section">
 
             <h3>Q1. Essential difference between RAM and ROM</h3>
+            <div class="question">
+                <div class="question-title">Explain the essential difference between <strong>RAM</strong> <span class="cn">(随机存取存储器)</span> and <strong>ROM</strong> <span class="cn">(只读存储器)</span> in computer <strong>storage</strong> <span class="cn">(存储)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ul style="margin:10px 0 10px 20px;">
                     <li><strong>RAM</strong>: volatile temporary storage <span class="cn">(易失性临时存储)</span>, data disappears after power cut, used for real-time program running</li>
                     <li><strong>ROM</strong>: non-volatile storage <span class="cn">(非易失性存储)</span>, data retains permanently without electricity, mainly stores basic startup and fixed system programs</li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q2. Two troubleshooting steps for disconnected wired network <span class="cn">(有线网络断开)</span></h3>
+            <div class="question">
+                <div class="question-title">Describe two common <strong>troubleshooting</strong> <span class="cn">(故障排查)</span> steps when <strong>wired network</strong> <span class="cn">(有线网络)</span> connection displays disconnected status.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ol style="margin:10px 0 10px 20px;">
                     <li>Check whether network cable is plugged tightly and whether interface <span class="cn">(接口)</span> has damage</li>
                     <li>Verify local network adapter <span class="cn">(适配器)</span> working status, restart adapter to reset network connection</li>
                 </ol>
             </div>
+            </div>
 
             <h3>Q3. Two main functions of firewall <span class="cn">(防火墙)</span></h3>
+            <div class="question">
+                <div class="question-title">State two main functions of <strong>firewall</strong> <span class="cn">(防火墙)</span> in <strong>network security</strong> <span class="cn">(网络安全)</span> protection.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <ol style="margin:10px 0 10px 20px;">
                     <li>Filter abnormal external access requests to block malicious invasion <span class="cn">(过滤异常外部访问请求，阻止恶意入侵)</span></li>
                     <li>Monitor internal data flow and intercept dangerous data packets to protect network safety <span class="cn">(监控内部数据流，拦截危险数据包)</span></li>
                 </ol>
             </div>
+            </div>
 
             <h3>Q4. Stack data structure <span class="cn">(栈数据结构)</span> working principle and applications</h3>
+            <div class="question">
+                <div class="question-title">Briefly introduce the working principle of <strong>stack data structure</strong> <span class="cn">(栈数据结构)</span> and its common application scenarios.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <p><strong>Principle:</strong> Stack follows Last-In-First-Out (LIFO) rule <span class="cn">(后进先出原则)</span>. New data is stored on the top position, only top data can be extracted.</p>
                 <p><strong>Common uses:</strong></p>
@@ -890,8 +982,12 @@ END IF
                     <li>Browser page rollback <span class="cn">(浏览器页面回退)</span></li>
                 </ul>
             </div>
+            </div>
 
             <h3>Q5. Two typical violations of computing ethics and correct handling</h3>
+            <div class="question">
+                <div class="question-title">Illustrate two typical violations of <strong>computing ethics</strong> <span class="cn">(计算机道德)</span> and corresponding correct handling ways.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <table>
                     <tr><th>Violation</th><th>Correct Way</th></tr>
@@ -899,8 +995,12 @@ END IF
                     <tr><td>Forge and spread false digital content <span class="cn">(伪造和传播虚假数字内容)</span></td><td>Publish authentic and legal network information only</td></tr>
                 </table>
             </div>
+            </div>
 
             <h3>Q6. Wired vs Wireless network comparison <span class="cn">(有线与无线网络比较)</span></h3>
+            <div class="question">
+                <div class="question-title">Compare the characteristics and applicable scenes of <strong>wired network</strong> <span class="cn">(有线网络)</span> and <strong>wireless network</strong> <span class="cn">(无线网络)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <table>
                     <tr><th>Type</th><th>Features</th><th>Applicable Scenes</th></tr>
@@ -908,8 +1008,11 @@ END IF
                     <tr><td><strong>Wireless Network</strong></td><td>No wiring limitation, supports mobile access</td><td>Laptops and portable mobile terminals</td></tr>
                 </table>
             </div>
+            </div>
 
             <h3>Q7. Sorting pseudocode analysis <span class="cn">(排序伪代码分析)</span></h3>
+            <div class="question">
+                <div class="question-title">Read the <strong>sorting pseudocode</strong> <span class="cn">(排序伪代码)</span>, briefly describe its core execution logic and basic function.</div>
             <div class="code-block">
 SET temp = 0<br>
 FOR m FROM 0 TO 4<br>
@@ -922,13 +1025,18 @@ FOR m FROM 0 TO 4<br>
 &nbsp;&nbsp;&nbsp;&nbsp;END FOR<br>
 END FOR
             </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <p><strong>Core logic:</strong> Adopt double nested loop <span class="cn">(双重嵌套循环)</span> to traverse <span class="cn">(遍历)</span> array elements. Compare two elements pairwise <span class="cn">(成对地)</span>, swap positions if the former one is larger than the latter one.</p>
                 <p><strong>Basic function:</strong> Realize ascending order sorting <span class="cn">(升序排序)</span> of the given array data.</p>
                 <p><strong>This is Bubble Sort <span class="cn">(冒泡排序)</span>.</strong></p>
             </div>
+            </div>
 
             <h3>Q8. Computer runs extremely slowly – 5 Causes & Fixes</h3>
+            <div class="question">
+                <div class="question-title">A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a <strong>practical fix</strong> <span class="cn">(实用的解决方法)</span> for each.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
             <div class="answer">
                 <table>
                     <tr><th>Cause</th><th>Fix</th></tr>
@@ -943,6 +1051,7 @@ END FOR
                     <tr><td>Too many visual effects enabled</td><td>Disable unnecessary visual effects</td></tr>
                     <tr><td>Overheating CPU/GPU <span class="cn">(过热)</span></td><td>Clean dust; replace thermal paste <span class="cn">(导热硅脂)</span>; improve ventilation <span class="cn">(通风)</span></td></tr>
                 </table>
+            </div>
             </div>
         </div>
 

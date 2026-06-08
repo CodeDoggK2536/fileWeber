@@ -573,16 +573,19 @@ loopend</code></pre>
 </div>
 <div class="card-body">
 
+<p class="question"><strong>Q1(a):</strong> Complete the <strong>truth table</strong> <span class="cn-note">（真值表）</span> for the <strong>logic expression</strong> <span class="cn-note">（逻辑表达式）</span>: <code>NOT ((A AND B) OR (NOT B))</code>.</p>
+
 <h4>(a) Truth Table <span class="cn-note">（真值表）</span></h4>
 <table>
-  <tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>A OR C</th><th>NOT A</th><th>NOT(A AND B) OR (NOT B)</th></tr>
-  <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
-  <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
-  <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
-  <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
-  <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+  <tr><th>A</th><th>B</th><th>NOT B</th><th>A AND B</th><th>(A AND B) OR (NOT B)</th><th>NOT ((A AND B) OR (NOT B))</th></tr>
+  <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+  <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+  <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+  <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
 </table>
 
+
+<p class="question"><strong>Q1(b):</strong> Explain the purpose and operation of <strong>SRAM</strong> <span class="cn-note">（静态随机存取存储器）</span> and <strong>DRAM</strong> <span class="cn-note">（动态随机存取存储器）</span> in a computer system.</p>
 
 <h4>(b) SRAM &amp; DRAM <span class="cn-note">（静态RAM与动态RAM）</span></h4>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
@@ -622,6 +625,8 @@ loopend</code></pre>
 </div>
 <div class="card-body">
 
+<p class="question"><strong>Q2(a):</strong> Describe the function of the <strong>address bus</strong> <span class="cn-note">（地址总线）</span>, <strong>data bus</strong> <span class="cn-note">（数据总线）</span>, and <strong>control bus</strong> <span class="cn-note">（控制总线）</span>.</p>
+
 <h4>(a) Three Buses <span class="cn-note">（三条总线）</span></h4>
 
 <div class="key-point">
@@ -654,6 +659,8 @@ loopend</code></pre>
 </ul>
 </div>
 
+<p class="question"><strong>Q2(b):</strong> Explain the purpose of a <strong>Non-Maskable Interrupt (NMI)</strong> <span class="cn-note">（不可屏蔽中断）</span>.</p>
+
 <h4>(b) Non-Maskable Interrupt (NMI) <span class="cn-note">不可屏蔽中断</span></h4>
 <ul class="points">
   <li>Dedicated control bus line sending an interrupt to CPU</li>
@@ -672,6 +679,8 @@ loopend</code></pre>
   <span><span class="qnum">S3-Q3.</span> Five Sections of a Technical Program Manual <span class="cn-note">（技术手册的五大部分）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">A technical program manual includes five main sections. Name each section and explain its content.</p>
 
 <div class="key-point">
 <h4>1. Requirements Specification <span class="cn-note">需求规格说明</span></h4>
@@ -730,9 +739,13 @@ loopend</code></pre>
 </div>
 <div class="card-body">
 
+<p class="question"><strong>Q4(a):</strong> Give two examples of <strong>built-in functions</strong> <span class="cn-note">（内置函数）</span> in a common programming language.</p>
+
 <h4>(a) Built-in Functions <span class="cn-note">内置函数</span></h4>
 <p>Java: <code>String.length()</code>, <code>String.trim()</code>, <code>String.substring()</code>, <code>String.contains()</code></p>
 <p>C++: <code>cin</code>, <code>cout</code>, <code>printf()</code>, <code>abs()</code>, <code>sqrt()</code></p>
+
+<p class="question"><strong>Q4(b):</strong> Explain the purpose of <strong>user-defined functions</strong> <span class="cn-note">（用户自定义函数）</span> and the role of <strong>parameters</strong> <span class="cn-note">（参数）</span>.</p>
 
 <h4>(b) User-Defined Functions <span class="cn-note">用户自定义函数</span></h4>
 <ul class="points">
@@ -744,15 +757,21 @@ loopend</code></pre>
   <li>Must have meaningful names</li>
 </ul>
 
+<p class="question"><strong>Q4(c):</strong> State the correct <strong>variable type</strong> <span class="cn-note">（变量类型）</span> for: i) A value such as 19.85 ii) A customer's first name.</p>
+
 <h4>(c) Variable Types <span class="cn-note">变量类型</span></h4>
 <p>i) <strong>19.85</strong> → <strong>Real / Float</strong> <span class="cn-note">（浮点型/实型）</span></p>
 <p>ii) Customer's first name → <strong>String</strong> <span class="cn-note">（字符串类型）</span></p>
+
+<p class="question"><strong>Q4(d):</strong> Explain the difference between <strong>local</strong> <span class="cn-note">（局部）</span> and <strong>global variable scope</strong> <span class="cn-note">（全局变量作用域）</span>.</p>
 
 <h4>(d) Local vs Global Variables <span class="cn-note">局部变量 vs 全局变量</span></h4>
 <ul class="points">
   <li><strong>Global</strong> <span class="cn-note">（全局）</span>: scope across the entire program, accessible by any function</li>
   <li><strong>Local</strong> <span class="cn-note">（局部）</span>: scope only within the function where declared, only accessible inside that function</li>
 </ul>
+
+<p class="question"><strong>Q4(e):</strong> Explain why <strong>white-box testing</strong> <span class="cn-note">（白盒测试）</span> is suitable for program <strong>validation</strong> <span class="cn-note">（验证）</span>.</p>
 
 <h4>(e) White-Box Testing <span class="cn-note">白盒测试</span></h4>
 <ul class="points">
@@ -772,6 +791,9 @@ loopend</code></pre>
 </div>
 <div class="card-body">
 
+<p class="question"><strong>Q5:</strong> A business runs an online electronics store with a customer database.</p>
+<p class="question"><strong>Q5(a):</strong> Explain how the company must comply with <strong>data protection law</strong> <span class="cn-note">（数据保护法）</span>.</p>
+
 <h4>(a) Data Protection Act Compliance <span class="cn-note">数据保护法合规</span></h4>
 <ul class="points">
   <li>Process data in <strong>compliance</strong> <span class="cn-note">（合规）</span> with Data Protection Act</li>
@@ -786,6 +808,8 @@ loopend</code></pre>
   <li>Respect opt-out from direct marketing</li>
   <li>Obtain <strong>consent</strong> <span class="cn-note">（同意）</span> before collecting personal data</li>
 </ul>
+
+<p class="question"><strong>Q5(b):</strong> Explain requirements to comply with <strong>consumer protection legislation</strong> <span class="cn-note">（消费者保护立法）</span>.</p>
 
 <h4>(b) Consumer Protection Compliance <span class="cn-note">消费者保护合规</span></h4>
 <ul class="points">
@@ -808,6 +832,8 @@ loopend</code></pre>
 </div>
 <div class="card-body">
 
+<p class="question"><strong>Q6(a):</strong> A graduate plans to join a <strong>professional computing institute</strong> <span class="cn-note">（专业计算机学会）</span>. Name four benefits or services provided and explain the value of each.</p>
+
 <h4>(a) Benefits of a Professional Computing Body</h4>
 
 <table>
@@ -818,6 +844,8 @@ loopend</code></pre>
 <tr><td><strong>Networking</strong><br><span class="cn-note">人脉交流</span></td><td>Local/national events; technical seminars; online community; connect with employers &amp; professionals</td></tr>
 <tr><td><strong>Professional Recognition</strong><br><span class="cn-note">专业认可</span></td><td>Chartered membership status; <strong>indemnity insurance</strong> <span class="cn-note">（职业责任保险）</span>; employer confidence</td></tr>
 </table>
+
+<p class="question"><strong>Q6(b):</strong> Name one computing job role and a suitable <strong>professional body</strong> <span class="cn-note">（专业机构）</span> (not BCS).</p>
 
 <h4>(b) Job Roles &amp; Professional Bodies</h4>
 <ul class="points">
@@ -835,6 +863,9 @@ loopend</code></pre>
   <span><span class="qnum">S3-Q7.</span> Documentation During Troubleshooting <span class="cn-note">（故障排除中的文档记录）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question"><strong>Q7:</strong> Explain the importance of <strong>documentation</strong> <span class="cn-note">（文档）</span> during <strong>troubleshooting</strong> <span class="cn-note">（故障排查）</span>. For a real hardware or software problem, describe the documentation content for TWO of the following stages: <strong>Investigation stage</strong> <span class="cn-note">（调查阶段）</span>, <strong>Solution stage</strong> <span class="cn-note">（解决阶段）</span>, <strong>Testing stage</strong> <span class="cn-note">（测试阶段）</span>.</p>
+
 <p><strong>Importance:</strong> Documentation ensures all steps are recorded, aids in tracking progress, helps teams collaborate, and provides a reference for future issues.</p>
 
 <div class="key-point">
@@ -879,6 +910,8 @@ loopend</code></pre>
   <span><span class="qnum">S3-Q8.</span> Computer Running Slowly — 5 Causes &amp; Fixes <span class="cn-note">（电脑运行缓慢—5种原因及解决方法）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question"><strong>Q8:</strong> A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a practical fix for each.</p>
 
 <table>
 <tr><th>#</th><th>Cause 原因</th><th>Fix 解决方法</th></tr>
@@ -1210,11 +1243,18 @@ loopend</code></pre>
 <!-- =================== MOCK EXAM 2 — SECTION 2 =================== -->
 <h2 id="exam2-s2">Mock Exam 2 — Section 2: Troubleshooting &amp; Ethics <span class="cn-note">（故障排除与职业道德）</span></h2>
 
+<div class="card" style="background:var(--struct-bg);border-color:var(--struct-border);">
+<div class="card-body">
+<p><strong>Scenario:</strong> An office team encounters multiple abnormal situations in daily office work: desktop computer cannot boot up, internal shared file access failure, and individual staff intend to copy paid business software for personal use. Meanwhile, staff need to write simple pseudocodes to count daily work data.</p>
+</div>
+</div>
+
 <div class="card">
 <div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
   <span><span class="qnum">Q1.</span> Troubleshoot unbootable computer <span class="cn-note">（无法启动的电脑故障排除）</span></span>
 </div>
 <div class="card-body">
+<p class="question">List 4 feasible steps to <strong>troubleshoot</strong> <span class="cn-note">（排查）</span> the <strong>unbootable computer</strong> <span class="cn-note">（无法启动的电脑）</span> problem.</p>
 <h4>4 Steps to Troubleshoot 四步排查:</h4>
 <ol class="points">
   <li><strong>Check power cable connection and power switch status</strong> — confirm normal power supply <span class="cn-note">（检查电源线连接和电源开关状态）</span></li>
@@ -1231,6 +1271,7 @@ loopend</code></pre>
   <span><span class="qnum">Q2.</span> Office network use ethical norms <span class="cn-note">（办公网络使用道德规范）</span></span>
 </div>
 <div class="card-body">
+<p class="question">Explain 3 <strong>ethical norms</strong> <span class="cn-note">（道德规范）</span> that employees must abide by when using office computers and network resources.</p>
 <h4>3 Ethical Norms 三项道德规范:</h4>
 <ol class="points">
   <li><strong>Do not access illegal websites or spread harmful content</strong> <span class="cn-note">（不访问非法网站或传播有害内容）</span></li>
@@ -1249,6 +1290,9 @@ loopend</code></pre>
   <span><span class="qnum">Q1.</span> RAM vs ROM <span class="cn-note">（RAM与ROM的区别）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">Explain the essential difference between <strong>RAM</strong> <span class="cn-note">（随机存取存储器）</span> and <strong>ROM</strong> <span class="cn-note">（只读存储器）</span> in a computer <strong>storage</strong> <span class="cn-note">（存储）</span> system.</p>
+
 <table>
 <tr><th>RAM</th><th>ROM</th></tr>
 <tr>
@@ -1277,6 +1321,9 @@ loopend</code></pre>
   <span><span class="qnum">Q2.</span> Wired network troubleshooting <span class="cn-note">（有线网络故障排查）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">Give two <strong>troubleshooting</strong> <span class="cn-note">（故障排查）</span> steps for a <strong>disconnected wired network</strong> <span class="cn-note">（有线网络断开）</span>.</p>
+
 <ol class="points">
   <li><strong>Check if network cable is plugged tightly</strong> and if the interface has damage <span class="cn-note">（检查网线是否插紧、接口是否损坏）</span></li>
   <li><strong>Verify local network adapter working status</strong>; restart adapter to reset network connection <span class="cn-note">（检查网卡状态，重启适配器重置连接）</span></li>
@@ -1290,6 +1337,9 @@ loopend</code></pre>
   <span><span class="qnum">Q3.</span> Firewall functions <span class="cn-note">（防火墙功能）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">What are the two main functions of a <strong>firewall</strong> <span class="cn-note">（防火墙）</span>?</p>
+
 <ol class="points">
   <li><strong>Filter abnormal external access requests</strong> to block malicious invasion <span class="cn-note">（过滤异常外部访问请求，阻止恶意入侵）</span></li>
   <li><strong>Monitor internal data flow</strong> and intercept dangerous data packets to protect network safety <span class="cn-note">（监控内部数据流，拦截危险数据包保护网络安全）</span></li>
@@ -1303,6 +1353,9 @@ loopend</code></pre>
   <span><span class="qnum">Q4.</span> Stack data structure <span class="cn-note">（栈数据结构）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">Explain the working principle of a <strong>stack data structure</strong> <span class="cn-note">（栈数据结构）</span> and give three common applications.</p>
+
 <p><strong>Principle:</strong> Stack follows <strong>LIFO</strong> <span class="cn-note">（后进先出 Last-In-First-Out）</span> rule. New data is pushed onto the top; only the top element can be popped (removed).</p>
 <p><strong>Applications:</strong></p>
 <ul class="points">
@@ -1320,6 +1373,9 @@ loopend</code></pre>
   <span><span class="qnum">Q5.</span> Computing ethics violations &amp; solutions <span class="cn-note">（计算伦理违规及解决方案）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">Describe two typical violations of <strong>computing ethics</strong> <span class="cn-note">（计算机道德）</span> and the correct way to handle each.</p>
+
 <p><strong>Violation 1:</strong> Steal others' digital data without permission <span class="cn-note">（未经允许窃取他人数字数据）</span><br>
 → <strong>Correct:</strong> Obtain authorization before accessing relevant information</p>
 <p><strong>Violation 2:</strong> Forge and spread false digital content <span class="cn-note">（伪造并传播虚假数字内容）</span><br>
@@ -1333,6 +1389,9 @@ loopend</code></pre>
   <span><span class="qnum">Q6.</span> Wired vs Wireless networks <span class="cn-note">（有线与无线网络对比）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">Compare <strong>wired</strong> <span class="cn-note">（有线）</span> and <strong>wireless networks</strong> <span class="cn-note">（无线网络）</span> in terms of features and applicable scenes.</p>
+
 <table>
 <tr><th>Wired 有线</th><th>Wireless 无线</th></tr>
 <tr>
@@ -1361,6 +1420,9 @@ loopend</code></pre>
   <span><span class="qnum">Q7.</span> Sorting pseudocode — Bubble Sort <span class="cn-note">（排序伪代码—冒泡排序）</span></span>
 </div>
 <div class="card-body">
+
+<p class="question">Analyze the given <strong>sorting pseudocode</strong> <span class="cn-note">（排序伪代码）</span> and explain its core logic and basic function.</p>
+
 <p><strong>Core Logic:</strong> Uses <strong>double nested loops</strong> <span class="cn-note">（双重嵌套循环）</span> to traverse array elements. Compares two elements pairwise; swaps their positions if the former is larger than the latter.</p>
 <p><strong>Function:</strong> Implements <strong>ascending order sorting</strong> <span class="cn-note">（升序排序）</span> (Bubble Sort algorithm).</p>
 <p class="cn-note">这是冒泡排序的基本实现：外层循环控制轮数，内层循环进行相邻元素的比较和交换。</p>
@@ -1373,6 +1435,9 @@ loopend</code></pre>
   <span><span class="qnum">Q8.</span> Computer running slowly — 5 causes &amp; fixes (Same as Exam 1 Q8)</span>
 </div>
 <div class="card-body">
+
+<p class="question">A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a practical fix for each.</p>
+
 <table>
 <tr><th>#</th><th>Cause</th><th>Fix</th></tr>
 <tr><td>1</td><td>Disk fragmentation <span class="cn-note">（磁盘碎片化）</span></td><td>Run full defragmentation</td></tr>
