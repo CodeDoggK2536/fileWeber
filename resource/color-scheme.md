@@ -16,7 +16,7 @@
 | `--text-muted` / `--muted` | `#777` | `#888`     | 弱化文字      |
 | `--border`       | `#e0e0e0`    | `#2a2c32`    | 边框线        |
 | `--table-border` | `#e0e0e0`    | `#2a2c32`    | 表格边框      |
-| `--accent`       | `#4a7ed4`    | `#5b8af7`    | 强调色（链接、标题、图标） |
+| `--accent`       | `#4a7ed4`    | `#4a7ed4`    | 强调色（链接、标题、图标） |
 | `--shadow`       | `rgba(0,0,0,0.05)` | `rgba(0,0,0,0.4)` | 卡片阴影 |
 
 ---
@@ -123,11 +123,11 @@
 
 | 区块        | CSS 变量          | Light         | Dark           | 左边框色                  |
 | ----------- | ----------------- | ------------- | -------------- | ------------------------- |
-| Key Point   | `--key-bg`        | `#f0f4fa`     | `#1a202f`      | `--key-border`: `#4a7ed4` / `#5b8af7` |
+| Key Point   | `--key-bg`        | `#f0f4fa`     | `#1a202f`      | `--key-border`: `#4a7ed4` / `#4a7ed4` |
 | Warning     | `--warn-bg`       | `#faf3e0`     | `#2e2416`      | `--warn-border`: `#c08820` / `#c08820` |
 | Important   | `--imp-bg`        | `#f8e8e8`     | `#2e1a1a`      | `--imp-border`: `#c0392b` / `#d06050` |
 | Example     | `--ex-bg`         | `#f0f7f7`     | `#1a242a`      | `--ex-border`: `#2a8a8a` / `#3a8a8a` |
-| Highlight   | `--highlight`     | `rgba(74,126,212,0.07)` | `rgba(91,138,247,0.1)` | — |
+| Highlight   | `--highlight`     | `rgba(74,126,212,0.07)` | `rgba(74,126,212,0.1)` | — |
 | Note        | `--note-bg` / `--hl-bg` | `#faf3e0` | `#2e2416`    | — |
 
 ---
@@ -140,7 +140,7 @@
 | `--ans-border`   | `#c0d4ee`     | `#3a6aaa`      | 答案区边框       |
 | `--ans-label`    | `#3a6aaa`     | `#7aaaef`      | "Answer" 标签色  |
 | `--exp-bg`       | `#f0f7f7`     | `#1a242a`      | 解析区背景       |
-| `--exp-border`   | `#4a7ed4`     | `#5b8af7`      | 解析区左边框     |
+| `--exp-border`   | `#4a7ed4`     | `#4a7ed4`      | 解析区左边框     |
 | `--q-bg`         | `#f7f7f7`     | `#141618`      | 问题区背景       |
 | `--struct-bg`    | `#faf3e0`     | `#2e2416`      | 结构化问题背景   |
 | `--struct-border`| `#c08820`     | `#c08820`      | 结构化问题边框   |
