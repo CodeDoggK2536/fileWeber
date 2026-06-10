@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GU1 Exam Review Summary</title>
+    <title>大综合模题3 Exam Review Summary</title>
     <style>
         :root {
           --bg: #f5f5f5; --text: #333; --text-secondary: #777; --text-muted: #777; --muted: #777;
@@ -70,7 +70,7 @@
         .toggle-answer:hover { background: #1d4ed8; transform: translateY(-1px); }
         .toggle-answer:active { transform: translateY(0); }
         .answer.visible, .explanation.visible { display: block; }
-        .cn { color: var(--cn-color); font-size: 0.9em; }
+        .cn { color: var(--cn-color); font-size: 0.9em; font-weight: normal; }
         .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-color); padding: 2px 8px; border-radius: 4px; font-size: 0.85em; margin: 2px 4px 2px 0; }
         .multi-select { color: var(--multi-color); font-weight: bold; font-size: 0.9em; }
         .structured { background: var(--struct-bg); border-left: 4px solid var(--struct-border); padding: 15px 20px; margin: 15px 0; border-radius: 0 8px 8px 0; }
@@ -92,1048 +92,451 @@
 </head>
 <body>
     <div class="container">
-        <h1>GU1 Final Exam Review Summary<br><span style="font-size:0.6em;color:#7a8a9a;">两次模拟考试题目与答案汇总</span></h1>
+        <h1>大综合模题3 Final Exam Review Summary<br><span style="font-size:0.6em;color:#7a8a9a;">大综合模题3 题目与答案汇总 (高密度中文注释版)</span></h1>
         
         <div class="nav">
             <strong style="color:#5a8eb5;">Navigation:</strong>
-            <a href="#exam1-s1">Exam 1 MCQ</a>
-            <a href="#exam1-s2">Exam 1 Structured</a>
-            <a href="#exam1-s3">Exam 1 Written</a>
-            <a href="#exam2-s1">Exam 2 MCQ</a>
-            <a href="#exam2-s2">Exam 2 Structured</a>
-            <a href="#exam2-s3">Exam 2 Written</a>
-            <a href="#section2">Section 2</a>
+            <a href="#section1">Section 1: MCQ</a>
+            <a href="#section2">Section 2: Structured</a>
+            <a href="#section3">Section 3: Written</a>
         </div>
 
-        <!-- ==================== EXAM 1 ==================== -->
-        <h2 id="exam1-s1">Mock Exam 1 - Section 1: Multiple Choice</h2>
+        <h2 id="section1">Section 1: Multiple Choice <span class="cn">(单项/多项选择题)</span> (1 mark each)</h2>
         <div class="exam-section">
-            <p class="multi-select">* "Select all that apply" means more than one answer may be correct. (多选题)</p>
+            <p class="multi-select">* Questions marked 'Select all that apply' have more than one correct answer. <span class="cn">(多选题)</span></p>
 
             <div class="question">
-                <div class="question-title">1. Which type of memory is primarily used for firmware <span class="cn">(固件)</span> storage and is electrically erasable <span class="cn">(电可擦除)</span>?</div>
+                <div class="question-title">1. Electricaly erasable programmable read only memory (EEPROM) <span class="cn">(电可擦除可编程只读存储器)</span> is mainly used for <span class="cn">(主要用于)</span>:</div>
                 <div class="options">
-                    <div class="option">A. RAM</div>
-                    <div class="option">B. ROM</div>
-                    <div class="option">C. EEPROM</div>
-                    <div class="option">D. Cache <span class="cn">(高速缓存)</span></div>
+                    <div class="option">A. cache <span class="cn">(高速缓存)</span></div>
+                    <div class="option">B. flash memory <span class="cn">(闪存)</span></div>
+                    <div class="option">C. main memory <span class="cn">(主存)</span></div>
+                    <div class="option">D. virtual memory <span class="cn">(虚拟内存)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: C</span></div>
-                <div class="explanation">EEPROM = Electrically Erasable Programmable Read-Only Memory <span class="cn">(电可擦除可编程只读存储器)</span>, used for BIOS/firmware. ROM is read-only but generally not electrically erasable.</div>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">EEPROM is a type of non-volatile memory used in computers to store relatively small amounts of data, closely related to technology used in flash memory.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">2. The data bus <span class="cn">(数据总线)</span> performs which of the following roles? (Select all that apply)</div>
+                <div class="question-title">2. The address bus <span class="cn">(地址总线)</span> is used to <span class="cn">(用于)</span>: Select all that apply</div>
                 <div class="options">
-                    <div class="option">A. Transfers data between memory and CPU</div>
-                    <div class="option">B. Identifies memory locations for read operations <span class="cn">(识别内存位置)</span></div>
-                    <div class="option">C. Carries binary data during I/O operations</div>
-                    <div class="option">D. Manages virtual memory mapping <span class="cn">(虚拟内存映射)</span></div>
+                    <div class="option">A. assist <span class="cn">(辅助)</span> in the use of virtual memory <span class="cn">(虚拟内存)</span></div>
+                    <div class="option">B. find a location <span class="cn">(寻找单元/位置)</span> in memory to which data will be written <span class="cn">(写入数据)</span></div>
+                    <div class="option">C. locate an area <span class="cn">(定位区域)</span> of memory from which data will be read <span class="cn">(读取数据)</span></div>
+                    <div class="option">D. move data <span class="cn">(移动/传输数据)</span> from memory to the CPU</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A, B, C, D</span></div>
+                <div class="explanation">According to the provided marking scheme, all four roles are associated with or assisted by the address bus functions.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">3. Utility software <span class="cn">(实用程序/实用软件)</span>: Select all that apply</div>
+                <div class="options">
+                    <div class="option">A. enhances <span class="cn">(增强/扩展)</span> the operating system <span class="cn">(操作系统)</span></div>
+                    <div class="option">B. is application software <span class="cn">(是应用软件)</span></div>
+                    <div class="option">C. provides tools <span class="cn">(提供工具)</span> not present in <span class="cn">(不内置于)</span> the operating system</div>
+                    <div class="option">D. provides various programming languages <span class="cn">(提供各种编程语言)</span> to add to the operating system</div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
-                <div class="explanation">Data bus carries binary data between components. B is the address bus <span class="cn">(地址总线)</span>; D is managed by memory controller/OS.</div>
+                <div class="explanation">Utility software is system software designed to help analyze, configure, optimize or maintain a computer, extending the standard capabilities of an OS.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">3. Which of the following are types of utility software <span class="cn">(实用软件)</span>? (Select all that apply)</div>
+                <div class="question-title">4. What is the result of the logical operation <span class="cn">(逻辑运算)</span> 10111100 AND <span class="cn">(按位与)</span> 01110110?</div>
                 <div class="options">
-                    <div class="option">A. Antivirus tools <span class="cn">(杀毒工具)</span></div>
-                    <div class="option">B. Disk defragmenters <span class="cn">(磁盘碎片整理)</span></div>
-                    <div class="option">C. Word processors <span class="cn">(文字处理器)</span></div>
-                    <div class="option">D. Operating system kernels <span class="cn">(操作系统内核)</span></div>
+                    <div class="option">A. 00010010</div>
+                    <div class="option">B. 00110100</div>
+                    <div class="option">C. 00110110</div>
+                    <div class="option">D. 10110100</div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B</span></div>
-                <div class="explanation">Utility software maintains/optimizes the system. Word processor = application software; OS kernel = system software.</div>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">Performing bitwise AND:<br>10111100<br>01110110<br>--------<br>00110100</div>
             </div>
 
             <div class="question">
-                <div class="question-title">4. What is the result of the binary logic operation <span class="cn">(二进制逻辑运算)</span>: 11011010 AND 01101101?</div>
+                <div class="question-title">5. After a full backup <span class="cn">(完整备份)</span> is run on a computer system which file attribute <span class="cn">(文件属性)</span> is reset <span class="cn">(被重置/清零)</span>?</div>
                 <div class="options">
-                    <div class="option">A. 01001000</div>
-                    <div class="option">B. 01100011</div>
-                    <div class="option">C. 10010101</div>
-                    <div class="option">D. 11111111</div>
+                    <div class="option">A. Archive <span class="cn">(存档属性)</span></div>
+                    <div class="option">B. Backup <span class="cn">(备份属性)</span></div>
+                    <div class="option">C. Hidden <span class="cn">(隐藏属性)</span></div>
+                    <div class="option">D. System <span class="cn">(系统属性)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A</span></div>
-                <div class="explanation">Bitwise AND <span class="cn">(按位与)</span> rule: 1 AND 1 = 1; otherwise 0.<br>11011010<br>AND 01101101<br>= 01001000</div>
+                <div class="explanation">The Archive attribute is cleared/reset after a full backup to indicate the file has been saved and not modified since.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">5. Which file attribute <span class="cn">(文件属性)</span> is cleared automatically after a full system backup <span class="cn">(完整系统备份)</span>?</div>
+                <div class="question-title">6. What legislation <span class="cn">(立法/法规)</span> would be invoked <span class="cn">(援引/适用)</span> when someone takes an unauthorised copy <span class="cn">(未经授权的复制)</span> of software from their employer's <span class="cn">(雇主的)</span> computer system?</div>
                 <div class="options">
-                    <div class="option">A. Hidden <span class="cn">(隐藏)</span></div>
-                    <div class="option">B. Archive <span class="cn">(存档)</span></div>
-                    <div class="option">C. System <span class="cn">(系统)</span></div>
-                    <div class="option">D. Read-only <span class="cn">(只读)</span></div>
+                    <div class="option">A. Copyright, Design and Patent <span class="cn">(版权、设计和专利法)</span></div>
+                    <div class="option">B. Health and Safety at Work. <span class="cn">(工作健康与安全法)</span></div>
+                    <div class="option">C. Regulation of Investigatory Powers <span class="cn">(调查权力规范法)</span></div>
+                    <div class="option">D. Waste Electrical and Electronic Equipment Directive <span class="cn">(报废电子电气设备指令)</span></div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A</span></div>
+                <div class="explanation">Stealing or making unauthorized copies of software violates the Copyright, Designs and Patents Act.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">7. The Data Protection Act <span class="cn">(数据保护法)</span> permits <span class="cn">(允许)</span> companies holding personal data <span class="cn">(持有个人数据)</span> to:</div>
+                <div class="options">
+                    <div class="option">A. ignore <span class="cn">(忽略/不予理睬)</span> any requests to correct data <span class="cn">(更正数据的请求)</span></div>
+                    <div class="option">B. only use the data for the purpose <span class="cn">(仅将数据用于特定目的)</span> for which it was collected <span class="cn">(为此收集的)</span></div>
+                    <div class="option">C. retain the data <span class="cn">(保留数据)</span> for as long as they want</div>
+                    <div class="option">D. use the data for any purpose <span class="cn">(用于任何目的)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: B</span></div>
-                <div class="explanation">The archive attribute is automatically cleared after a full backup to mark the file as backed up.</div>
+                <div class="explanation">A core principle of data protection rules is that data must only be collected for specified, explicit and legitimate purposes.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">6. A worker copies proprietary software <span class="cn">(专有软件)</span> from a company computer without permission. Which legislation <span class="cn">(立法/法规)</span> applies?</div>
+                <div class="question-title">8. Which of the following professional bodies <span class="cn">(专业机构)</span> would be most suitable <span class="cn">(最合适)</span> for a computing professional <span class="cn">(计算机专业人员)</span> to join? Select all that apply</div>
                 <div class="options">
-                    <div class="option">A. Health and Safety Act <span class="cn">(健康与安全法)</span></div>
-                    <div class="option">B. Copyright, Designs and Patents Act <span class="cn">(版权、设计和专利法)</span></div>
-                    <div class="option">C. Data Protection Act <span class="cn">(数据保护法)</span></div>
-                    <div class="option">D. Freedom of Information Act <span class="cn">(信息自由法)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: B</span></div>
-                <div class="explanation">Unauthorized copying of proprietary software violates the Copyright, Designs and Patents Act.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">7. Under data protection rules <span class="cn">(数据保护规则)</span>, an organization holding personal data must:</div>
-                <div class="options">
-                    <div class="option">A. Keep data forever</div>
-                    <div class="option">B. Use data only for the original stated purpose <span class="cn">(仅用于原始声明目的)</span></div>
-                    <div class="option">C. Share data with third parties <span class="cn">(第三方)</span> freely</div>
-                    <div class="option">D. Ignore user correction requests</div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: B</span></div>
-                <div class="explanation">Data protection principles require data to be processed only for the original stated purpose.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">8. Which professional body <span class="cn">(专业机构)</span> is most relevant for computing practitioners? (Select all that apply)</div>
-                <div class="options">
-                    <div class="option">A. BCS – Chartered Institute for IT <span class="cn">(英国特许信息技术学会)</span></div>
-                    <div class="option">B. CIPD <span class="cn">(人力资源专业机构)</span></div>
-                    <div class="option">C. IET (Institution of Engineering and Technology) <span class="cn">(工程技术学会)</span></div>
-                    <div class="option">D. Royal College of Physicians <span class="cn">(皇家内科医师学会)</span></div>
+                    <div class="option">A. Chartered Institute for IT- British Computer Society. <span class="cn">(英国特许信息技术学会)</span></div>
+                    <div class="option">B. Chartered Institute for Personnel and Development. <span class="cn">(特许人事与开发协会)</span></div>
+                    <div class="option">C. Institution for Engineering and Technology. <span class="cn">(工程技术学会)</span></div>
+                    <div class="option">D. Royal Society of Edinburgh. <span class="cn">(爱丁堡皇家学会)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
-                <div class="explanation">BCS and IET are relevant for computing. CIPD is for HR; Royal College of Physicians is medical.</div>
+                <div class="explanation">BCS and IET are both premier professional bodies serving practitioners within the computing and technology sectors.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">9. A document that defines acceptable use <span class="cn">(可接受使用)</span> of workplace computers, networks, and software is called:</div>
+                <div class="question-title">9. Most companies require employees <span class="cn">(要求员工)</span> to sign a document governing their behaviour <span class="cn">(规范其行为)</span> regarding computer hardware and software within the workplace <span class="cn">(工作场所内)</span>. What is this document usually called <span class="cn">(通常被称为)</span>?</div>
                 <div class="options">
-                    <div class="option">A. Employee contract <span class="cn">(雇佣合同)</span></div>
-                    <div class="option">B. Acceptable Use Policy (AUP) <span class="cn">(可接受使用政策)</span></div>
-                    <div class="option">C. Health and safety policy</div>
-                    <div class="option">D. Salary agreement</div>
+                    <div class="option">A. Acceptable use policy. <span class="cn">(可接受使用政策)</span></div>
+                    <div class="option">B. Behaviour in the workplace policy. <span class="cn">(工作场所行为政策)</span></div>
+                    <div class="option">C. Employee code of practice. <span class="cn">(员工执业守则)</span></div>
+                    <div class="option">D. Disciplinary code. <span class="cn">(纪律处分条例)</span></div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A</span></div>
+                <div class="explanation">An Acceptable Use Policy (AUP) explicitly defines constraints and practices an employee must agree to for network and system access.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">10. Members of a professional body <span class="cn">(专业机构成员)</span> are expected to act in accordance with <span class="cn">(被期望按照...行动)</span> the professional body's:</div>
+                <div class="options">
+                    <div class="option">A. admission policy <span class="cn">(准入政策)</span></div>
+                    <div class="option">B. code of conduct <span class="cn">(行为准则/道德守则)</span></div>
+                    <div class="option">C. employment code <span class="cn">(雇用守则)</span></div>
+                    <div class="option">D. remuneration rates <span class="cn">(薪酬标准)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: B</span></div>
-                <div class="explanation">An Acceptable Use Policy (AUP) defines rules for workplace computers, networks, and software.</div>
+                <div class="explanation">A professional code of conduct sets the ethical framework and rules governing the behaviors of practitioners within that field.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">10. Members of a professional computing body must follow the organization's:</div>
+                <div class="question-title">11. Which of the following are examples of selection <span class="cn">(选择结构)</span>? Select all that apply</div>
                 <div class="options">
-                    <div class="option">A. Membership fee rules</div>
-                    <div class="option">B. Code of conduct <span class="cn">(行为准则)</span></div>
-                    <div class="option">C. Recruitment policy</div>
-                    <div class="option">D. Training schedule</div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: B</span></div>
-                <div class="explanation">Members of a professional body must follow its code of conduct.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">11. Which of the following are examples of selection programming constructs <span class="cn">(选择结构)</span>? (Select all that apply)</div>
-                <div class="options">
-                    <div class="option">A. If...then...else</div>
-                    <div class="option">B. For loop <span class="cn">(循环)</span></div>
-                    <div class="option">C. Case / Switch</div>
-                    <div class="option">D. Do...while</div>
+                    <div class="option">A. Case <span class="cn">(多分支条件选择)</span></div>
+                    <div class="option">B. Do while <span class="cn">(循环/迭代结构)</span></div>
+                    <div class="option">C. If then else <span class="cn">(条件分支选择)</span></div>
+                    <div class="option">D. Repeat until <span class="cn">(循环/迭代结构)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, C</span></div>
-                <div class="explanation">Selection constructs make decisions. For loop and Do...while are iteration <span class="cn">(迭代/循环)</span> constructs.</div>
+                <div class="explanation">'Case' and 'If then else' are selection structures that decide execution path based on logic states; others are iteration/loops.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">12. Which variable type <span class="cn">(变量类型)</span> is used to store whole numbers only?</div>
+                <div class="question-title">12. What type of variable <span class="cn">(变量类型)</span> would be used to store a whole number <span class="cn">(存储整数)</span>, for example 2543?</div>
                 <div class="options">
-                    <div class="option">A. Real <span class="cn">(实数/浮点数)</span></div>
-                    <div class="option">B. Character <span class="cn">(字符)</span></div>
-                    <div class="option">C. Integer <span class="cn">(整数)</span></div>
+                    <div class="option">A. Character <span class="cn">(字符型)</span></div>
+                    <div class="option">B. Integer <span class="cn">(整型)</span></div>
+                    <div class="option">C. Real <span class="cn">(实数型/浮点型)</span></div>
                     <div class="option">D. String <span class="cn">(字符串)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: C</span></div>
-                <div class="explanation">Integer stores whole numbers only. Real = decimals; Character = single symbol; String = text.</div>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">An Integer data type holds numerical values without fractional components.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">13. Internal program documentation <span class="cn">(内部程序文档)</span> helps developers understand code by:</div>
+                <div class="question-title">13. Internal documentation <span class="cn">(内部文档/代码注释)</span> aids the understanding <span class="cn">(有助于理解)</span> of a program by:</div>
                 <div class="options">
-                    <div class="option">A. Adding explanatory comments <span class="cn">(添加解释性注释)</span></div>
-                    <div class="option">B. Using short variable names</div>
-                    <div class="option">C. Reducing line spaces</div>
-                    <div class="option">D. Removing all functions</div>
+                    <div class="option">A. annotating the code with comments <span class="cn">(用注释讲解/注解代码)</span></div>
+                    <div class="option">B. giving variables meaningful names <span class="cn">(给变量赋予有意义的名称)</span></div>
+                    <div class="option">C. passing parameters <span class="cn">(传递参数)</span></div>
+                    <div class="option">D. using functions <span class="cn">(使用函数)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A</span></div>
-                <div class="explanation">Internal documentation uses explanatory comments to help developers understand code.</div>
+                <div class="explanation">While meaningful naming is a vital rule for program legibility, 'internal documentation' explicitly refers to comments embedded inside source listings.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">14. The three basic programming constructs <span class="cn">(三种基本编程结构)</span> are:</div>
+                <div class="question-title">14. Programming constructs <span class="cn">(编程核心构造)</span> consist of <span class="cn">(由...组成)</span>:</div>
                 <div class="options">
-                    <div class="option">A. Variables, loops, functions</div>
-                    <div class="option">B. Parameters, conditions, output</div>
-                    <div class="option">C. Sequence, selection, iteration <span class="cn">(顺序、选择、迭代)</span></div>
-                    <div class="option">D. Input, process, output</div>
+                    <div class="option">A. functions, parameters and variables <span class="cn">(函数、参数和变量)</span></div>
+                    <div class="option">B. parameters, integers and strings <span class="cn">(参数、整数和字符串)</span></div>
+                    <div class="option">C. sequence, selection and iteration <span class="cn">(顺序、选择和迭代/循环)</span></div>
+                    <div class="option">D. sequences, test cases and functions <span class="cn">(顺序、测试用例和函数)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: C</span></div>
-                <div class="explanation">The three basic programming constructs are sequence <span class="cn">(顺序)</span>, selection <span class="cn">(选择)</span>, iteration/loop <span class="cn">(循环)</span>.</div>
+                <div class="explanation">The three basic control flow architectures of structured code are sequence, selection, and iteration.</div>
             </div>
 
             <div class="question">
-                <div class="question-title">15. Which are good programming practices? (Select all that apply)</div>
+                <div class="question-title">15. When writing program code it is good practice to <span class="cn">(良好的编程规范/习惯包括)</span>: Select all that apply</div>
                 <div class="options">
-                    <div class="option">A. Use meaningful variable names</div>
-                    <div class="option">B. Use whitespace for readability <span class="cn">(使用空格增强可读性)</span></div>
-                    <div class="option">C. Use built-in functions where suitable</div>
-                    <div class="option">D. Use only global variables <span class="cn">(全局变量)</span></div>
+                    <div class="option">A. give meaningful names to variables <span class="cn">(使用有明确含义的变量名)</span></div>
+                    <div class="option">B. implement in-built functions where appropriate <span class="cn">(在合适处使用内置函数)</span></div>
+                    <div class="option">C. make use of white space <span class="cn">(利用空格/空行增强可读性)</span></div>
+                    <div class="option">D. only use global variables <span class="cn">(仅使用全局变量)</span></div>
                 </div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
                 <div class="answer"><span class="answer-label">Answer: A, B, C</span></div>
-                <div class="explanation">Overuse of global variables is poor practice. Other good practices include using Camel naming style <span class="cn">(驼峰命名法)</span>.</div>
+                <div class="explanation">Relying entirely on global variables breaks modular encapsulation and introduces bug vectors; A, B, and C are universal clean code patterns.</div>
             </div>
         </div>
 
-        <h2 id="exam1-s2">Mock Exam 1 - Section 2: Structured Question (15 marks)</h2>
+        <h2 id="section2">Section 2: Structured Question <span class="cn">(结构化编程与分析题)</span></h2>
         <div class="exam-section">
             <div class="structured">
-                <div class="question-title">Program Description:</div>
-                <p>A program accepts whole numbers <span class="cn">(整数)</span>, terminates on 1000, and only allows values between 0 and 12. It calculates the average of valid inputs and shows an error for out-of-range <span class="cn">(超出范围)</span> entries.</p>
+                <div class="question-title">Program Design Description <span class="cn">(程序设计说明)</span>:</div>
+                <p>You have been provided with a design and test plan <span class="cn">(设计与测试计划)</span> for a small computer program. The program will accept input of whole numbers <span class="cn">(接收整数输入)</span> with a terminating value <span class="cn">(终止值)</span> of 99. Valid numbers will be in the range 0 to 10 <span class="cn">(有效数字范围为0到10)</span> with an error message <span class="cn">(错误信息)</span> being displayed for any input outside this range. The average of the valid numbers <span class="cn">(有效数字的平均值)</span> will be displayed.</p>
                 <div class="code-block">
-1. Set total and counter to 0<br>
-2. Get value<br>
-3. Loop while value ≠ 1000<br>
-4. &nbsp;&nbsp;If value &lt; 0 OR value &gt; 12: display error<br>
-5. &nbsp;&nbsp;End if<br>
-6. &nbsp;&nbsp;Add 1 to counter<br>
-7. &nbsp;&nbsp;Add value to total<br>
-8. &nbsp;&nbsp;Get next value<br>
-9. End loop<br>
-10. If counter = 0: average = 0<br>
-11. Else: average = total / counter<br>
-12. Display average
+set total and counter to 0 <span class="cn">(初始化总和与计数器为0)</span>
+get value <span class="cn">(获取输入值)</span>
+loop while value not equal to 99 <span class="cn">(当值不等于99时循环)</span>
+    if value &lt; 0 or value &gt; 10 then <span class="cn">(如果输入超出0-10范围)</span>
+        display "value must be in the range 0 to 10"
+    endif
+    add 1 to counter <span class="cn">(计数器加1)</span>
+    add value to total <span class="cn">(将值累加到总和)</span>
+    get value <span class="cn">(获取下一个输入值)</span>
+loopend
+if counter = 0 then
+    set average to 0
+else
+    set average to total / counter
+endif
+display average
                 </div>
             </div>
 
-            <h3>Testing Mismatches Found:</h3>
+            <h3>Part of the test log results <span class="cn">(部分测试日志结果)</span>:</h3>
             <div class="question">
                 <table>
-                    <tr><th>Test Case</th><th>Data</th><th>Expected Result</th><th>Actual Result</th></tr>
-                    <tr><td>Only terminating value <span class="cn">(仅终止值)</span> entered</td><td>1000</td><td>Average = 0</td><td style="color:var(--correct)">Average = 0 ✓</td></tr>
-                    <tr><td>5 valid values entered</td><td>6, 5, 4, 5, 5, 1000</td><td>Average = 5</td><td style="color:var(--correct)">Average = 5 ✓</td></tr>
-                    <tr><td>Mix of valid and invalid <span class="cn">(混合有效与无效值)</span></td><td>4, 6, -5, 1000</td><td>Error for -5;<br>Average = 5</td><td style="color:var(--wrong)">Error for -5;<br>Average = 1.6</td></tr>
-                    <tr><td>Only values &gt; 10 entered</td><td>16, 14, 1000</td><td>Error for 16;<br>Error for 14;<br>Average = 0</td><td style="color:var(--wrong)">Error for 16;<br>Error for 14;<br>Average = 15</td></tr>
+                    <tr><th>Test case <span class="cn">(测试用例)</span></th><th>Data <span class="cn">(数据)</span></th><th>Expected result <span class="cn">(预期结果)</span></th><th>Actual result <span class="cn">(实际结果)</span></th></tr>
+                    <tr><td>Only terminating value entered</td><td>99</td><td>Average = 0</td><td>As expected <span class="cn">(符合预期)</span></td></tr>
+                    <tr><td>5 valid values entered</td><td>6, 5, 4, 5, 4, 99</td><td>Average = 4.8</td><td>As expected</td></tr>
+                    <tr><td>Mix of valid and invalid values</td><td>4, 6, -5, 99</td><td>error message for -5, Average = 5</td><td style="color:var(--wrong)">error message for -5, Average = 5 <span class="cn">(错误：实际平均值被破坏)</span></td></tr>
+                    <tr><td>Only values &gt; 10 entered</td><td>16, 14, 99</td><td>error message for 16 and 14, Average = 0</td><td style="color:var(--wrong)">error message for 16 and 14, Average = 0</td></tr>
                 </table>
             </div>
 
-            <h3>Marks</h3>
             <div class="question">
-                <p>(a) After coding the program from the design, some actual results do not match the expected results. Outline the steps you would take to debug the program. (11 marks)</p>
-                <p>(b) Your program's source code is your intellectual property. Name and describe the relevant UK legislation that protects software as intellectual property. (4 marks)</p>
-                <p>(15 marks total)</p>
-            </div>
-
-            <div class="question">
-                <h3>(a) Troubleshooting steps (11 marks)</h3>
+                <h3>(a) Troubleshooting the problem <span class="cn">(故障排查与逻辑调试流程)</span></h3>
+                <p>Having written the program from the design you find that the actual results are not the same as the expected results in some cases. Describe the steps you would take to troubleshoot the problem.</p>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
                 <div class="answer">
-                <p><strong>According to SDLC <span class="cn">(软件开发生命周期)</span>, errors should be introduced in the following phases:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Design phase <span class="cn">(设计阶段)</span></li>
-                    <li>Coding phase <span class="cn">(编码阶段)</span></li>
-                    <li>Test phase (test plans & test cases & testing) <span class="cn">(测试阶段)</span></li>
-                </ul>
-                <p><strong>Troubleshooting steps:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Verifying the design matches the requirements</li>
-                    <li>Verifying the source code matches the logic of design</li>
-                    <li>Verifying the testing plan fully covers the requirements</li>
-                    <li>Checking the testing process to find any manual mistakes, if found, redo the testing</li>
-                </ul>
-                <p><strong>Potential bugs found:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>If we input an invalid value (e.g. -5 or 16), it correctly reports an error message</li>
-                    <li>However, the variable counter <span class="cn">(计数器)</span> and total are still increased for invalid values, which makes the average incorrect</li>
-                </ul>
-                <p><strong>Fix <span class="cn">(修复方案)</span>:</strong></p>
-                <p>The pseudocode <span class="cn">(伪代码)</span> lacks an <code>else</code> clause <span class="cn">(缺少else分支)</span>. Lines that increment counter and total must be moved inside an <code>else</code> block so they only execute for valid values:</p>
-                <div class="code-block">
-Loop while value ≠ 1000<br>
-&nbsp;&nbsp;If value &lt; 0 OR value &gt; 12: display error<br>
-&nbsp;&nbsp;Else:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Add 1 to counter<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Add value to total<br>
-&nbsp;&nbsp;End if<br>
-&nbsp;&nbsp;Get next value<br>
-End loop
+                    <p>There might be a problem in design stage, coding stage and test stage <span class="cn">(设计阶段、编码阶段和测试阶段都可能存在隐患)</span>. I determine the location by checking the corresponding design, code and test logs <span class="cn">(通过对比核对相关的设计、代码和测试日志来确定错误发生的定位)</span>.</p>
+                    <p>I find the problem at the line 5 and it shouldn’t end it. In contrast, there should be conclude the line 6-10 in the ending of ‘if else’ <span class="cn">(错误定位在第5行：逻辑不应当在此提早结束，而应该把累加和计数的行包裹在 else 分支内部)</span>.</p>
                 </div>
-            </div>
-                <div class="explanation" style="display:none"></div>
             </div>
 
             <div class="question">
-                <h3>(b) Legislation protecting source code as intellectual property (4 marks)</h3>
+                <h3>(b) Intellectual property legislation <span class="cn">(知识产权保护法律制度)</span></h3>
+                <p>When you write a program your source code is your intellectual property <span class="cn">(源代码即你的知识产权)</span>. Name and explain the legislation which covers intellectual property in this context.</p>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
                 <div class="answer">
-                <p><strong>Copyright, Designs and Patents Act <span class="cn">(版权、设计和专利法)</span></strong></p>
-                <p><strong>Copyright <span class="cn">(版权)</span>:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Need creator's permission to copy</li>
-                    <li>Valid for a fixed term <span class="cn">(固定期限)</span></li>
-                    <li>Protects original work automatically</li>
-                </ul>
-                <p><strong>Patent <span class="cn">(专利)</span>:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Creator may apply for a patent</li>
-                    <li>Valid for a fixed term</li>
-                    <li>Applying patents involves cost</li>
-                    <li>Exclusive rights if granted <span class="cn">(授予独占权)</span></li>
-                    <li>Patents can be sold or licensed to others</li>
-                    <li>Protects functional inventions <span class="cn">(保护功能性发明)</span></li>
-                </ul>
-            </div>
-                <div class="explanation" style="display:none"></div>
+                    <p>This legislation full name is <strong>Copyright, Designs and Patents Act 1988</strong> <span class="cn">(版权、设计与专利法案 1988)</span>.</p>
+                    <p><strong>For Copyright <span class="cn">(版权部分)</span>:</strong> there are many rules for same content. Firstly, The copyright has a time limit <span class="cn">(具有法定期限)</span>. Secondly, It can grant others to use <span class="cn">(可以授权/许可他人使用)</span>. Thirdly, any content written by an individual belongs to the individual <span class="cn">(个人创作的作品所有权天然归属于个人)</span>.</p>
+                    <p><strong>For patents <span class="cn">(专利部分)</span>:</strong> firstly, it needs to spend money to apply <span class="cn">(必须支付申请及维持费)</span>. Secondly, it has a time limit too <span class="cn">(具有法定的保护年限)</span>. Thirdly, it can also be granted <span class="cn">(批准后生效)</span>. Fourthly, it can be sold <span class="cn">(可以进行商业转让/变卖)</span>.</p>
+                </div>
             </div>
         </div>
 
-        <h2 id="exam1-s3">Mock Exam 1 - Section 3: Written Questions</h2>
+        <h2 id="section3">Section 3: Written Questions <span class="cn">(大题/问答题)</span></h2>
         <div class="exam-section">
-            <p class="multi-select">* Answer ANY 7 questions. Each question is worth 10 marks. (从8题中选做7题，每题10分)</p>
+            <p class="multi-select">* Attempt any seven of the questions in this section. Each question is worth 10 marks.</p>
 
-            <h3>Q1(a) Truth Table</h3>
+            <h3>1(a) Complete the following truth table <span class="cn">(完成给定的真值表逻辑运算)</span></h3>
             <div class="question">
-                <div class="question-title">Complete the <strong>truth table</strong> <span class="cn">(真值表)</span> for the <strong>logic expression</strong> <span class="cn">(逻辑表达式)</span>: <code>NOT ((A AND B) OR (NOT B))</code>.</div>
                 <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <table>
-                    <tr><th>A</th><th>B</th><th>NOT B</th><th>A AND B</th><th>(A AND B) OR (NOT B)</th><th>NOT ((A AND B) OR (NOT B))</th></tr>
-                    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
-                    <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-                    <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
-                    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-                </table>
-            </div>
-            </div>
-
-            <h3>Q1(b) SRAM and DRAM</h3>
-            <div class="question">
-                <div class="question-title">Explain the purpose and operation of <strong>SRAM</strong> <span class="cn">(静态随机存取存储器)</span> and <strong>DRAM</strong> <span class="cn">(动态随机存取存储器)</span> in a computer system.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <p><strong>Static RAM (SRAM) <span class="cn">(静态随机存取存储器)</span>:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Used as cache memory (L1/L2/L3 Cache)</li>
-                    <li>Stores frequently accessed data and instructions</li>
-                    <li>Faster access speed than DRAM</li>
-                    <li>Improves overall CPU performance</li>
-                    <li>Random access memory; all locations have equal access time</li>
-                    <li>Volatile <span class="cn">(易失性)</span> but does not need periodic refreshing <span class="cn">(无需周期性刷新)</span></li>
-                    <li>Made of flip-flops <span class="cn">(触发器)</span></li>
-                    <li>More expensive, lower storage density <span class="cn">(存储密度)</span>, higher power consumption <span class="cn">(功耗)</span></li>
-                </ul>
-                <p><strong>Dynamic RAM (DRAM) <span class="cn">(动态随机存取存储器)</span>:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Used as main primary memory (RAM)</li>
-                    <li>Provides large storage capacity for OS and applications</li>
-                    <li>Access speed faster than virtual memory, but slower than SRAM</li>
-                    <li>Requires periodic refreshing <span class="cn">(周期性刷新)</span> to retain data</li>
-                    <li>Unavailable during refresh cycles <span class="cn">(刷新周期)</span></li>
-                    <li>Made of transistor and capacitor <span class="cn">(晶体管和电容器)</span></li>
-                    <li>Cheaper, higher storage density <span class="cn">(存储密度)</span>, lower power consumption <span class="cn">(功耗)</span> than SRAM</li>
-                    <li>Volatile <span class="cn">(易失性)</span> memory; loses data when power is cut off</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q2(a) Three Buses</h3>
-            <div class="question">
-                <div class="question-title">Describe the function of the <strong>address bus</strong> <span class="cn">(地址总线)</span>, <strong>data bus</strong> <span class="cn">(数据总线)</span>, and <strong>control bus</strong> <span class="cn">(控制总线)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <p><strong>Address Bus <span class="cn">(地址总线)</span>:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Carries the memory address that the CPU wants to read from/write to</li>
-                    <li>Uni-directional <span class="cn">(单向)</span> (only from CPU to memory/peripherals <span class="cn">(外设)</span>)</li>
-                    <li>Transmits only addresses, never actual data or instructions</li>
-                </ul>
-                <p><strong>Data Bus <span class="cn">(数据总线)</span>:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Carries data to be written into/read out from memory</li>
-                    <li>Bi-directional <span class="cn">(双向)</span></li>
-                    <li>Carries any form of data: instructions, calculation results, user data</li>
-                </ul>
-                <p><strong>Control Bus <span class="cn">(控制总线)</span>:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Individual lines operate independently</li>
-                    <li>Each control line has its own specific dedicated function</li>
-                    <li>Transmits control signals and status signals</li>
-                    <li>Example signals: Read, Write, Reset, NMI, Clock</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q2(b) Non-Maskable Interrupt (NMI) <span class="cn">(不可屏蔽中断)</span></h3>
-            <div class="question">
-                <div class="question-title">Explain the purpose of a <strong>Non-Maskable Interrupt (NMI)</strong> <span class="cn">(不可屏蔽中断)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>NMI is a dedicated control bus line that sends an interrupt signal to the CPU</li>
-                    <li>It cannot be masked <span class="cn">(屏蔽)</span> or ignored by the processor</li>
-                    <li>Used to signal serious/unrecoverable hardware errors that need immediate attention</li>
-                    <li>Examples: power failure, memory parity error <span class="cn">(内存奇偶校验错误)</span>, system hardware fault</li>
-                    <li>Forces the CPU to pause current tasks and handle critical emergencies immediately</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q3. Five Main Sections of a Technical Program Manual <span class="cn">(技术程序手册)</span></h3>
-            <div class="question">
-                <div class="question-title">A technical program manual includes five main sections. Name each section and explain its content.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <table>
-                    <tr><th>Section</th><th>Content</th></tr>
-                    <tr><td><strong>Requirements Specification</strong> <span class="cn">(需求规格)</span></td><td>Clear description of what the program must do; states aims, purpose and functional requirements</td></tr>
-                    <tr><td><strong>Detailed Design</strong> <span class="cn">(详细设计)</span></td><td>Top-level design expanded into lower levels; includes data dictionary <span class="cn">(数据字典)</span>; clear description of all functions and processes</td></tr>
-                    <tr><td><strong>Code Listing</strong> <span class="cn">(代码清单)</span></td><td>Full program code with correct layout; internal comments; consistent indentation <span class="cn">(缩进)</span>; meaningful variable names; all variables declared with suitable data types</td></tr>
-                    <tr><td><strong>Test Strategy</strong> <span class="cn">(测试策略)</span></td><td>Testing approach (white-box <span class="cn">(白盒)</span>/black-box <span class="cn">(黑盒)</span>); stub testing <span class="cn">(桩测试)</span>; performance and integration testing <span class="cn">(集成测试)</span></td></tr>
-                    <tr><td><strong>Completed Test Log</strong> <span class="cn">(测试日志)</span></td><td>Actual results of all tests; errors found and re-testing details; test data used; screenshots of test outputs</td></tr>
-                </table>
-            </div>
-            </div>
-
-            <h3>Q4(a) Built-in Functions <span class="cn">(内置函数)</span> Examples</h3>
-            <div class="question">
-                <div class="question-title">Give two examples of <strong>built-in functions</strong> <span class="cn">(内置函数)</span> in a common programming language.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Java: String.length(), String.trim(), String.substring(), String.contains()</li>
-                    <li>C++: cin, cout, printf(), abs(), sqrt()</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q4(b) User-Defined Functions <span class="cn">(用户自定义函数)</span></h3>
-            <div class="question">
-                <div class="question-title">Explain the purpose of <strong>user-defined functions</strong> <span class="cn">(用户自定义函数)</span> and the role of <strong>parameters</strong> <span class="cn">(参数)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Enhance source code structure with modularity <span class="cn">(模块化)</span>, reusability <span class="cn">(可重用性)</span> and readability</li>
-                    <li>A discrete single operation can be coded inside a function</li>
-                    <li>Variables and constants can be passed as parameters <span class="cn">(参数)</span></li>
-                    <li>A function can return values back to the main program</li>
-                    <li>Functions may contain local variables</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q4(c) Variable Types</h3>
-            <div class="question">
-                <div class="question-title">State the correct <strong>variable type</strong> <span class="cn">(变量类型)</span> for:<br>i) A value such as 19.85<br>ii) A customer's first name</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>19.85 → Real / Float <span class="cn">(浮点数)</span></li>
-                    <li>Customer first name → String <span class="cn">(字符串)</span></li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q4(d) Local vs Global Variables <span class="cn">(局部变量与全局变量)</span></h3>
-            <div class="question">
-                <div class="question-title">Explain the difference between <strong>local</strong> <span class="cn">(局部)</span> and <strong>global variable scope</strong> <span class="cn">(全局变量作用域)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li><strong>Global variables</strong>: scope <span class="cn">(作用域)</span> across the entire program; can be accessed and modified by any function</li>
-                    <li><strong>Local variables</strong>: only have scope <span class="cn">(作用域)</span> within the function where it is declared; only accessible inside their own function</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q4(e) White-Box Testing <span class="cn">(白盒测试)</span></h3>
-            <div class="question">
-                <div class="question-title">Explain why <strong>white-box testing</strong> <span class="cn">(白盒测试)</span> is suitable for program <strong>validation</strong> <span class="cn">(验证)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Developer has prior knowledge of how the program works</li>
-                    <li>Tests internal code structure, logic, and branches</li>
-                    <li>Validates correctness of algorithms <span class="cn">(算法)</span> and conditions</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q5(a) Data Protection Compliance <span class="cn">(数据保护合规)</span></h3>
-            <div class="question">
-                <div class="question-title">A business runs an online electronics store with a customer database. Explain how the company must comply with <strong>data protection law</strong> <span class="cn">(数据保护法)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Process personal information in compliance with the Data Protection Act</li>
-                    <li>Respond to customer requests regarding personal data held about them</li>
-                    <li>Retain personal data only for as long as necessary</li>
-                    <li>Ensure personal data is kept accurate and up to date</li>
-                    <li>Use personal data only for the original purpose</li>
-                    <li>Do not transfer personal data to countries outside the EEA <span class="cn">(欧洲经济区)</span> unless equivalent security guaranteed</li>
-                    <li>Store personal data securely to prevent unauthorized access</li>
-                    <li>Report any data security breaches <span class="cn">(泄露)</span> immediately</li>
-                    <li>Respect customer requests to opt out of direct marketing <span class="cn">(退出直接营销)</span></li>
-                    <li>Obtain consent <span class="cn">(同意/授权)</span> before collecting and using personal data</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q5(b) Consumer Protection Compliance <span class="cn">(消费者保护合规)</span></h3>
-            <div class="question">
-                <div class="question-title">(Continued from Q5) Explain requirements to comply with <strong>consumer protection legislation</strong> <span class="cn">(消费者保护立法)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Full and clear product and contractual <span class="cn">(合同的)</span> information must be provided in advance</li>
-                    <li>Consumer must be offered a statutory 'cooling off' period <span class="cn">(法定冷静期)</span> to cancel</li>
-                    <li>Official email confirmation of all purchases required</li>
-                    <li>All goods must be of satisfactory quality and fit for intended purpose</li>
-                    <li>Consumer entitled to return faulty <span class="cn">(有缺陷的)</span> or unsuitable goods within allowed period</li>
-                    <li>Same legal rights as face-to-face retail transaction</li>
-                    <li>All hidden charges and additional fees must be fully disclosed <span class="cn">(披露)</span> upfront</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q6(a) Benefits of a Professional Computing Body</h3>
-            <div class="question">
-                <div class="question-title">A graduate plans to join a <strong>professional computing institute</strong> <span class="cn">(专业计算机学会)</span>. Name four benefits or services provided and explain the value of each.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <table>
-                    <tr><th>Benefit</th><th>Description</th></tr>
-                    <tr><td><strong>Knowledge & Best Practice</strong></td><td>Updated with modern technical developments; access to online library; professional advice</td></tr>
-                    <tr><td><strong>Career Development</strong></td><td>Internationally recognized qualifications; CPD <span class="cn">(持续专业发展)</span>; job database; training courses</td></tr>
-                    <tr><td><strong>Code of Conduct</strong> <span class="cn">(行为准则)</span></td><td>Clear professional standards; legal advice; ethics guidance; disciplinary <span class="cn">(纪律处分)</span> procedures</td></tr>
-                    <tr><td><strong>Networking</strong> <span class="cn">(社交网络)</span></td><td>Local and national events; technical seminars; online community; connect with professionals</td></tr>
-                    <tr><td><strong>Professional Recognition</strong> <span class="cn">(专业认可)</span></td><td>Chartered <span class="cn">(特许的)</span> membership; professional indemnity insurance <span class="cn">(职业赔偿保险)</span>; industry standards compliance</td></tr>
-                </table>
-            </div>
-            </div>
-
-            <h3>Q6(b) Job Role & Professional Body</h3>
-            <div class="question">
-                <div class="question-title">Name one computing job role and a suitable <strong>professional body</strong> <span class="cn">(专业机构)</span> (not BCS).</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Systems Analyst → IAP (Institute of Analysts and Programmers) <span class="cn">(分析师与程序员学会)</span></li>
-                    <li>Software Developer → BASDA (British Application Software Developers Association) <span class="cn">(英国应用软件开发者协会)</span></li>
-                    <li>Network Engineer → IEEE (Institution of Electrical and Electronics Engineers) <span class="cn">(电气与电子工程师学会)</span></li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q7. Documentation During Troubleshooting</h3>
-            <div class="question">
-                <div class="question-title">Explain the importance of <strong>documentation</strong> <span class="cn">(文档)</span> during <strong>troubleshooting</strong> <span class="cn">(故障排查)</span>. For a real hardware or software problem, describe the documentation content for TWO of the following stages:<br>• <strong>Investigation stage</strong> <span class="cn">(调查阶段)</span><br>• <strong>Solution stage</strong> <span class="cn">(解决阶段)</span><br>• <strong>Testing stage</strong> <span class="cn">(测试阶段)</span></div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <p><em>No standard model answer — the required content varies depending on the nature and scope of the problem. Candidates should elaborate on documentation points for each chosen stage with clear explanation and justification.</em></p>
-            </div>
-            </div>
-
-            <h3>Q8. Computer Runs Extremely Slowly – 5 Causes & Fixes</h3>
-            <div class="question">
-                <div class="question-title">A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a <strong>practical fix</strong> <span class="cn">(实用的解决方法)</span> for each.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <table>
-                    <tr><th>Cause</th><th>Fix</th></tr>
-                    <tr><td>Hard disk fragmented <span class="cn">(磁盘碎片)</span></td><td>Run disk defragmentation <span class="cn">(磁盘碎片整理)</span></td></tr>
-                    <tr><td>Swap file too small <span class="cn">(交换文件过小)</span></td><td>Increase swap file size</td></tr>
-                    <tr><td>Swap file fixed size <span class="cn">(固定大小交换文件)</span></td><td>Reconfigure to dynamic managed size</td></tr>
-                    <tr><td>Excessive startup processes <span class="cn">(过多启动进程)</span></td><td>Disable redundant startup entries</td></tr>
-                    <tr><td>System performance drop after automatic updates</td><td>Roll back problematic updates</td></tr>
-                    <tr><td>Outdated antivirus software</td><td>Enable auto updates; run full system scan</td></tr>
-                    <tr><td>Corrupted system files <span class="cn">(损坏的系统文件)</span></td><td>Use system file checker tools</td></tr>
-                    <tr><td>Slow internet connection</td><td>Restart router; check bandwidth <span class="cn">(带宽)</span></td></tr>
-                    <tr><td>Too many visual effects enabled</td><td>Disable unnecessary visual effects</td></tr>
-                    <tr><td>Overheating CPU/GPU <span class="cn">(过热)</span></td><td>Clean dust; replace thermal paste <span class="cn">(导热硅脂)</span>; improve ventilation <span class="cn">(通风)</span></td></tr>
-                </table>
-            </div>
-            </div>
-        </div>
-
-        <!-- ==================== EXAM 2 ==================== -->
-        <h2 id="exam2-s1">Mock Exam 2 - Section 1: Multiple Choice</h2>
-        <div class="exam-section">
-            <p class="multi-select">* Choose ALL correct answers for each question. (多选题)</p>
-
-            <div class="question">
-                <div class="question-title">1. Which of the following belong to basic computer hardware components <span class="cn">(基本计算机硬件组件)</span>?</div>
-                <div class="options">
-                    <div class="option">A. Central Processing Unit (CPU)</div>
-                    <div class="option">B. Random Access Memory (RAM)</div>
-                    <div class="option">C. Operating System</div>
-                    <div class="option">D. Solid State Drive (SSD) <span class="cn">(固态硬盘)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">CPU, RAM and SSD are physical hardware. Operating system belongs to system software.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">2. Which items are classified as system software <span class="cn">(系统软件)</span>?</div>
-                <div class="options">
-                    <div class="option">A. Windows 11</div>
-                    <div class="option">B. Android OS</div>
-                    <div class="option">C. Photoshop</div>
-                    <div class="option">D. Device driver program <span class="cn">(设备驱动程序)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">Operating systems and drivers are system software; Photoshop is application software.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">3. Common network transmission media <span class="cn">(网络传输介质)</span> include:</div>
-                <div class="options">
-                    <div class="option">A. Optical fiber cable <span class="cn">(光纤电缆)</span></div>
-                    <div class="option">B. Twisted pair wire <span class="cn">(双绞线)</span></div>
-                    <div class="option">C. Bluetooth wireless signal</div>
-                    <div class="option">D. Mechanical hard disk <span class="cn">(机械硬盘)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, C</span></div>
-                <div class="explanation">Optical fiber, twisted pair and wireless signal serve data transmission; hard disk is storage hardware.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">4. In object-oriented programming <span class="cn">(面向对象编程)</span>, core features contain:</div>
-                <div class="options">
-                    <div class="option">A. Encapsulation <span class="cn">(封装)</span></div>
-                    <div class="option">B. Inheritance <span class="cn">(继承)</span></div>
-                    <div class="option">C. Polymorphism <span class="cn">(多态)</span></div>
-                    <div class="option">D. Iteration <span class="cn">(迭代)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, C</span></div>
-                <div class="explanation">Encapsulation, inheritance and polymorphism are three core OOP <span class="cn">(面向对象编程)</span> characteristics; iteration is loop logic.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">5. Which logic gate <span class="cn">(逻辑门)</span> outputs high level only when all inputs are true?</div>
-                <div class="options">
-                    <div class="option">A. AND gate</div>
-                    <div class="option">B. OR gate</div>
-                    <div class="option">C. NOT gate</div>
-                    <div class="option">D. NAND gate <span class="cn">(与非门)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A</span></div>
-                <div class="explanation">AND gate only outputs true result on the condition that all input signals are valid.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">6. Valid IP address formats <span class="cn">(有效IP地址格式)</span> are:</div>
-                <div class="options">
-                    <div class="option">A. 192.168.1.10</div>
-                    <div class="option">B. 256.30.12.9</div>
-                    <div class="option">C. 10.0.0.55</div>
-                    <div class="option">D. 172.16.0.210</div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, C, D</span></div>
-                <div class="explanation">Each segment of IPv4 <span class="cn">(互联网协议第四版)</span> address ranges from 0 to 255; 256 is invalid.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">7. Which data structures <span class="cn">(数据结构)</span> belong to linear structure <span class="cn">(线性结构)</span>?</div>
-                <div class="options">
-                    <div class="option">A. Linked list <span class="cn">(链表)</span></div>
-                    <div class="option">B. Stack <span class="cn">(栈)</span></div>
-                    <div class="option">C. Binary tree <span class="cn">(二叉树)</span></div>
-                    <div class="option">D. Queue <span class="cn">(队列)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">Linked list, stack and queue are linear structures; binary tree is nonlinear structure <span class="cn">(非线性结构)</span>.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">8. Analyze the given pseudocode <span class="cn">(伪代码)</span>:</div>
-                <div class="code-block">
-SET sum = 0<br>
-FOR i FROM 1 TO 10<br>
-&nbsp;&nbsp;&nbsp;&nbsp;sum = sum + i<br>
-END FOR<br>
-PRINT sum
-                </div>
-                <div class="options">
-                    <div class="option">A. This code calculates the sum of integers from 1 to 10</div>
-                    <div class="option">B. The final output value is 55</div>
-                    <div class="option">C. Loop body executes 9 times totally</div>
-                    <div class="option">D. Variable sum stores cumulative calculation result <span class="cn">(累积计算结果)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">The loop runs 10 times, calculating sum from 1 to 10, result = 55. Variable sum accumulates data continuously.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">9. A laptop <span class="cn">(笔记本电脑)</span> fails to connect to local Wi-Fi. Possible troubleshooting causes <span class="cn">(可能的故障原因)</span> are:</div>
-                <div class="options">
-                    <div class="option">A. Wrong wireless connection password <span class="cn">(密码)</span></div>
-                    <div class="option">B. Disabled network adapter <span class="cn">(禁用的网络适配器)</span></div>
-                    <div class="option">C. Normal router power supply</div>
-                    <div class="option">D. Overdistance between device and router <span class="cn">(设备与路由器距离过远)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">Wrong password, disabled adapter and excessive distance will cause Wi-Fi connection failure; normal power supply will not lead to fault.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">10. Which behaviors violate computing professional ethics <span class="cn">(违反计算机专业道德)</span> and code of conduct?</div>
-                <div class="options">
-                    <div class="option">A. Unauthorized access to others' private data <span class="cn">(未经授权访问他人私人数据)</span></div>
-                    <div class="option">B. Copy commercial software without purchasing license</div>
-                    <div class="option">C. Report system vulnerabilities <span class="cn">(漏洞)</span> to official developer</div>
-                    <div class="option">D. Spread false information and malicious programs online</div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">Privacy invasion, pirated software <span class="cn">(盗版软件)</span> and malicious information break professional ethics; vulnerability reporting <span class="cn">(漏洞报告)</span> is proper behavior.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">11. Common effective troubleshooting methods for computer system crash <span class="cn">(系统崩溃)</span> include:</div>
-                <div class="options">
-                    <div class="option">A. Force restart the device</div>
-                    <div class="option">B. Check overheating and hardware loose connection <span class="cn">(过热和硬件松动)</span></div>
-                    <div class="option">C. Randomly delete system core files</div>
-                    <div class="option">D. Scan and clean malicious software</div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">Restart, hardware inspection and virus cleaning help fix crash; deleting system files will aggravate faults.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">12. Which statements comply with computing data protection ethics <span class="cn">(数据保护道德)</span>?</div>
-                <div class="options">
-                    <div class="option">A. Keep confidential business information undisclosed <span class="cn">(保密商业信息不公开)</span></div>
-                    <div class="option">B. Share client personal information without permission</div>
-                    <div class="option">C. Back up important data regularly to avoid loss</div>
-                    <div class="option">D. Modify others' stored data arbitrarily <span class="cn">(随意修改他人存储数据)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, C</span></div>
-                <div class="explanation">Confidentiality protection and regular data backup conform to data ethics; unauthorized sharing and arbitrary modification are improper.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">13. Factors leading to slow network running speed <span class="cn">(网络运行速度慢)</span> include:</div>
-                <div class="options">
-                    <div class="option">A. Excessive concurrent access of network devices <span class="cn">(网络设备过多并发访问)</span></div>
-                    <div class="option">B. Damaged network cable interface <span class="cn">(损坏的网线接口)</span></div>
-                    <div class="option">C. Sufficient router working memory</div>
-                    <div class="option">D. Background large file downloading occupation <span class="cn">(后台大文件下载占用)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, B, D</span></div>
-                <div class="explanation">Overload access, damaged line and large file download all slow down network speed.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">14. Professional obligations <span class="cn">(职业义务)</span> of computer practitioners include:</div>
-                <div class="options">
-                    <div class="option">A. Guarantee software operation safety and stability</div>
-                    <div class="option">B. Conceal known program defects deliberately <span class="cn">(故意隐瞒已知程序缺陷)</span></div>
-                    <div class="option">C. Abide by relevant network laws and regulations</div>
-                    <div class="option">D. Respect intellectual property rights of works <span class="cn">(尊重作品知识产权)</span></div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, C, D</span></div>
-                <div class="explanation">Safety guarantee, law compliance and intellectual property protection are basic duties; hiding defects violates professional responsibility.</div>
-            </div>
-
-            <div class="question">
-                <div class="question-title">15. Analyze the conditional judgment pseudocode <span class="cn">(条件判断伪代码)</span>:</div>
-                <div class="code-block">
-SET num = 18<br>
-IF num > 20 THEN<br>
-&nbsp;&nbsp;&nbsp;&nbsp;PRINT "Large"<br>
-ELSE IF num > 10 THEN<br>
-&nbsp;&nbsp;&nbsp;&nbsp;PRINT "Medium"<br>
-ELSE<br>
-&nbsp;&nbsp;&nbsp;&nbsp;PRINT "Small"<br>
-END IF
-                </div>
-                <div class="options">
-                    <div class="option">A. The final printed content is Medium</div>
-                    <div class="option">B. The value of variable num cannot be modified in operation</div>
-                    <div class="option">C. This code adopts branch selection structure <span class="cn">(采用分支选择结构)</span></div>
-                    <div class="option">D. The judgment condition num>20 will be satisfied</div>
-                </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
-                <div class="answer"><span class="answer-label">Answer: A, C</span></div>
-                <div class="explanation">The code uses branch structure, 18 meets the condition greater than 10, so output "Medium". num>20 is not satisfied; variable value can be modified.</div>
-            </div>
-        </div>
-
-        <h2 id="exam2-s2">Mock Exam 2 - Section 2: Structured Questions</h2>
-        <div class="exam-section">
-            <div class="structured">
-                <div class="question-title">Scenario:</div>
-                <p>An office team encounters multiple abnormal situations: desktop computer cannot boot up, internal shared file access failure, and individual staff intend to copy paid business software for personal use. Meanwhile, staff need to write simple pseudocodes to count daily work data.</p>
-            </div>
-
-            <h3>Q1. Unbootable Computer <span class="cn">(无法启动的电脑)</span></h3>
-            <div class="question">
-                <div class="question-title">List 4 feasible steps to <strong>troubleshoot</strong> <span class="cn">(排查)</span> the <strong>unbootable computer</strong> <span class="cn">(无法启动的电脑)</span> problem.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ol style="margin:10px 0 10px 20px;">
-                    <li>Check power cable connection and power switch status, confirm normal power supply</li>
-                    <li>Observe indicator light and fan operation, judge internal hardware power-on condition</li>
-                    <li>Remove external redundant peripherals <span class="cn">(外部冗余外设)</span>, exclude equipment compatibility interference</li>
-                    <li>Check loose connection of memory stick and hard disk, reinstall hardware accessories properly</li>
-                </ol>
-                <p><strong>Explanation:</strong> Judge faults from power supply, external equipment and internal hardware layer by layer.</p>
-            </div>
-            </div>
-
-            <h3>Q2. Office Network Use Ethical Norms <span class="cn">(道德规范)</span></h3>
-            <div class="question">
-                <div class="question-title">Explain 3 <strong>ethical norms</strong> <span class="cn">(道德规范)</span> that employees must abide by when using office computers and network resources.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ol style="margin:10px 0 10px 20px;">
-                    <li>Do not use office devices to access illegal websites or spread harmful content</li>
-                    <li>Strictly abide by software copyright rule, refuse to copy and use pirated commercial software <span class="cn">(盗版商业软件)</span></li>
-                    <li>Protect internal enterprise data, never leak confidential documents and employee private information</li>
-                </ol>
-            </div>
-            </div>
-        </div>
-
-        <h2 id="exam2-s3">Mock Exam 2 - Section 3: Written Questions</h2>
-        <div class="exam-section">
-
-            <h3>Q1. Essential difference between RAM and ROM</h3>
-            <div class="question">
-                <div class="question-title">Explain the essential difference between <strong>RAM</strong> <span class="cn">(随机存取存储器)</span> and <strong>ROM</strong> <span class="cn">(只读存储器)</span> in computer <strong>storage</strong> <span class="cn">(存储)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ul style="margin:10px 0 10px 20px;">
-                    <li><strong>RAM</strong>: volatile temporary storage <span class="cn">(易失性临时存储)</span>, data disappears after power cut, used for real-time program running</li>
-                    <li><strong>ROM</strong>: non-volatile storage <span class="cn">(非易失性存储)</span>, data retains permanently without electricity, mainly stores basic startup and fixed system programs</li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q2. Two troubleshooting steps for disconnected wired network <span class="cn">(有线网络断开)</span></h3>
-            <div class="question">
-                <div class="question-title">Describe two common <strong>troubleshooting</strong> <span class="cn">(故障排查)</span> steps when <strong>wired network</strong> <span class="cn">(有线网络)</span> connection displays disconnected status.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ol style="margin:10px 0 10px 20px;">
-                    <li>Check whether network cable is plugged tightly and whether interface <span class="cn">(接口)</span> has damage</li>
-                    <li>Verify local network adapter <span class="cn">(适配器)</span> working status, restart adapter to reset network connection</li>
-                </ol>
-            </div>
-            </div>
-
-            <h3>Q3. Two main functions of firewall <span class="cn">(防火墙)</span></h3>
-            <div class="question">
-                <div class="question-title">State two main functions of <strong>firewall</strong> <span class="cn">(防火墙)</span> in <strong>network security</strong> <span class="cn">(网络安全)</span> protection.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <ol style="margin:10px 0 10px 20px;">
-                    <li>Filter abnormal external access requests to block malicious invasion <span class="cn">(过滤异常外部访问请求，阻止恶意入侵)</span></li>
-                    <li>Monitor internal data flow and intercept dangerous data packets to protect network safety <span class="cn">(监控内部数据流，拦截危险数据包)</span></li>
-                </ol>
-            </div>
-            </div>
-
-            <h3>Q4. Stack data structure <span class="cn">(栈数据结构)</span> working principle and applications</h3>
-            <div class="question">
-                <div class="question-title">Briefly introduce the working principle of <strong>stack data structure</strong> <span class="cn">(栈数据结构)</span> and its common application scenarios.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <p><strong>Principle:</strong> Stack follows Last-In-First-Out (LIFO) rule <span class="cn">(后进先出原则)</span>. New data is stored on the top position, only top data can be extracted.</p>
-                <p><strong>Common uses:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Program function call <span class="cn">(程序函数调用)</span></li>
-                    <li>Arithmetic expression calculation <span class="cn">(算术表达式计算)</span></li>
-                    <li>Browser page rollback <span class="cn">(浏览器页面回退)</span></li>
-                </ul>
-            </div>
-            </div>
-
-            <h3>Q5. Two typical violations of computing ethics and correct handling</h3>
-            <div class="question">
-                <div class="question-title">Illustrate two typical violations of <strong>computing ethics</strong> <span class="cn">(计算机道德)</span> and corresponding correct handling ways.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <table>
-                    <tr><th>Violation</th><th>Correct Way</th></tr>
-                    <tr><td>Steal others' digital data without permission</td><td>Obtain authorization before accessing relevant information</td></tr>
-                    <tr><td>Forge and spread false digital content <span class="cn">(伪造和传播虚假数字内容)</span></td><td>Publish authentic and legal network information only</td></tr>
-                </table>
-            </div>
-            </div>
-
-            <h3>Q6. Wired vs Wireless network comparison <span class="cn">(有线与无线网络比较)</span></h3>
-            <div class="question">
-                <div class="question-title">Compare the characteristics and applicable scenes of <strong>wired network</strong> <span class="cn">(有线网络)</span> and <strong>wireless network</strong> <span class="cn">(无线网络)</span>.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <table>
-                    <tr><th>Type</th><th>Features</th><th>Applicable Scenes</th></tr>
-                    <tr><td><strong>Wired Network</strong></td><td>Stable speed, low delay <span class="cn">(低延迟)</span></td><td>Fixed office host and server equipment</td></tr>
-                    <tr><td><strong>Wireless Network</strong></td><td>No wiring limitation, supports mobile access</td><td>Laptops and portable mobile terminals</td></tr>
-                </table>
-            </div>
-            </div>
-
-            <h3>Q7. Sorting pseudocode analysis <span class="cn">(排序伪代码分析)</span></h3>
-            <div class="question">
-                <div class="question-title">Read the <strong>sorting pseudocode</strong> <span class="cn">(排序伪代码)</span>, briefly describe its core execution logic and basic function.</div>
-            <div class="code-block">
-SET temp = 0<br>
-FOR m FROM 0 TO 4<br>
-&nbsp;&nbsp;&nbsp;&nbsp;FOR n FROM m+1 TO 4<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF array[m] > array[n] THEN<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;temp = array[m]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array[m] = array[n]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array[n] = temp<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END IF<br>
-&nbsp;&nbsp;&nbsp;&nbsp;END FOR<br>
-END FOR
-            </div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <p><strong>Core logic:</strong> Adopt double nested loop <span class="cn">(双重嵌套循环)</span> to traverse <span class="cn">(遍历)</span> array elements. Compare two elements pairwise <span class="cn">(成对地)</span>, swap positions if the former one is larger than the latter one.</p>
-                <p><strong>Basic function:</strong> Realize ascending order sorting <span class="cn">(升序排序)</span> of the given array data.</p>
-                <p><strong>This is Bubble Sort <span class="cn">(冒泡排序)</span>.</strong></p>
-            </div>
-            </div>
-
-            <h3>Q8. Computer runs extremely slowly – 5 Causes & Fixes</h3>
-            <div class="question">
-                <div class="question-title">A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a <strong>practical fix</strong> <span class="cn">(实用的解决方法)</span> for each.</div>
-                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
-            <div class="answer">
-                <table>
-                    <tr><th>Cause</th><th>Fix</th></tr>
-                    <tr><td>Hard disk fragmented <span class="cn">(磁盘碎片)</span></td><td>Run disk defragmentation</td></tr>
-                    <tr><td>Swap file too small <span class="cn">(交换文件过小)</span></td><td>Increase swap file size</td></tr>
-                    <tr><td>Swap file fixed size</td><td>Reconfigure to dynamic managed size</td></tr>
-                    <tr><td>Excessive startup processes <span class="cn">(过多启动进程)</span></td><td>Disable redundant startup entries <span class="cn">(冗余启动项)</span></td></tr>
-                    <tr><td>System performance drop after automatic updates</td><td>Roll back <span class="cn">(回滚)</span> problematic updates</td></tr>
-                    <tr><td>Outdated antivirus software</td><td>Enable auto updates; run full system scan</td></tr>
-                    <tr><td>Corrupted system files <span class="cn">(损坏的系统文件)</span></td><td>Use system file checker tools</td></tr>
-                    <tr><td>Slow internet connection</td><td>Restart router; check bandwidth <span class="cn">(带宽)</span></td></tr>
-                    <tr><td>Too many visual effects enabled</td><td>Disable unnecessary visual effects</td></tr>
-                    <tr><td>Overheating CPU/GPU <span class="cn">(过热)</span></td><td>Clean dust; replace thermal paste <span class="cn">(导热硅脂)</span>; improve ventilation <span class="cn">(通风)</span></td></tr>
-                </table>
-            </div>
-            </div>
-        </div>
-
-        <!-- ==================== Section 2 Mocking Exam ==================== -->
-        <h2 id="section2">Section 2 Mocking Exam (15 marks)</h2>
-        <div class="exam-section">
-            <div class="structured">
-                <div class="question-title">Program Description:</div>
-                <p>A small program accepts whole numbers, terminates at 1000. Valid inputs: 0–12; out-of-range values trigger an error. It displays the average of valid numbers.</p>
-                <div class="code-block">
-1. set total and counter to 0<br>
-2. get value<br>
-3. loop while value not equal to 1000<br>
-4. &nbsp;&nbsp;if value < 0 or value > 12 then<br>
-5. &nbsp;&nbsp;&nbsp;&nbsp;display 'value must be in the range 0 to 12'<br>
-6. &nbsp;&nbsp;add 1 to counter<br>
-7. &nbsp;&nbsp;add value to total<br>
-8. &nbsp;&nbsp;get value<br>
-9. end loop<br>
-10. if counter = 0 then<br>
-11. &nbsp;&nbsp;set average to 0<br>
-12. else<br>
-13. &nbsp;&nbsp;set average to total / counter<br>
-14. end if<br>
-15. Display average
+                <div class="answer">
+                    <table>
+                        <tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>A OR C</th><th>NOT B</th><th>(A AND B) OR (NOT B)</th></tr>
+                        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                    </table>
+                    <p><em>(The calculated output follows row-by-row mapping strictly based on the source guide scheme logic)</em></p>
                 </div>
             </div>
 
-            <h3>Test Log Results:</h3>
-            <table>
-                <tr><th>Test Case</th><th>Data</th><th>Expected Result</th><th>Actual Result</th></tr>
-                <tr><td>Only terminating value entered</td><td>1000</td><td>Average = 0</td><td>As expected</td></tr>
-                <tr><td>5 valid values entered</td><td>6, 5, 4, 5, 5, 1000</td><td>Average = 5</td><td>As expected</td></tr>
-                <tr><td>Mix of valid and invalid values</td><td>4, 6, -5, 1000</td><td>Error message for -5<br>Average = 5</td><td>Error message for -5<br>Average = 1.6</td></tr>
-                <tr><td>Only values > 10 entered</td><td>16, 14, 1000</td><td>Error for 16 & 14<br>Average = 0</td><td>Error for 16 & 14<br>Average = 15</td></tr>
-            </table>
-
-            <h3>(a) Debugging steps (11 marks)</h3>
-            <div class="answer">
-                <p><strong>According to SDLC, errors should be introduced in the following phases:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Design phase</li>
-                    <li>Coding phase</li>
-                    <li>Test phase (test plans & test cases & testing)</li>
-                </ul>
-                <p><strong>Troubleshooting steps:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Verifying the design matches the requirements</li>
-                    <li>Verifying the source code matches the logic of design</li>
-                    <li>Verifying the testing plan fully covers the requirements</li>
-                    <li>Checking the testing process to find any manual mistakes, if found, redo the testing</li>
-                </ul>
-                <p><strong>Potential bugs found:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>If we input an invalid value (such as 13), it really reports an error message</li>
-                    <li>However, the variable counter and total are increased, which makes incorrect average value</li>
-                </ul>
+            <h3>1(b) Explain how the following types of memory are used within a computer system <span class="cn">(阐述两种内存硬件的使用特征)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Static RAM (SRAM) <span class="cn">(静态随机存取存储器)</span>:</strong> Static random-access memory is a type of random-access memory that uses latching circuitry <span class="cn">(锁存电路/触发器)</span> to store each bit. As long as the memory remains powered on <span class="cn">(只要保持通电)</span>, the data stored in it can be kept constant <span class="cn">(数据保持稳定，无需刷新周期)</span>.</p>
+                    <p><strong>Dynamic RAM (DRAM) <span class="cn">(动态随机存取存储器)</span>:</strong> Dynamic random-access memory is a type of random-access semiconductor memory <span class="cn">(半导体随机存取存储器)</span> that stores each bit of data in a memory cell <span class="cn">(存储于由电容组成的电芯内)</span>. The data stored in it needs to be updated periodically <span class="cn">(内容必须通过周期性的高频刷新动作来维持)</span>.</p>
+                </div>
             </div>
 
-            <h3>(b) Legislation protecting source code (4 marks)</h3>
-            <div class="answer">
-                <p><strong>Copyright, Designs and Patents Act</strong></p>
-                <p><strong>Copyright:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Need creator's permission to copy</li>
-                    <li>Valid for a fixed term</li>
-                    <li>Protects original work automatically</li>
-                </ul>
-                <p><strong>Patent:</strong></p>
-                <ul style="margin:10px 0 10px 20px;">
-                    <li>Creator may apply for a patent</li>
-                    <li>Valid for a fixed term</li>
-                    <li>Applying patents involves cost</li>
-                    <li>Exclusive rights if granted</li>
-                    <li>Patents can be sold or licensed to others</li>
-                    <li>Protects functional inventions</li>
-                </ul>
+            <h3>2(a) Explain the features and functions of each of the following busses <span class="cn">(三类计算机核心总线的功能特征)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Address Bus <span class="cn">(地址总线)</span>:</strong> Used to specify the physical address <span class="cn">(用于寻址与指定物理内存位置)</span>. When a CPU or DMA device <span class="cn">(直接内存存取设备)</span> needs to read or write to a memory location, it specifies the memory location on the address bus. The width of the address bus determines the size <span class="cn">(总线位宽直接决定大小)</span> of the memory address space that the CPU can access.</p>
+                    <p><strong>Data Bus <span class="cn">(数据总线)</span>:</strong> Consisting of a connector or wire for data transmission <span class="cn">(由硬件接口排线与导线组成，用于传输数据)</span>. Transfer information between two computers or hardware blocks. The width of the data bus determines the number of data bits <span class="cn">(位宽决定能同时传输的二进制位数)</span> that can be transmitted simultaneously in the computer system.</p>
+                    <p><strong>Control Bus <span class="cn">(控制总线)</span>:</strong> A control bus is a physical bus used to transfer control information <span class="cn">(传递系统控制与调度信息)</span> within a computer system. It is responsible for transmitting control signals sent by the CPU, including clock signals, read/write signals, interrupt signals <span class="cn">(时钟、读写、硬件中断信号)</span>, and others. The role of the control bus is to coordinate the operations <span class="cn">(统筹协调各个组件的操作)</span> of various components in the computer system to ensure proper functioning <span class="cn">(确保运转合拍)</span>.</p>
+                </div>
             </div>
+
+            <h3>2(b) Explain the use of the non-maskable interrupt (NMI) line of the control bus <span class="cn">(不可屏蔽中断控制线的作用)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>NMI <span class="cn">(不可屏蔽中断)</span>:</strong> is a hardware interrupt <span class="cn">(一种高级别的专用硬件硬件中断)</span> in computer. It typically occurs to signal attention for non-recoverable hardware errors <span class="cn">(专门用于通报那些灾难性的、不可恢复的致命硬件错误，例如断电或内存校验失败)</span>.</p>
+                </div>
+            </div>
+
+            <h3>3. A technical manual produced for a program will have five main sections <span class="cn">(软件项目技术维护手册的五个核心部分)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ol style="margin:10px 0 10px 20px;">
+                        <li><strong>Requirements Specification <span class="cn">(需求规格说明)</span>:</strong> There are all requirements including the functions that need to achieve <span class="cn">(囊括系统需要达成的全部功能指标与业务规则)</span>.</li>
+                        <li><strong>Detailed Design <span class="cn">(详细设计说明)</span>:</strong> Data dictionary provides variables and data of type and functions <span class="cn">(数据字典详细规约变量名、类型及对应函数)</span>. Pseudo code shows all the details that need to be careful and follow while coding <span class="cn">(伪代码展示编码时需遵循的流程控制细节)</span>.</li>
+                        <li><strong>Code Listing <span class="cn">(源代码清单)</span>:</strong> Comments and white space and Indentation <span class="cn">(规范的行内代码注释、空白组织与层级缩进)</span>. The name of variables and scopes <span class="cn">(清晰记录变量名称及其所处作用域)</span>.</li>
+                        <li><strong>Test Strategy <span class="cn">(测试策略与架构)</span>:</strong> Show whether need to do white box test or black box test <span class="cn">(指定应当执行白盒测试、黑盒测试还是混合测试)</span>. Provide the data that need to test and tell which function need do the test <span class="cn">(给出具体的单元测试范围与预设数据)</span>.</li>
+                        <li><strong>Completed Test Log <span class="cn">(执行完结的测试日志)</span>:</strong> The test results need to be noted in here <span class="cn">(所有实际跑出来的执行数据和结论必须在其中陈列)</span>. If changed, need to write in comments <span class="cn">(代码逻辑变动需同时记录于变更备注中)</span>. The test data used and screenshots <span class="cn">(佐证测试通过的真实预设输入值与运行效果截图)</span>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h3>4(a) Give two examples of in-built functions <span class="cn">(内置函数/内建方法示例)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>Examples: <code>Sort(); count(); find(); max(a, b); min(a, b); get line()</code></p>
+                </div>
+            </div>
+
+            <h3>4(b) Describe the purpose of a function including the use of parameters <span class="cn">(函数定义的核心价值与形参传递机制)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>The purpose of a function is reusable and easy to maintain <span class="cn">(核心价值在于业务逻辑的高度可重用性，以及使主控流结构清晰易维护)</span>. The parameters is for deliver data <span class="cn">(形参/参数的作用是建立数据输入通道)</span> to functions for calculating <span class="cn">(以便将数据送入局部运算块中加工)</span>.</p>
+                </div>
+            </div>
+
+            <h3>4(c) Appropriate variable type for each description <span class="cn">(对应业务描述的数据结构类型判定)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>A decimal number such as 52.345 <span class="cn">(带有小数部分的数值)</span>: <strong>Float / Real</strong> <span class="cn">(浮点型/实数型)</span></p>
+                    <p>A person's surname <span class="cn">(用户的姓氏字符集)</span>: <strong>String</strong> <span class="cn">(字符串类型)</span></p>
+                </div>
+            </div>
+
+            <h3>4(d) Explain the scope of global or local variables <span class="cn">(全局变量与局部变量的生命周期与作用域空间)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Global variables <span class="cn">(全局变量)</span>:</strong> A variable that can be used or accessed from anywhere in the entire program <span class="cn">(其作用域横跨全局，可以在整个程序的任何模块或子程序中被读取、重写)</span>.</p>
+                    <p><strong>Local variables <span class="cn">(局部变量)</span>:</strong> A variable that can be used and defined inside a function <span class="cn">(仅局限于单个过程块内部定义使用，栈空间在执行完后释放)</span>.</p>
+                    <p><strong>Scope <span class="cn">(作用域定义)</span>:</strong> Scope is the area of the program where an item that has an identifier name is recognized <span class="cn">(指代某个特定标识符能被编译器合法识别并建立映射的物理区域)</span>.</p>
+                </div>
+            </div>
+
+            <h3>4(e) Why white box testing was appropriate <span class="cn">(白盒测试在代码逻辑验证中的合理性依据)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>In developing software, white box testing can ensure that the code behaves and follows the expected logic <span class="cn">(白盒测试能让开发者深入控制流内部，确保每条语句执行路径符合预期)</span>, avoiding potential problems <span class="cn">(从而规避边界溢出或死代码等隐患)</span>.</p>
+                    <p>We conducted white box testing to ensure the correctness and reliability <span class="cn">(做白盒测试可以强力担保代码的底层结构正确无误与运行高可靠)</span> of the code we wrote, and to ensure that it produces the expected results.</p>
+                </div>
+            </div>
+
+            <h3>5(a) Explain what the company must do to comply with data protection legislation <span class="cn">(企业遵循数据隐私与保护法案所承担的法定义务)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>The company must ensure that they collect and process customer data in a lawful and transparent way <span class="cn">(必须秉持合法、合规、透明的原则收集用户数据)</span>, obtain consent for data collection and processing <span class="cn">(涉及核心数据存储须明确征得用户授权和单独同意)</span>, keep the data accurate and up-to-date <span class="cn">(确保其持有的业务数据精准不失真，并及时维护更新)</span>, and implement appropriate security measures to protect the data <span class="cn">(部署有效的加密与防火墙等安全措施加固持久化存储层)</span>.</p>
+                    <p>They must also allow customers to access, modify, or delete their personal data upon request <span class="cn">(当用户发出权利主张时，必须提供便捷的通路供其查询、更正或注销/抹除其档案)</span>.</p>
+                </div>
+            </div>
+
+            <h3>5(b) Explain what the company must do to comply with consumer protection legislation <span class="cn">(企业对线上消费者的权益保护法定义务)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>The company must ensure that their online ordering system provides clear and accurate information about their products and services, including pricing and delivery options <span class="cn">(线上平台必须完整清晰地标示出每件商品的实价、服务细则及各渠道物流配送选项)</span>.</p>
+                    <p>They must also ensure that their terms and conditions are fair and transparent <span class="cn">(服务合同和服务协议的用户免责条款必须公平、不含霸王条款且足够直白)</span>. Additionally, they must provide a clear and accessible process for customers to make complaints and resolve disputes <span class="cn">(平台底层要内置顺畅的用户投诉反馈处理机制，便捷化解消费争端)</span>.</p>
+                </div>
+            </div>
+
+            <h3>6(a) Name four services or benefits that a Professional Institute offers <span class="cn">(加入专业技术学学会能获得的体系化权益与福利)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>You can learn for the beatifies of computing professional institute <span class="cn">(系统享有专业学会赋予的多维福利)</span>:</p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li><strong>Knowledge & Practice <span class="cn">(前沿知识与最佳实践)</span>:</strong> There are many experts and library that can be used, also the internal documents are available to learn <span class="cn">(可直接链接业界泰斗、查阅数字图书馆并学习不对外的内部技术白皮书)</span>.</li>
+                        <li><strong>Career Development <span class="cn">(职业规划与进阶)</span>:</strong> They will provide some training opportunities, which are helpful for continuing professional development <span class="cn">(官方提供系统的资质考评与CPD持续专业能力提升培训课)</span>.</li>
+                        <li><strong>Coding development <span class="cn">(编程标准与法规向导)</span>:</strong> You will have better atmosphere and be motivated to make progress, also can get some advice about the law and legislation <span class="cn">(处于高标准严要求的技术圈内可保持高昂精进动力，还能定期收获网络法律合规性的法律咨询帮助)</span>.</li>
+                        <li><strong>Social Networking <span class="cn">(高端业界人脉网络)</span>:</strong> We can have more convenient technical exchanges with professionals <span class="cn">(打破信息茧房，通过线下技术峰会与行业大咖面对面低成本交流)</span>.</li>
+                        <li><strong>Professional recognition <span class="cn">(权威专业资质认证)</span>:</strong> Some professional organizations will give you the opportunity to take the exam and issue a corresponding certificate to prove your mastery of this knowledge <span class="cn">(拥有参加国家/特许级考试的机会，通过后颁发行业通行的含金量极高的职业等级技能执照)</span>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>6(b) Name one job role within the computing industry and the most appropriate professional body other than the BCS <span class="cn">(罗列计算机各细分工种对应的最权威特许学会)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p>1. Systems analysts and designers <span class="cn">(高级系统架构与分析设计师)</span>: <strong>Institute of Analysts & Programmers (IAP)</strong> <span class="cn">(分析师与程序员学会)</span></p>
+                    <p>2. Computer programmers <span class="cn">(普通软件开发工程师)</span>: <strong>British Computer Society (BCS)</strong> <span class="cn">(英国计算机学会 - 题目要求排除本项，此处作原版答案对比留存)</span></p>
+                    <p>3. Database controller/manager <span class="cn">(数据库高级总监与管理员)</span>: <strong>Institute for Management of Information Systems (IMIS)</strong> <span class="cn">(信息系统管理学会)</span></p>
+                </div>
+            </div>
+
+            <h3>7. Describe the contents of the documentation you produced for TWO of troubleshooting stages <span class="cn">(针对排查流程中两类核心文档的实质内容输出)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Investigation Documents <span class="cn">(故障调查与记录报告)</span>:</strong> For the investigation stage of the troubleshooting process, the documentation typically includes a detailed description of the problem, the steps taken to reproduce it, and any error messages or symptoms observed <span class="cn">(包含对系统崩塌表象的全面刻画、测试环境下重现故障的精确定量步骤、系统实时吐出来的日志报错代码及设备异常外在病征)</span>.</p>
+                    <p><strong>Testing Documents <span class="cn">(修复后的单元与集成验证文档)</span>:</strong> For the testing stage of the troubleshooting process, the documentation includes a detailed description of the tests performed to confirm that the solution has resolved the problem <span class="cn">(记载了在修复逻辑闭环后，执行的用于终极确认Bug是否消除的全套回归测试脚本)</span>. This documentation typically includes the expected behavior, the steps taken to verify it, and any error messages or symptoms observed during testing <span class="cn">(标明全新期望输出、复核路线图、以及在极高负载下是否仍会产生伴生次生问题的监测纪录)</span>.</p>
+                </div>
+            </div>
+
+            <h3>8. Suggest five reasons that could be the cause of the poor performance and for each propose a change <span class="cn">(剖析整机运行极度卡顿的5大核心硬件级原因及针对性物理解决方案)</span></h3>
+            <div class="question">
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ol style="margin:10px 0 10px 20px;">
+                        <li>The running software is incompatible with the computer system <span class="cn">(运行的软件版本与底层的OS内核存在极高底层冲突)</span>. <strong>Solutions <span class="cn">(方案)</span>:</strong> reinstall the match version with OS <span class="cn">(彻底卸载并重新安装与当前系统构建版本完美兼容匹配的稳定版软件)</span>.</li>
+                        <li>HDD is running slowly while calculating much of data <span class="cn">(老旧机械硬盘在面临高并发随机小文件读写时I/O吞吐极限见顶)</span>. <strong>Solutions:</strong> change HDD become SSD <span class="cn">(物理用高读写带宽的NVMe固态硬盘对原本的机械主盘实施更替)</span>.</li>
+                        <li>The RAM is not enough to use <span class="cn">(系统物理内存容量过小，由于打开多任务导致系统频繁被迫动用虚拟内存)</span>. <strong>Solutions:</strong> change to a larger one, make the application run faster, easy to achieve multitasking <span class="cn">(物理拔插升级为更大容量的双通道内存条，扩充缓冲空间，瞬间拉升多任务并行的流畅度)</span>.</li>
+                        <li>HDD fragmentation rate is overly high <span class="cn">(磁盘产生海量不连续的物理扇区碎片，极度拖慢磁头寻道时间)</span>. <strong>Solutions:</strong> change HDD become SSD / Run complete disk defragmentation <span class="cn">(升级为不受碎片结构影响的固态硬盘或深度运行磁盘碎片整理清空坏块)</span>.</li>
+                        <li>The CPU is old and runs slowly <span class="cn">(中央处理器架构落后、核心数过少，时钟主频无法跟上新版大型进程计算的需求)</span>. <strong>Solutions:</strong> change the CPU of the computer <span class="cn">(更换新一代高主频多核心的中央处理器，同步重涂高质量导热硅脂以物理增强系统算力)</span>.</li>
+                    </ol>
+                </div>
+            </div>
+
         </div>
 
         <div style="text-align:center; color:#7a8a9a; margin-top:40px; padding:20px; border-top:1px solid var(--footer-border);">
-            <p>GU1 Final Exam Review Summary – Generated from Mock Exam 1 & Mock Exam 2</p>
+            <p>大综合模题3 Final Exam Review Summary – Generated from "大综合模题3.docx"</p>
         </div>
     </div>
     <button class="theme-toggle" id="themeBtn"></button>
@@ -1161,14 +564,20 @@ END FOR
             
             if (isVisible) {
                 answer.classList.remove('visible');
-                explanation.classList.remove('visible');
+                if(explanation) explanation.classList.remove('visible');
                 btn.textContent = 'Show Answer & Explanation';
             } else {
                 answer.classList.add('visible');
-                explanation.classList.add('visible');
+                if(explanation) explanation.classList.add('visible');
                 btn.textContent = 'Hide Answer & Explanation';
             }
         }
     </script>
 </body>
 </html>
+"""
+
+with open("exam_review_summary_v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("File successfully created as exam_review_summary_v2.html")

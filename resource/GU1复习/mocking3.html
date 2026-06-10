@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GU1 Mock Exam 3 Review Summary</title>
+    <style>
+        :root {
+          --bg: #f5f5f5; --text: #333; --text-secondary: #777; --text-muted: #777; --muted: #777;
+          --border: #e0e0e0; --table-border: #e0e0e0; --accent: #4a7ed4; --shadow: 0 2px 8px rgba(0,0,0,0.05);
+          --card: #efefef; --card-bg: #efefef; --bg-card: #efefef;
+          --code-bg: #f0f0f5; --bg-code: #f0f0f5; --pre-bg: #f0f0f5; --code-text: #2a6bb0; --text-code: #2a6bb0;
+          --th-bg: #eeeef3; --bg-table-h: #eeeef3; --tr-even: #f7f7f7; --table-stripe: #f7f7f7;
+          --tag-bg: #e0e6ef; --tag-text: #3a6aaa; --tag-color: #3a6aaa; --badge-bg: #e0e6ef; --badge-text: #3a6aaa;
+          --badge-easy-bg: #dff0df; --badge-mid-bg: #f5edd6; --badge-hard-bg: #f5e0e0;
+          --correct: #2a8a4a; --wrong: #c0392b; --green: #2a8a4a; --orange: #b85a0e; --red: #c0392b; --purple: #7a5295;
+          --highlight: rgba(74,126,212,0.07); --note-bg: #faf3e0; --hl-bg: #faf3e0;
+          --header-bg: #eeeef3; --header-hover: #e2e2ea; --toggle-bg: #eeeef3;
+          --nav-bg: #eeeef3; --nav-text: #333; --nav-tag-bg: #e0e6ef; --nav-tag-hover: #d0d6e2;
+          --cn-color: #b85a0e; --schema-bg: #f7f7f7; --option-bg: #f7f7f7; --comp-bg: #f7f7f7;
+          --comp-border: #e0e0e0; --flow-bg: #f7f7f7; --footer-border: #e0e0e0;
+          --tag-sql-bg: #e0e6ef; --tag-func-bg: #e8e0f0; --tag-key-bg: #dff0df;
+          --topic-accent: #3a6aaa; --subheading-color: #555; --heading-color: #333; --legislation-color: #b85a0e;
+          --ans-bg: #f0f4fa; --ans-border: #c0d4ee; --ans-label: #3a6aaa; --exp-bg: #f0f7f7; --exp-border: #4a7ed4;
+          --struct-bg: #faf3e0; --struct-border: #c08820; --multi-color: #b85a0e;
+          --key-bg: #f0f4fa; --key-border: #4a7ed4; --warn-bg: #faf3e0; --warn-border: #c08820;
+          --imp-bg: #f8e8e8; --imp-border: #c0392b; --ex-bg: #f0f7f7; --ex-border: #2a8a8a;
+          --h1-color: #333; --h2-text: #333; --h2-bg: #eeeef3; --h3-color: #4a7ed4; --h4-color: #555; --q-bg: #f7f7f7;
+          --accent-soft: #f0f4fa;
+        }
+        [data-theme="dark"], .dark {
+          --bg: #15161a; --text: #cccccc; --text-secondary: #888; --text-muted: #888; --muted: #888;
+          --border: #2a2c32; --table-border: #2a2c32; --accent: #4a7ed4; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+          --card: #1b1d21; --card-bg: #1b1d21; --bg-card: #1b1d21;
+          --code-bg: #1e2026; --bg-code: #1e2026; --pre-bg: #0e0f12; --code-text: #c0c0c0; --text-code: #e07070;
+          --th-bg: #1b1d21; --bg-table-h: #1b1d21; --tr-even: #141618; --table-stripe: #141618;
+          --tag-bg: #222429; --tag-text: #7aaaef; --tag-color: #7aaaef; --badge-bg: #222429; --badge-text: #7aaaef;
+          --badge-easy-bg: #1a2e1a; --badge-mid-bg: #2e2416; --badge-hard-bg: #2e1a1a;
+          --correct: #5aad7a; --wrong: #d06050; --green: #5aad7a; --orange: #d09040; --red: #d06050; --purple: #9a7ab5;
+          --highlight: rgba(74,126,212,0.1); --note-bg: #2e2416; --hl-bg: #2e2416;
+          --header-bg: #1b1d21; --header-hover: #292a30; --toggle-bg: #1b1d21;
+          --nav-bg: #1b1d21; --nav-text: #cccccc; --nav-tag-bg: #222429; --nav-tag-hover: #303336;
+          --cn-color: #d0a0a0; --schema-bg: #141618; --option-bg: #141618; --comp-bg: #141618;
+          --comp-border: #2a2c32; --flow-bg: #141618; --footer-border: #2a2c32;
+          --tag-sql-bg: #1a202f; --tag-func-bg: #221a2f; --tag-key-bg: #1a2e1a;
+          --topic-accent: #7aaaef; --subheading-color: #aaa; --heading-color: #cccccc; --legislation-color: #d09040;
+          --ans-bg: #1a202f; --ans-border: #3a6aaa; --ans-label: #7aaaef; --exp-bg: #1a242a; --exp-border: #4a7ed4;
+          --struct-bg: #2e2416; --struct-border: #c08820; --multi-color: #d09040;
+          --key-bg: #1a202f; --key-border: #4a7ed4; --warn-bg: #2e2416; --warn-border: #c08820;
+          --imp-bg: #2e1a1a; --imp-border: #d06050; --ex-bg: #1a242a; --ex-border: #3a8a8a;
+          --h1-color: #cccccc; --h2-text: #cccccc; --h2-bg: #1b1d21; --h3-color: #7aaaef; --h4-color: #aaa; --q-bg: #141618;
+          --accent-soft: #1a1b29;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; transition: background 0.3s, color 0.3s; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { text-align: center; color: var(--h1-color); margin-bottom: 30px; font-size: 2em; border-bottom: 3px solid var(--h3-color); padding-bottom: 15px; }
+        h2 { color: var(--h2-text); background: var(--h2-bg); padding: 12px 20px; border-radius: 8px; margin: 30px 0 15px 0; font-size: 1.4em; }
+        h3 { color: var(--h3-color); margin: 20px 0 10px 0; font-size: 1.2em; border-left: 4px solid #5a8eb5; padding-left: 12px; }
+        .exam-section { background: var(--card-bg); border-radius: 10px; box-shadow: 0 2px 10px var(--shadow); padding: 25px; margin-bottom: 25px; }
+        .question { background: var(--q-bg); border-left: 4px solid var(--h3-color); padding: 15px 20px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .question-title { font-weight: bold; color: var(--h1-color); margin-bottom: 10px; font-size: 1.05em; }
+        .options { margin: 10px 0 10px 20px; }
+        .option { margin: 5px 0; padding: 4px 0; }
+        .answer { background: var(--ans-bg); border: 1px solid var(--ans-border); padding: 10px 15px; border-radius: 6px; margin: 10px 0; display: none; }
+        .answer-label { font-weight: bold; color: var(--ans-label); }
+        .explanation { background: var(--exp-bg); border-left: 3px solid var(--exp-border); padding: 10px 15px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 0.95em; display: none; }
+        .toggle-answer { display: inline-block; background: var(--h3-color); color: #fff; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 0.9em; margin: 8px 0; transition: background 0.2s, transform 0.1s; user-select: none; }
+        .toggle-answer:hover { background: #1d4ed8; transform: translateY(-1px); }
+        .toggle-answer:active { transform: translateY(0); }
+        .answer.visible, .explanation.visible { display: block; }
+        .cn { color: var(--cn-color); font-size: 0.9em; }
+        .multi-select { color: var(--multi-color); font-weight: bold; font-size: 0.9em; }
+        .structured { background: var(--struct-bg); border-left: 4px solid var(--struct-border); padding: 15px 20px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .nav { position: sticky; top: 0; background: var(--nav-bg); padding: 15px; border-radius: 8px; margin-bottom: 20px; z-index: 100; }
+        .nav a { color: var(--nav-text); text-decoration: none; margin: 0 12px; font-size: 0.95em; }
+        .nav a:hover { color: var(--h3-color); text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid var(--table-border); padding: 10px 12px; text-align: left; }
+        th { background: var(--h2-bg); color: var(--h2-text); }
+        tr:nth-child(even) { background: var(--tr-even); }
+        .code-block { background: var(--code-bg); color: var(--code-text); padding: 15px; border-radius: 6px; font-family: 'Consolas', monospace; margin: 10px 0; overflow-x: auto; }
+        .theme-toggle { position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer; background: var(--h3-color); color: #fff; font-size: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 999; display: flex; align-items: center; justify-content: center; transition: transform 0.3s, background 0.3s; }
+        .theme-toggle:hover { transform: scale(1.1); background: #1d4ed8; }
+        .dark .toggle-answer { color: #222; background: #4a7ed4; }
+        .dark .theme-toggle { background: #4a7ed4; }
+        .dark .theme-toggle:hover { background: #3b6fd4; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GU1 Mock Exam 3 Review Summary<br><span style="font-size:0.6em;color:#7a8a9a;">根据大综合模题3整理</span></h1>
+
+        <div class="nav">
+            <strong style="color:#5a8eb5;">Navigation:</strong>
+            <a href="#mock3-s1">Section 1 MCQ</a>
+            <a href="#mock3-s2">Section 2 Structured</a>
+            <a href="#mock3-s3">Section 3 Written</a>
+        </div>
+
+        <h2 id="mock3-s1">Mock Exam 3 - Section 1: Multiple Choice</h2>
+        <div class="exam-section">
+            <p class="multi-select">* Attempt all questions. "Select all that apply" means more than one answer may be correct. <span class="cn">(多选题)</span></p>
+
+            <div class="question">
+                <div class="question-title">1. Electrically Erasable Programmable Read-Only Memory (EEPROM) is mainly used for:</div>
+                <div class="options">
+                    <div class="option">A. Cache</div>
+                    <div class="option">B. Flash memory</div>
+                    <div class="option">C. Main memory</div>
+                    <div class="option">D. Virtual memory <span class="cn">(虚拟内存)</span></div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">EEPROM is a non-volatile <span class="cn">(非易失性)</span> memory that can be electrically erased and rewritten. It is closely associated with flash memory technology.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">2. The address bus <span class="cn">(地址总线)</span> is used to: <span class="multi-select">Select all that apply</span></div>
+                <div class="options">
+                    <div class="option">A. Assist in the use of virtual memory</div>
+                    <div class="option">B. Find a location in memory to which data will be written</div>
+                    <div class="option">C. Locate an area of memory from which data will be read</div>
+                    <div class="option">D. Move data from memory to the CPU</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: B, C</span></div>
+                <div class="explanation">The address bus identifies memory locations for reading and writing. Moving actual data is the job of the data bus <span class="cn">(数据总线)</span>.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">3. Utility software <span class="cn">(实用软件)</span>: <span class="multi-select">Select all that apply</span></div>
+                <div class="options">
+                    <div class="option">A. Enhances the operating system</div>
+                    <div class="option">B. Is application software</div>
+                    <div class="option">C. Provides tools not present in the operating system</div>
+                    <div class="option">D. Provides various programming languages to add to the operating system</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A, C</span></div>
+                <div class="explanation">Utility software supports maintenance, security, storage, and optimization. It extends or improves system use rather than acting as ordinary application software.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">4. What is the result of the logical operation <code>10111100 AND 01110110</code>?</div>
+                <div class="options">
+                    <div class="option">A. 00010010</div>
+                    <div class="option">B. 00110100</div>
+                    <div class="option">C. 00110110</div>
+                    <div class="option">D. 10110100</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">Bitwise AND <span class="cn">(按位与)</span> produces 1 only when both bits are 1, so the result is <code>00110100</code>.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">5. After a full backup <span class="cn">(完整备份)</span> is run on a computer system, which file attribute is reset?</div>
+                <div class="options">
+                    <div class="option">A. Archive</div>
+                    <div class="option">B. Backup</div>
+                    <div class="option">C. Hidden</div>
+                    <div class="option">D. System</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A</span></div>
+                <div class="explanation">A full backup clears the archive attribute <span class="cn">(存档属性)</span> to show the file has already been backed up.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">6. What legislation would be invoked when someone takes an unauthorized copy of software from their employer's computer system?</div>
+                <div class="options">
+                    <div class="option">A. Copyright, Designs and Patents Act</div>
+                    <div class="option">B. Health and Safety at Work</div>
+                    <div class="option">C. Regulation of Investigatory Powers</div>
+                    <div class="option">D. Waste Electrical and Electronic Equipment Directive</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A</span></div>
+                <div class="explanation">Software is protected as intellectual property <span class="cn">(知识产权)</span>, so unauthorized copying falls under copyright legislation.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">7. The Data Protection Act permits companies holding personal data to:</div>
+                <div class="options">
+                    <div class="option">A. Ignore any requests to correct data</div>
+                    <div class="option">B. Only use the data for the purpose for which it was collected</div>
+                    <div class="option">C. Retain the data for as long as they want</div>
+                    <div class="option">D. Use the data for any purpose</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">Personal data must be processed fairly and only for the original stated purpose <span class="cn">(原始声明目的)</span>.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">8. Which professional bodies would be most suitable for a computing professional to join? <span class="multi-select">Select all that apply</span></div>
+                <div class="options">
+                    <div class="option">A. Chartered Institute for IT - British Computer Society</div>
+                    <div class="option">B. Chartered Institute for Personnel and Development</div>
+                    <div class="option">C. Institution of Engineering and Technology</div>
+                    <div class="option">D. Royal Society of Edinburgh</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A, C</span></div>
+                <div class="explanation">BCS and IET are directly relevant to computing and technology professions.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">9. Most companies require employees to sign a document governing their behaviour regarding computer hardware and software within the workplace. What is this document usually called?</div>
+                <div class="options">
+                    <div class="option">A. Acceptable Use Policy</div>
+                    <div class="option">B. Behaviour in the workplace policy</div>
+                    <div class="option">C. Employee code of practice</div>
+                    <div class="option">D. Disciplinary code</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A</span></div>
+                <div class="explanation">An Acceptable Use Policy (AUP) <span class="cn">(可接受使用政策)</span> defines proper behaviour for using workplace computers, networks, and software.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">10. Members of a professional body are expected to act in accordance with the professional body's:</div>
+                <div class="options">
+                    <div class="option">A. Admission policy</div>
+                    <div class="option">B. Code of conduct</div>
+                    <div class="option">C. Employment code</div>
+                    <div class="option">D. Remuneration rates <span class="cn">(报酬标准)</span></div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">A professional body sets expected ethical behaviour through its code of conduct <span class="cn">(行为准则)</span>.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">11. Which of the following are examples of selection? <span class="multi-select">Select all that apply</span></div>
+                <div class="options">
+                    <div class="option">A. Case</div>
+                    <div class="option">B. Do while</div>
+                    <div class="option">C. If then else</div>
+                    <div class="option">D. Repeat until</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A, C</span></div>
+                <div class="explanation">Selection constructs choose between alternatives. <code>Do while</code> and <code>Repeat until</code> are iteration <span class="cn">(循环)</span> constructs.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">12. What type of variable would be used to store a whole number, for example 2543?</div>
+                <div class="options">
+                    <div class="option">A. Character</div>
+                    <div class="option">B. Integer</div>
+                    <div class="option">C. Real</div>
+                    <div class="option">D. String</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: B</span></div>
+                <div class="explanation">Whole numbers are stored as integers <span class="cn">(整数)</span>.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">13. Internal documentation aids the understanding of a program by:</div>
+                <div class="options">
+                    <div class="option">A. Annotating the code with comments</div>
+                    <div class="option">B. Giving variables meaningful names</div>
+                    <div class="option">C. Passing parameters</div>
+                    <div class="option">D. Using functions</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A</span></div>
+                <div class="explanation">Internal documentation mainly means comments <span class="cn">(注释)</span> added inside the code.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">14. Programming constructs consist of:</div>
+                <div class="options">
+                    <div class="option">A. Functions, parameters and variables</div>
+                    <div class="option">B. Parameters, integers and strings</div>
+                    <div class="option">C. Sequence, selection and iteration</div>
+                    <div class="option">D. Sequences, test cases and functions</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: C</span></div>
+                <div class="explanation">The three core constructs are sequence <span class="cn">(顺序)</span>, selection <span class="cn">(选择)</span>, and iteration <span class="cn">(迭代)</span>.</div>
+            </div>
+
+            <div class="question">
+                <div class="question-title">15. When writing program code it is good practice to: <span class="multi-select">Select all that apply</span></div>
+                <div class="options">
+                    <div class="option">A. Give meaningful names to variables</div>
+                    <div class="option">B. Implement in-built functions where appropriate</div>
+                    <div class="option">C. Make use of white space</div>
+                    <div class="option">D. Only use global variables</div>
+                </div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer & Explanation</span>
+                <div class="answer"><span class="answer-label">Answer: A, B, C</span></div>
+                <div class="explanation">Meaningful names, suitable built-in functions, and white space improve readability. Using only global variables is poor practice.</div>
+            </div>
+        </div>
+        <h2 id="mock3-s2">Mock Exam 3 - Section 2: Structured Question (15 marks)</h2>
+        <div class="exam-section">
+            <div class="structured">
+                <div class="question-title">Program Description:</div>
+                <p>The program accepts whole numbers <span class="cn">(整数)</span> and terminates on <strong>99</strong>. Valid values are from <strong>0 to 10</strong>. Any out-of-range value shows an error, and the program should display the average of valid inputs only.</p>
+                <div class="code-block">
+1. Set total and counter to 0<br>
+2. Get value<br>
+3. Loop while value not equal to 99<br>
+4. &nbsp;&nbsp;If value &lt; 0 OR value &gt; 10 then<br>
+5. &nbsp;&nbsp;&nbsp;&nbsp;Display "value must be in the range 0 to 10"<br>
+6. &nbsp;&nbsp;End if<br>
+7. &nbsp;&nbsp;Add 1 to counter<br>
+8. &nbsp;&nbsp;Add value to total<br>
+9. &nbsp;&nbsp;Get value<br>
+10. End loop<br>
+11. If counter = 0 then<br>
+12. &nbsp;&nbsp;Set average to 0<br>
+13. Else<br>
+14. &nbsp;&nbsp;Set average to total / counter<br>
+15. End if<br>
+16. Display average
+                </div>
+            </div>
+
+            <h3>Test Log Results</h3>
+            <div class="question">
+                <table>
+                    <tr><th>Test Case</th><th>Data</th><th>Expected Result</th><th>Actual Result</th></tr>
+                    <tr><td>Only terminating value entered</td><td>99</td><td>Average = 0</td><td style="color:var(--correct)">Average = 0 ✓</td></tr>
+                    <tr><td>5 valid values entered</td><td>6, 5, 4, 5, 4, 99</td><td>Average = 4.8</td><td style="color:var(--correct)">Average = 4.8 ✓</td></tr>
+                    <tr><td>Mix of valid and invalid values</td><td>4, 6, -5, 99</td><td>Error message for -5;<br>Average = 5</td><td style="color:var(--wrong)">Error message for -5;<br>Average = 1.67</td></tr>
+                    <tr><td>Only values &gt; 10 entered</td><td>16, 14, 99</td><td>Error message for 16 and 14;<br>Average = 0</td><td style="color:var(--wrong)">Error message for 16 and 14;<br>Average = 15</td></tr>
+                </table>
+            </div>
+
+            <div class="question">
+                <p>(a) Having written the program from the design, you find that the actual results are not the same as the expected results in some cases. Describe the steps you would take to troubleshoot the problem. (11 marks)</p>
+                <p>(b) When you write a program, your source code is your intellectual property <span class="cn">(知识产权)</span>. Name and explain the legislation which covers intellectual property in this context. (4 marks)</p>
+            </div>
+
+            <div class="question">
+                <h3>(a) Troubleshooting Steps (11 marks)</h3>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Possible error stages:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Design phase <span class="cn">(设计阶段)</span></li>
+                        <li>Coding phase <span class="cn">(编码阶段)</span></li>
+                        <li>Testing phase <span class="cn">(测试阶段)</span></li>
+                    </ul>
+                    <p><strong>Steps to troubleshoot:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Check whether the requirements were interpreted correctly.</li>
+                        <li>Compare the design with the requirements.</li>
+                        <li>Compare the source code with the design line by line.</li>
+                        <li>Review the test plan and test cases to make sure invalid and boundary values <span class="cn">(边界值)</span> are included.</li>
+                        <li>Repeat the failing tests and trace <code>counter</code> and <code>total</code>.</li>
+                        <li>Check whether the testing process itself contains mistakes.</li>
+                    </ul>
+                    <p><strong>Bug found:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>The program correctly displays the error message for invalid values.</li>
+                        <li>But it still adds invalid values into <code>total</code> and still increases <code>counter</code>.</li>
+                        <li>This makes the final average incorrect.</li>
+                    </ul>
+                    <p><strong>Fix:</strong> Add an <code>else</code> branch so only valid inputs are counted.</p>
+                    <div class="code-block">
+Loop while value not equal to 99<br>
+&nbsp;&nbsp;If value &lt; 0 OR value &gt; 10 then<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Display "value must be in the range 0 to 10"<br>
+&nbsp;&nbsp;Else<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Add 1 to counter<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Add value to total<br>
+&nbsp;&nbsp;End if<br>
+&nbsp;&nbsp;Get value<br>
+End loop
+                    </div>
+                </div>
+                <div class="explanation" style="display:none"></div>
+            </div>
+
+            <div class="question">
+                <h3>(b) Legislation Protecting Source Code (4 marks)</h3>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Copyright, Designs and Patents Act 1988</strong></p>
+                    <p><strong>Copyright <span class="cn">(版权)</span>:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Original work is protected automatically.</li>
+                        <li>Others need the creator's permission to copy or distribute it.</li>
+                        <li>The protection lasts for a fixed legal period.</li>
+                    </ul>
+                    <p><strong>Patent <span class="cn">(专利)</span>:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>May protect a functional invention.</li>
+                        <li>Requires formal application and cost.</li>
+                        <li>Provides exclusive rights <span class="cn">(独占权)</span> if granted.</li>
+                        <li>Can be licensed or sold.</li>
+                    </ul>
+                </div>
+                <div class="explanation" style="display:none"></div>
+            </div>
+        </div>
+        <h2 id="mock3-s3">Mock Exam 3 - Section 3: Written Questions</h2>
+        <div class="exam-section">
+            <p class="multi-select">* Attempt any 7 questions. Each question is worth 10 marks. <span class="cn">(8题选做7题，每题10分)</span></p>
+
+            <h3>Q1(a) Truth Table</h3>
+            <div class="question">
+                <div class="question-title">Complete the following truth table.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <table>
+                        <tr><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>A OR C</th><th>NOT B</th><th>(A AND B) OR (NOT B)</th></tr>
+                        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>Q1(b) SRAM and DRAM</h3>
+            <div class="question">
+                <div class="question-title">Explain how <strong>Static RAM (SRAM)</strong> <span class="cn">(静态随机存取存储器)</span> and <strong>Dynamic RAM (DRAM)</strong> <span class="cn">(动态随机存取存储器)</span> are used within a computer system.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>SRAM:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Usually used as cache memory <span class="cn">(高速缓存)</span>.</li>
+                        <li>Very fast and does not need refreshing.</li>
+                        <li>Stores frequently used instructions and data.</li>
+                        <li>More expensive and lower density than DRAM.</li>
+                    </ul>
+                    <p><strong>DRAM:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Usually used as main memory <span class="cn">(主存)</span>.</li>
+                        <li>Stores active programs and data.</li>
+                        <li>Needs periodic refreshing <span class="cn">(周期性刷新)</span>.</li>
+                        <li>Cheaper and has higher capacity than SRAM.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q2(a) Three Buses</h3>
+            <div class="question">
+                <div class="question-title">Explain the features and functions of the <strong>address bus</strong>, <strong>data bus</strong>, and <strong>control bus</strong> within a computer system.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Address Bus <span class="cn">(地址总线)</span>:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Specifies the memory or device location being accessed.</li>
+                        <li>Normally uni-directional from CPU to memory/devices.</li>
+                        <li>Width affects the maximum addressable memory.</li>
+                    </ul>
+                    <p><strong>Data Bus <span class="cn">(数据总线)</span>:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Carries data and instructions.</li>
+                        <li>Bi-directional <span class="cn">(双向)</span>.</li>
+                        <li>Width affects how much data moves at once.</li>
+                    </ul>
+                    <p><strong>Control Bus <span class="cn">(控制总线)</span>:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Carries control and status signals.</li>
+                        <li>Coordinates operations between CPU and other components.</li>
+                        <li>Examples include read, write, clock, reset, and interrupt signals.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q2(b) Non-Maskable Interrupt</h3>
+            <div class="question">
+                <div class="question-title">Explain the use of the <strong>Non-Maskable Interrupt (NMI)</strong> line of the control bus.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>NMI is a high-priority hardware interrupt <span class="cn">(高优先级硬件中断)</span>.</li>
+                        <li>It cannot be ignored by the CPU.</li>
+                        <li>It is used for serious faults such as hardware failure or memory parity errors <span class="cn">(奇偶校验错误)</span>.</li>
+                        <li>It forces immediate attention from the processor.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q3. Technical Manual Sections</h3>
+            <div class="question">
+                <div class="question-title">A technical manual produced for a program will have five main sections. Name the sections and describe the content of each.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <table>
+                        <tr><th>Section</th><th>Content</th></tr>
+                        <tr><td><strong>Requirements Specification</strong></td><td>Defines what the program must do and the required functions.</td></tr>
+                        <tr><td><strong>Detailed Design</strong></td><td>Includes algorithms, pseudocode, data dictionary, and detailed program logic.</td></tr>
+                        <tr><td><strong>Code Listing</strong></td><td>Contains the full source code with comments, indentation, and suitable variable names.</td></tr>
+                        <tr><td><strong>Test Strategy</strong></td><td>Explains the testing approach, such as white-box, black-box, integration, and performance testing.</td></tr>
+                        <tr><td><strong>Completed Test Log</strong></td><td>Records test data, expected and actual results, errors found, corrections, and retesting.</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>Q4(a) Built-in Functions</h3>
+            <div class="question">
+                <div class="question-title">Give two examples of built-in functions <span class="cn">(内置函数)</span> in a programming language you used.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li><code>length()</code></li>
+                        <li><code>substring()</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q4(b) User-Defined Functions</h3>
+            <div class="question">
+                <div class="question-title">Describe the purpose of a function, including the use of parameters <span class="cn">(参数)</span>.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Functions improve modularity <span class="cn">(模块化)</span> and reusability <span class="cn">(可重用性)</span>.</li>
+                        <li>They make code easier to organize and maintain.</li>
+                        <li>Parameters are used to pass data into the function.</li>
+                        <li>A function may return a result back to the main program.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q4(c) Variable Types</h3>
+            <div class="question">
+                <div class="question-title">What would be the appropriate variable type for each of the following?<br>i) A decimal number such as 52.345<br>ii) A person's surname</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Decimal number -> Real / Float <span class="cn">(浮点数)</span></li>
+                        <li>Person's surname -> String <span class="cn">(字符串)</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q4(d) Scope of Variables</h3>
+            <div class="question">
+                <div class="question-title">Variables may be global or local. Explain the scope of each type.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li><strong>Global variables:</strong> can be accessed from most or all parts of the whole program.</li>
+                        <li><strong>Local variables:</strong> only exist inside the function or block where they are declared.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q4(e) White-Box Testing</h3>
+            <div class="question">
+                <div class="question-title">Why was white-box testing <span class="cn">(白盒测试)</span> an appropriate form of testing?</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>It checks the internal logic of the code.</li>
+                        <li>It allows the developer to test paths, branches, loops, and conditions directly.</li>
+                        <li>It is suitable when you need to confirm that the written code follows the expected design logic.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q5(a) Data Protection Compliance</h3>
+            <div class="question">
+                <div class="question-title">A company has developed an online ordering system for computer hardware. Customer details are held in a database. Explain what the company must do to comply with data protection legislation.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Collect data lawfully and transparently <span class="cn">(透明地)</span>.</li>
+                        <li>Use data only for the original purpose.</li>
+                        <li>Keep data accurate and up to date.</li>
+                        <li>Store data securely and prevent unauthorized access.</li>
+                        <li>Keep data only as long as necessary.</li>
+                        <li>Allow customers to access or correct their personal data when appropriate.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q5(b) Consumer Protection Compliance</h3>
+            <div class="question">
+                <div class="question-title">Explain what the company must do to comply with consumer protection legislation.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Provide clear information about products, prices, and delivery.</li>
+                        <li>Make terms and conditions fair and understandable.</li>
+                        <li>Provide a clear purchasing and complaint process.</li>
+                        <li>Ensure goods are of satisfactory quality and fit for purpose.</li>
+                        <li>Confirm purchases and respect consumer cancellation or return rights where applicable.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q6(a) Professional Institute Benefits</h3>
+            <div class="question">
+                <div class="question-title">Name four services or benefits that a professional institute in computing offers and explain the advantages for Ali.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <table>
+                        <tr><th>Benefit</th><th>Advantage</th></tr>
+                        <tr><td>Knowledge and best practice</td><td>Gives access to experts, libraries, standards, and up-to-date technical knowledge.</td></tr>
+                        <tr><td>Career development</td><td>Provides training, CPD, qualifications, and job opportunities.</td></tr>
+                        <tr><td>Code of conduct</td><td>Helps members understand ethics, law, and professional responsibility.</td></tr>
+                        <tr><td>Networking</td><td>Creates chances to meet professionals and build career contacts.</td></tr>
+                        <tr><td>Professional recognition</td><td>Membership and awards can improve credibility <span class="cn">(可信度)</span>.</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>Q6(b) Job Role and Professional Body</h3>
+            <div class="question">
+                <div class="question-title">Name one job role within the computing industry and the most appropriate professional body for that role other than the British Computer Society.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Systems Analyst -> Institute of Analysts and Programmers (IAP)</li>
+                        <li>Database Manager -> Institute for the Management of Information Systems (IMIS)</li>
+                        <li>Network Engineer -> IET or IEEE</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q7. Troubleshooting Documentation</h3>
+            <div class="question">
+                <div class="question-title">It is essential that any troubleshooting process is well documented. For a problem that you undertook to solve, describe the contents of the documentation you produced for <strong>two</strong> of these stages: investigation stage, solution stage, and testing stage.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <p><strong>Investigation stage <span class="cn">(调查阶段)</span>:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Description of the problem and observed symptoms.</li>
+                        <li>Error messages, screenshots, and reproduction steps.</li>
+                        <li>Possible causes considered during diagnosis.</li>
+                    </ul>
+                    <p><strong>Testing stage <span class="cn">(测试阶段)</span>:</strong></p>
+                    <ul style="margin:10px 0 10px 20px;">
+                        <li>Tests carried out after the fix.</li>
+                        <li>Expected and actual results.</li>
+                        <li>Evidence that the problem was solved and did not reappear.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Q8. Computer Running Very Slowly</h3>
+            <div class="question">
+                <div class="question-title">You have been asked to determine why a computer is running very slowly and to suggest how the computer could be made to run faster. Suggest five possible causes and, for each, propose a change that could improve performance.</div>
+                <span class="toggle-answer" onclick="toggleAnswer(this)">Show Answer</span>
+                <div class="answer">
+                    <table>
+                        <tr><th>Possible Cause</th><th>Suggested Improvement</th></tr>
+                        <tr><td>Too little RAM <span class="cn">(内存不足)</span></td><td>Upgrade to a larger RAM capacity.</td></tr>
+                        <tr><td>Old HDD with slow access</td><td>Replace the HDD with an SSD <span class="cn">(固态硬盘)</span>.</td></tr>
+                        <tr><td>Too many startup programs</td><td>Disable unnecessary startup items.</td></tr>
+                        <tr><td>Outdated CPU or weak hardware</td><td>Upgrade the processor or the whole machine if necessary.</td></tr>
+                        <tr><td>Software compatibility problems or malware <span class="cn">(恶意软件)</span></td><td>Install correct software versions and run antivirus scans.</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; color:#7a8a9a; margin-top:40px; padding:20px; border-top:1px solid var(--footer-border);">
+            <p>GU1 Mock Exam 3 Review Summary</p>
+        </div>
+    </div>
+    <button class="theme-toggle" id="themeBtn"></button>
+    <script>
+        const btn=document.getElementById('themeBtn');
+        const saved=localStorage.getItem('theme')||'dark';
+        document.documentElement.setAttribute('data-theme',saved);
+        document.documentElement.classList.toggle('dark',saved==='dark');
+        btn.textContent=saved==='dark'?'☀':'🌙';
+        btn.onclick=()=>{
+            const cur=document.documentElement.getAttribute('data-theme');
+            const next=cur==='dark'?'light':'dark';
+            document.documentElement.setAttribute('data-theme',next);
+            document.documentElement.classList.toggle('dark',next==='dark');
+            btn.textContent=next==='dark'?'☀':'🌙';
+            localStorage.setItem('theme',next);
+        };
+    </script>
+    <script>
+        function toggleAnswer(btn) {
+            const question = btn.parentElement;
+            const answer = question.querySelector('.answer');
+            const explanation = question.querySelector('.explanation');
+            const isVisible = answer.classList.contains('visible');
+            const hasExplanation = btn.textContent.includes('Explanation');
+
+            if (isVisible) {
+                answer.classList.remove('visible');
+                if (explanation) explanation.classList.remove('visible');
+                btn.textContent = hasExplanation ? 'Show Answer & Explanation' : 'Show Answer';
+            } else {
+                answer.classList.add('visible');
+                if (explanation) explanation.classList.add('visible');
+                btn.textContent = hasExplanation ? 'Hide Answer & Explanation' : 'Hide Answer';
+            }
+        }
+    </script>
+</body>
+</html>
