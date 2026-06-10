@@ -598,10 +598,8 @@ function initSidebarToggle() {
         overlay.style.display = 'none';
     }
 
-    if (isMobile()) {
-        sidebar.classList.add('collapsed');
-        toggleBtn.style.display = 'flex';
-    }
+    sidebar.classList.add('collapsed');
+    toggleBtn.style.display = 'flex';
 
     toggleBtn.addEventListener('click', openSidebar);
     collapseBtn.addEventListener('click', closeSidebar);
@@ -629,10 +627,6 @@ function initSidebarToggle() {
         if (isMobile()) {
             sidebar.classList.add('collapsed');
             toggleBtn.style.display = 'flex';
-            overlay.style.display = 'none';
-        } else {
-            sidebar.classList.remove('collapsed');
-            toggleBtn.style.display = 'none';
             overlay.style.display = 'none';
         }
     });
