@@ -54,7 +54,7 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height: 1.7; padding: 20px; }
-  .container { max-width: 1000px; margin: 0 auto; }
+  .container { max-width: 1100px; margin: 0 auto; }
   h1 { font-size: 2em; text-align: center; margin: 30px 0 10px; color: var(--heading-color); border-bottom: 2px solid var(--accent); padding-bottom: 15px; }
   h2 { font-size: 1.5em; margin: 40px 0 15px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
   h3 { font-size: 1.2em; margin: 25px 0 10px; color: var(--heading-color); }
@@ -69,11 +69,11 @@
   .card-header { padding: 12px 20px; background: var(--header-bg); border-bottom: 1px solid var(--border); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; transition: background 0.15s; }
   .card-header:hover { background: var(--header-hover); }
   .card-header .qnum { color: var(--accent); font-weight: bold; margin-right: 8px; }
-  .card-body { padding: 15px 20px; display: block; }
+  .card-body { padding: 20px 25px; display: block; }
   .card.open .card-body { display: block; }
   .card.closed .card-body { display: none; }
   .card.open .card-header { border-bottom-color: var(--accent); }
-  .question { font-weight: 600; color: var(--heading-color); margin-bottom: 12px; }
+  .question { font-weight: 600; color: var(--heading-color); margin-bottom: 12px; font-size: 1.05em; }
   .options { margin: 8px 0 12px; }
   .option { display: block; padding: 5px 10px; margin: 3px 0; border-radius: 4px; }
   .option .letter { font-weight: 600; }
@@ -82,7 +82,7 @@
   .option.correct { }
   .answer-visible .option.correct { border-left: 3px solid var(--correct); background: rgba(21,128,61,0.10); }
   html[data-theme="light"] .answer-visible .option.correct { background: rgba(21,128,61,0.10); }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 600; margin-right: 4px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; font-weight: 600; margin-right: 4px; }
   .tag-answer { display: none; background: var(--correct); color: #fff; }
   .tag-answer.visible { display: inline-block; }
   .tag-type { background: var(--header-bg); color: var(--text-secondary); border: 1px solid var(--border); }
@@ -91,23 +91,23 @@
   .answer-box .label { color: var(--correct); font-weight: bold; margin-bottom: 6px; }
   .explanation { margin: 8px 0; padding: 8px 12px; background: rgba(37,99,235,0.06); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; display: none; }
   .explanation.visible { display: block; }
-  .toggle-explanation { display: inline-block; background: var(--accent); color: #fff; padding: 5px 14px; border-radius: 5px; cursor: pointer; font-size: 0.88em; margin: 8px 0; transition: background 0.2s, transform 0.1s; user-select: none; border: none; }
+  .toggle-explanation { display: inline-block; background: var(--accent); color: #fff; padding: 5px 14px; border-radius: 5px; cursor: pointer; font-size: 0.95em; margin: 8px 0; transition: background 0.2s, transform 0.1s; user-select: none; border: none; }
   .toggle-explanation:hover { background: #3a5a8a; transform: translateY(-1px); }
   .toggle-explanation:active { transform: translateY(0); }
   html[data-theme="light"] .explanation { background: rgba(37,99,235,0.06); }
   html[data-theme="light"] .answer-box { background: rgba(21,128,61,0.06); }
-  .cn-note { color: var(--cn-color); font-style: italic; font-size: 0.92em; }
-  .cn-inline { color: var(--cn-color); font-style: italic; font-size: 0.92em; }
+  .cn-note { color: var(--cn-color); font-style: italic; font-size: 0.95em; }
+  .cn-inline { color: var(--cn-color); font-style: italic; font-size: 0.95em; }
   .points { margin: 8px 0; padding-left: 20px; }
   .points li { margin: 4px 0; color: var(--text-secondary); }
   .points li strong { color: var(--text); }
   .table-wrap { overflow-x: auto; margin: 10px 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+  table { border-collapse: collapse; width: 100%; font-size: 1em; }
   th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: center; }
   th { background: var(--header-bg); color: var(--accent); }
   td { background: var(--option-bg); }
   .sep { border: none; height: 1px; background: var(--border); margin: 20px 0; }
-  .btn-expand { color: var(--accent); background: none; border: 1px solid var(--border); padding: 6px 15px; border-radius: 4px; cursor: pointer; font-size: 0.9em; margin: 5px; transition: background 0.15s; }
+  .btn-expand { color: var(--accent); background: none; border: 1px solid var(--border); padding: 6px 15px; border-radius: 4px; cursor: pointer; font-size: 0.95em; margin: 5px; transition: background 0.15s; }
   .btn-expand:hover { background: var(--header-hover); }
   .highlight-box { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); border-radius: 6px; padding: 15px; margin: 10px 0; }
   .key-point { background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.16); border-radius: 6px; padding: 12px 16px; margin: 10px 0; }
@@ -1284,34 +1284,29 @@ loopend</code></pre>
 <!-- =================== MOCK EXAM 2 — SECTION 3 =================== -->
 <h2 id="exam2-s3">Mock Exam 2 — Section 3: Short-Answer Questions <span class="cn-note">（简答题）</span></h2>
 
+<div class="highlight-box">
+  <p><strong>Instruction:</strong> Answer the short-answer questions with clear explanation and examples where suitable. Difficult terms include Chinese annotations <span class="cn-note">（较难词汇已加中文注释）</span>.</p>
+</div>
+
 <!-- E2-S3-Q1 -->
 <div class="card">
 <div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
-  <span><span class="qnum">Q1.</span> RAM vs ROM <span class="cn-note">（RAM与ROM的区别）</span></span>
+  <span><span class="qnum">Q1.</span> Difference between RAM and ROM <span class="cn-note">（RAM与ROM的区别）</span></span>
 </div>
 <div class="card-body">
-
-<p class="question">Explain the essential difference between <strong>RAM</strong> <span class="cn-note">（随机存取存储器）</span> and <strong>ROM</strong> <span class="cn-note">（只读存储器）</span> in a computer <strong>storage</strong> <span class="cn-note">（存储）</span> system.</p>
-
+<p class="question">Explain the essential difference between <strong>RAM</strong> <span class="cn-note">（随机存取存储器）</span> and <strong>ROM</strong> <span class="cn-note">（只读存储器）</span> in a computer storage system.</p>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
 <table>
 <tr><th>RAM</th><th>ROM</th></tr>
-<tr>
-  <td><strong>Volatile</strong> <span class="cn-note">（易失性）</span></td>
-  <td><strong>Non-volatile</strong> <span class="cn-note">（非易失性）</span></td>
-</tr>
-<tr>
-  <td>Data lost when power is off <span class="cn-note">（断电后数据丢失）</span></td>
-  <td>Data retained without electricity <span class="cn-note">（断电后数据保留）</span></td>
-</tr>
-<tr>
-  <td>Used for <strong>real-time program running</strong> <span class="cn-note">（运行中的程序）</span></td>
-  <td>Stores <strong>basic startup programs</strong> and fixed system programs <span class="cn-note">（存储基本启动程序）</span></td>
-</tr>
-<tr>
-  <td><strong>Read/Write</strong> <span class="cn-note">（读写）</span></td>
-  <td><strong>Primarily Read-Only</strong> <span class="cn-note">（主要只读）</span></td>
-</tr>
+<tr><td><strong>Volatile</strong> <span class="cn-note">（易失性）</span> temporary storage</td><td><strong>Non-volatile</strong> <span class="cn-note">（非易失性）</span> storage</td></tr>
+<tr><td>Data disappears after power is cut off</td><td>Data remains even without electricity</td></tr>
+<tr><td>Used for real-time program running, open applications and working data</td><td>Mainly stores basic startup programs, firmware <span class="cn-note">（固件）</span> and fixed system programs</td></tr>
+<tr><td>Read and write memory</td><td>Primarily read-only memory</td></tr>
 </table>
+<p><strong>Knowledge:</strong> classification and property difference of internal memory <span class="cn-note">（内部存储器）</span>.</p>
+</div>
 </div>
 </div>
 
@@ -1321,13 +1316,16 @@ loopend</code></pre>
   <span><span class="qnum">Q2.</span> Wired network troubleshooting <span class="cn-note">（有线网络故障排查）</span></span>
 </div>
 <div class="card-body">
-
-<p class="question">Give two <strong>troubleshooting</strong> <span class="cn-note">（故障排查）</span> steps for a <strong>disconnected wired network</strong> <span class="cn-note">（有线网络断开）</span>.</p>
-
+<p class="question">Give two <strong>troubleshooting</strong> <span class="cn-note">（故障排查）</span> steps for a disconnected wired network <span class="cn-note">（有线网络断开）</span>.</p>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
 <ol class="points">
-  <li><strong>Check if network cable is plugged tightly</strong> and if the interface has damage <span class="cn-note">（检查网线是否插紧、接口是否损坏）</span></li>
-  <li><strong>Verify local network adapter working status</strong>; restart adapter to reset network connection <span class="cn-note">（检查网卡状态，重启适配器重置连接）</span></li>
+  <li><strong>Check whether the network cable is plugged in tightly</strong> and whether the interface <span class="cn-note">（接口）</span> or port is damaged.</li>
+  <li><strong>Verify local network adapter working status</strong>; restart or reset the adapter <span class="cn-note">（网络适配器/网卡）</span> to rebuild the connection.</li>
 </ol>
+<p><strong>Knowledge:</strong> wired network basic fault elimination <span class="cn-note">（有线网络基础故障排除）</span>.</p>
+</div>
 </div>
 </div>
 
@@ -1337,49 +1335,57 @@ loopend</code></pre>
   <span><span class="qnum">Q3.</span> Firewall functions <span class="cn-note">（防火墙功能）</span></span>
 </div>
 <div class="card-body">
-
-<p class="question">What are the two main functions of a <strong>firewall</strong> <span class="cn-note">（防火墙）</span>?</p>
-
+<p class="question">State two main functions of a <strong>firewall</strong> <span class="cn-note">（防火墙）</span> in network security protection.</p>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
 <ol class="points">
-  <li><strong>Filter abnormal external access requests</strong> to block malicious invasion <span class="cn-note">（过滤异常外部访问请求，阻止恶意入侵）</span></li>
-  <li><strong>Monitor internal data flow</strong> and intercept dangerous data packets to protect network safety <span class="cn-note">（监控内部数据流，拦截危险数据包保护网络安全）</span></li>
+  <li><strong>Filter abnormal external access requests</strong> to block malicious invasion <span class="cn-note">（恶意入侵）</span>.</li>
+  <li><strong>Monitor internal data flow</strong> and intercept <span class="cn-note">（拦截）</span> dangerous data packets to protect network safety.</li>
 </ol>
+<p><strong>Knowledge:</strong> firewall is a network security mechanism that filters traffic and reduces unauthorized access <span class="cn-note">（未经授权访问）</span>.</p>
+</div>
 </div>
 </div>
 
 <!-- E2-S3-Q4 -->
 <div class="card">
 <div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
-  <span><span class="qnum">Q4.</span> Stack data structure <span class="cn-note">（栈数据结构）</span></span>
+  <span><span class="qnum">Q4.</span> Stack principle and applications <span class="cn-note">（栈原理与应用）</span></span>
 </div>
 <div class="card-body">
-
-<p class="question">Explain the working principle of a <strong>stack data structure</strong> <span class="cn-note">（栈数据结构）</span> and give three common applications.</p>
-
-<p><strong>Principle:</strong> Stack follows <strong>LIFO</strong> <span class="cn-note">（后进先出 Last-In-First-Out）</span> rule. New data is pushed onto the top; only the top element can be popped (removed).</p>
-<p><strong>Applications:</strong></p>
+<p class="question">Explain the working principle of a <strong>stack data structure</strong> <span class="cn-note">（栈数据结构）</span> and give common applications.</p>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
+<p><strong>Principle:</strong> A stack follows the <strong>Last-In-First-Out (LIFO)</strong> rule <span class="cn-note">（后进先出原则）</span>. New data is pushed onto the top position, and only the top data can be extracted or popped.</p>
+<p><strong>Common uses:</strong></p>
 <ul class="points">
-  <li><strong>Program function calls (call stack)</strong> <span class="cn-note">（程序函数调用/调用栈）</span></li>
+  <li>Program function call <span class="cn-note">（程序函数调用）</span></li>
   <li>Arithmetic expression calculation <span class="cn-note">（算术表达式计算）</span></li>
-  <li>Browser page back/forward navigation <span class="cn-note">（浏览器页面回退）</span></li>
-  <li><strong>Undo operations</strong> <span class="cn-note">（撤销操作）</span> in software</li>
+  <li>Browser page rollback / back navigation <span class="cn-note">（浏览器页面回退）</span></li>
 </ul>
+</div>
 </div>
 </div>
 
 <!-- E2-S3-Q5 -->
 <div class="card">
 <div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
-  <span><span class="qnum">Q5.</span> Computing ethics violations &amp; solutions <span class="cn-note">（计算伦理违规及解决方案）</span></span>
+  <span><span class="qnum">Q5.</span> Computing ethics violations and correct solutions <span class="cn-note">（计算伦理违规及解决方案）</span></span>
 </div>
 <div class="card-body">
-
-<p class="question">Describe two typical violations of <strong>computing ethics</strong> <span class="cn-note">（计算机道德）</span> and the correct way to handle each.</p>
-
-<p><strong>Violation 1:</strong> Steal others' digital data without permission <span class="cn-note">（未经允许窃取他人数字数据）</span><br>
-→ <strong>Correct:</strong> Obtain authorization before accessing relevant information</p>
-<p><strong>Violation 2:</strong> Forge and spread false digital content <span class="cn-note">（伪造并传播虚假数字内容）</span><br>
-→ <strong>Correct:</strong> Publish only authentic and legal network information</p>
+<p class="question">Describe two typical violations of <strong>computing ethics</strong> <span class="cn-note">（计算伦理/计算机道德）</span> and the correct way to handle each.</p>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
+<table>
+<tr><th>Violation</th><th>Correct Way</th></tr>
+<tr><td>Steal others' digital data without permission <span class="cn-note">（未经允许窃取他人数字数据）</span></td><td>Obtain authorization <span class="cn-note">（授权）</span> before accessing relevant information.</td></tr>
+<tr><td>Forge and spread false digital content <span class="cn-note">（伪造并传播虚假数字内容）</span></td><td>Publish only authentic <span class="cn-note">（真实的）</span> and legal network information.</td></tr>
+</table>
+<p><strong>Knowledge:</strong> common ethical violation cases and standardized disposal <span class="cn-note">（规范处理）</span>.</p>
+</div>
 </div>
 </div>
 
@@ -1389,66 +1395,70 @@ loopend</code></pre>
   <span><span class="qnum">Q6.</span> Wired vs Wireless networks <span class="cn-note">（有线与无线网络对比）</span></span>
 </div>
 <div class="card-body">
-
-<p class="question">Compare <strong>wired</strong> <span class="cn-note">（有线）</span> and <strong>wireless networks</strong> <span class="cn-note">（无线网络）</span> in terms of features and applicable scenes.</p>
-
+<p class="question">Compare <strong>wired</strong> and <strong>wireless networks</strong> in terms of characteristics and applicable scenes.</p>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
 <table>
-<tr><th>Wired 有线</th><th>Wireless 无线</th></tr>
-<tr>
-  <td>Stable speed, low delay</td>
-  <td>No wiring limitation, supports <strong>mobility</strong> <span class="cn-note">（移动性）</span></td>
-</tr>
-<tr>
-  <td>Suitable for <strong>fixed office hosts</strong> <span class="cn-note">（固定办公主机）</span> and servers</td>
-  <td>Fit for laptops and mobile terminals</td>
-</tr>
-<tr>
-  <td>More secure physically</td>
-  <td>Convenient for portable devices</td>
-</tr>
-<tr>
-  <td>Higher bandwidth typically</td>
-  <td>Subject to interference <span class="cn-note">（易受干扰）</span></td>
-</tr>
+<tr><th>Type</th><th>Features</th><th>Applicable Scenes</th></tr>
+<tr><td><strong>Wired Network</strong> <span class="cn-note">（有线网络）</span></td><td>Stable speed and low delay <span class="cn-note">（低延迟）</span></td><td>Fixed office hosts and server equipment</td></tr>
+<tr><td><strong>Wireless Network</strong> <span class="cn-note">（无线网络）</span></td><td>No wiring limitation and supports mobile access</td><td>Laptops and portable mobile terminals</td></tr>
 </table>
+</div>
 </div>
 </div>
 
 <!-- E2-S3-Q7 -->
 <div class="card">
 <div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
-  <span><span class="qnum">Q7.</span> Sorting pseudocode — Bubble Sort <span class="cn-note">（排序伪代码—冒泡排序）</span></span>
+  <span><span class="qnum">Q7.</span> Sorting pseudocode analysis <span class="cn-note">（排序伪代码分析）</span></span>
 </div>
 <div class="card-body">
-
 <p class="question">Analyze the given <strong>sorting pseudocode</strong> <span class="cn-note">（排序伪代码）</span> and explain its core logic and basic function.</p>
-
-<p><strong>Core Logic:</strong> Uses <strong>double nested loops</strong> <span class="cn-note">（双重嵌套循环）</span> to traverse array elements. Compares two elements pairwise; swaps their positions if the former is larger than the latter.</p>
-<p><strong>Function:</strong> Implements <strong>ascending order sorting</strong> <span class="cn-note">（升序排序）</span> (Bubble Sort algorithm).</p>
-<p class="cn-note">这是冒泡排序的基本实现：外层循环控制轮数，内层循环进行相邻元素的比较和交换。</p>
+<pre><code>SET temp = 0
+FOR m FROM 0 TO 4
+    FOR n FROM m+1 TO 4
+        IF array[m] &gt; array[n] THEN
+            temp = array[m]
+            array[m] = array[n]
+            array[n] = temp
+        END IF
+    END FOR
+END FOR</code></pre>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
+<p><strong>Core logic:</strong> It uses double nested loops <span class="cn-note">（双重嵌套循环）</span> to traverse <span class="cn-note">（遍历）</span> array elements. It compares two elements pairwise <span class="cn-note">（成对地）</span> and swaps their positions if the former one is larger than the latter one.</p>
+<p><strong>Basic function:</strong> It realizes ascending order sorting <span class="cn-note">（升序排序）</span> of the given array data.</p>
+<p><strong>Algorithm:</strong> This is a basic sorting algorithm similar to bubble sort <span class="cn-note">（冒泡排序）</span>.</p>
+</div>
 </div>
 </div>
 
 <!-- E2-S3-Q8 -->
 <div class="card">
 <div class="card-header" onclick="this.parentElement.classList.toggle('closed')">
-  <span><span class="qnum">Q8.</span> Computer running slowly — 5 causes &amp; fixes (Same as Exam 1 Q8)</span>
+  <span><span class="qnum">Q8.</span> Computer running slowly — causes and fixes <span class="cn-note">（电脑运行缓慢原因与解决方法）</span></span>
 </div>
 <div class="card-body">
-
-<p class="question">A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a practical fix for each.</p>
-
+<p class="question">A computer runs extremely slowly even with no applications open. Give FIVE possible causes and a practical fix <span class="cn-note">（实用解决方法）</span> for each.</p>
+<button class="toggle-explanation" onclick="toggleExplanation(this)">Show Answer 显示答案</button>
+<div class="answer-box">
+<div class="label">Answer</div>
 <table>
-<tr><th>#</th><th>Cause</th><th>Fix</th></tr>
-<tr><td>1</td><td>Disk fragmentation <span class="cn-note">（磁盘碎片化）</span></td><td>Run full defragmentation</td></tr>
-<tr><td>2</td><td>Swap file too small / fixed size</td><td>Increase / set dynamic swap file size</td></tr>
-<tr><td>3</td><td>Excessive startup processes</td><td>Disable redundant startup entries</td></tr>
-<tr><td>4</td><td>Outdated antivirus / malware intrusion</td><td>Update and run full system scan</td></tr>
-<tr><td>5</td><td>Corrupted system files / faulty updates</td><td>Roll back updates; use System File Checker</td></tr>
-<tr><td>6</td><td>Overheating CPU/GPU <span class="cn-note">（过热）</span></td><td>Clean dust, replace thermal paste, improve ventilation</td></tr>
-<tr><td>7</td><td>Too many visual effects</td><td>Disable unnecessary animations/transparency</td></tr>
-<tr><td>8</td><td>Slow internet connection</td><td>Restart router, check bandwidth</td></tr>
+<tr><th>#</th><th>Cause</th><th>Symptoms / Reason</th><th>Practical Fix</th></tr>
+<tr><td>1</td><td>Hard disk fragmented <span class="cn-note">（磁盘碎片化）</span></td><td>Scattered file clusters cause slow disk read/write speed and system lag.</td><td>Run full disk defragmentation to reorganize scattered files.</td></tr>
+<tr><td>2</td><td>Swap file too small <span class="cn-note">（交换文件过小）</span></td><td>Insufficient virtual memory <span class="cn-note">（虚拟内存）</span> causes stuttering or crashes.</td><td>Increase the system swap file size.</td></tr>
+<tr><td>3</td><td>Swap file fixed size <span class="cn-note">（交换文件固定大小）</span></td><td>Fixed size limits dynamic memory allocation <span class="cn-note">（动态内存分配）</span>.</td><td>Reconfigure the swap file to a dynamic managed size.</td></tr>
+<tr><td>4</td><td>Excessive startup processes <span class="cn-note">（过多启动进程）</span></td><td>Unnecessary background programs consume CPU and memory during startup.</td><td>Disable redundant startup entries.</td></tr>
+<tr><td>5</td><td>Problematic automatic updates <span class="cn-note">（有问题的自动更新）</span></td><td>Recent updates may introduce compatibility issues <span class="cn-note">（兼容性问题）</span>.</td><td>Roll back problematic updates to restore a stable configuration.</td></tr>
+<tr><td>6</td><td>Outdated antivirus / malware intrusion <span class="cn-note">（杀毒软件过期/恶意软件入侵）</span></td><td>Unpatched vulnerabilities allow malware infiltration <span class="cn-note">（渗透/入侵）</span>.</td><td>Enable automatic antivirus updates and run a full scan to quarantine <span class="cn-note">（隔离）</span> infected files.</td></tr>
+<tr><td>7</td><td>Corrupted system files <span class="cn-note">（系统文件损坏）</span></td><td>May cause crashes, blue screens, slow boot or application failure.</td><td>Use system file checker tools to repair corrupted files.</td></tr>
+<tr><td>8</td><td>Slow internet connection <span class="cn-note">（网络连接缓慢）</span></td><td>Web pages load slowly, online apps lag, updates fail to download.</td><td>Restart the router, check bandwidth and reduce connected devices.</td></tr>
+<tr><td>9</td><td>Too many visual effects <span class="cn-note">（视觉效果过多）</span></td><td>Animation and transparency effects consume GPU and memory resources.</td><td>Disable unnecessary visual effects.</td></tr>
+<tr><td>10</td><td>Overheating CPU/GPU <span class="cn-note">（CPU/GPU过热）</span></td><td>Thermal throttling <span class="cn-note">（热降频）</span> causes lag, shutdowns or restarts.</td><td>Clean dust, replace thermal paste <span class="cn-note">（导热硅脂）</span> and improve ventilation <span class="cn-note">（通风）</span>.</td></tr>
 </table>
+</div>
 </div>
 </div>
 
