@@ -53,5 +53,16 @@ Thumbs.db
 # Recycle Bin used on file shares
 $RECYCLE.BIN/
 
+### FileWeber local configuration and runtime state
+# Contains the local password and session secret.
+config.json
+
+# Files hidden from the catalog at runtime.
+ignored.json
+
+### FileWeber resources
+# User-managed files served by the application; keep them out of source control.
+resource/
+
 # Windows shortcuts
 *.lnk

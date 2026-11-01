@@ -8,6 +8,8 @@ const config = JSON.parse(fs.readFileSync('./config.json', 'utf8'));
 
 const app = express();
 const PORT = config.port || 3000;
+const BASE_PATH = '/fileweber';
+const SESSION_MAX_AGE = Number(config.sessionMaxAge) || 7 * 24 * 60 * 60 * 1000;
 const RESOURCE_DIR = path.join(__dirname, 'resource');
 const IGNORED_FILE = path.join(__dirname, 'ignored.json');
 
@@ -47,7 +49,11 @@ app.use(session({
   secret: config.sessionSecret,
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: null }
+  cookie: {
+    maxAge: SESSION_MAX_AGE,
+    httpOnly: true,
+    sameSite: 'lax'
+  }
 }));
 
 app.use(express.json());
@@ -81,12 +87,12 @@ function requireAuth(req, res, next) {
   if (req.path.startsWith('/api/')) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
-  return res.redirect('/login.html');
+  return res.redirect(`${BASE_PATH}/login.html`);
 }
 
 app.use('/login.html', (req, res, next) => {
   if (req.session && req.session.authenticated && req.method === 'GET') {
-    return res.redirect('/');
+    return res.redirect(`${BASE_PATH}/`);
   }
   next();
 });

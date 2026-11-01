@@ -1,23 +1,24 @@
 let catalogData = [];
 let currentFile = null;
+const BASE_PATH = '/fileweber';
 
 async function checkAuth() {
     try {
-        const res = await fetch('/api/check-auth');
+        const res = await fetch(BASE_PATH + '/api/check-auth');
         const data = await res.json();
         if (!data.authenticated) {
-            window.location.href = '/login.html';
+            window.location.href = BASE_PATH + '/login.html';
         }
     } catch (err) {
-        window.location.href = '/login.html';
+        window.location.href = BASE_PATH + '/login.html';
     }
 }
 
 async function loadCatalog() {
     try {
-        const res = await fetch('/api/catalog');
+        const res = await fetch(BASE_PATH + '/api/catalog');
         if (res.status === 401) {
-            window.location.href = '/login.html';
+            window.location.href = BASE_PATH + '/login.html';
             return;
         }
         catalogData = await res.json();
@@ -163,9 +164,9 @@ function openFile(item) {
     if (item.ext === '.html' || item.ext === '.htm') {
         welcomeMsg.style.display = 'none';
         contentFrame.style.display = 'block';
-        contentFrame.src = '/resource/' + encodeFilePath(item.path);
+        contentFrame.src = BASE_PATH + '/resource/' + encodeFilePath(item.path);
     } else if (item.ext === '.pdf') {
-        window.open('/resource/' + encodeFilePath(item.path), '_blank');
+        window.open(BASE_PATH + '/resource/' + encodeFilePath(item.path), '_blank');
     } else {
         downloadFile(item.path);
     }
@@ -177,7 +178,7 @@ function encodeFilePath(filePath) {
 
 function downloadFile(filePath) {
     const a = document.createElement('a');
-    a.href = '/resource/' + encodeFilePath(filePath) + '?download=true';
+    a.href = BASE_PATH + '/resource/' + encodeFilePath(filePath) + '?download=true';
     a.download = '';
     document.body.appendChild(a);
     a.click();
@@ -281,7 +282,7 @@ function initMove() {
         moveResult.textContent = '';
 
         try {
-            const res = await fetch('/api/ignore', {
+            const res = await fetch(BASE_PATH + '/api/ignore', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ filePath: moveTargetFile.path })
@@ -321,7 +322,7 @@ function initMove() {
         moveResult.textContent = '';
 
         try {
-            const res = await fetch('/api/delete', {
+            const res = await fetch(BASE_PATH + '/api/delete', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ filePath: moveTargetFile.path })
@@ -382,7 +383,7 @@ function initMove() {
         moveResult.textContent = '';
 
         try {
-            const res = await fetch('/api/move', {
+            const res = await fetch(BASE_PATH + '/api/move', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ filePath: moveTargetFile.path, targetDir })
@@ -415,7 +416,7 @@ async function loadIgnoredList() {
     const ignoredList = document.getElementById('ignoredList');
 
     try {
-        const res = await fetch('/api/ignored');
+        const res = await fetch(BASE_PATH + '/api/ignored');
         const ignored = await res.json();
 
         if (ignored.length === 0) {
@@ -440,7 +441,7 @@ async function loadIgnoredList() {
             unignoreBtn.addEventListener('click', async () => {
                 unignoreBtn.disabled = true;
                 try {
-                    const res = await fetch('/api/unignore', {
+                    const res = await fetch(BASE_PATH + '/api/unignore', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ filePath })
@@ -527,7 +528,7 @@ function initUpload() {
 
         try {
             const xhr = new XMLHttpRequest();
-            xhr.open('POST', '/api/upload', true);
+            xhr.open('POST', BASE_PATH + '/api/upload', true);
 
             xhr.upload.addEventListener('progress', (e) => {
                 if (e.lengthComputable) {
@@ -573,8 +574,8 @@ function initLogout() {
     const logoutBtn = document.getElementById('logoutBtn');
     logoutBtn.addEventListener('click', async () => {
         try {
-            await fetch('/api/logout', { method: 'POST' });
-            window.location.href = '/login.html';
+            await fetch(BASE_PATH + '/api/logout', { method: 'POST' });
+            window.location.href = BASE_PATH + '/login.html';
         } catch (err) {}
     });
 }

@@ -27,14 +27,14 @@
             const errorMsg = document.getElementById('errorMsg');
             errorMsg.textContent = '';
             try {
-                const res = await fetch('/api/login', {
+                const res = await fetch('/fileweber/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ password })
                 });
                 const data = await res.json();
                 if (data.success) {
-                    window.location.href = '/';
+                    window.location.href = '/fileweber/';
                 } else {
                     errorMsg.textContent = 'Wrong password';
                     document.getElementById('password').value = '';
