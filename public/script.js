@@ -163,17 +163,21 @@ function openFile(item) {
     if (item.ext === '.html' || item.ext === '.htm') {
         welcomeMsg.style.display = 'none';
         contentFrame.style.display = 'block';
-        contentFrame.src = '/resource/' + encodeURI(item.path);
+        contentFrame.src = '/resource/' + encodeFilePath(item.path);
     } else if (item.ext === '.pdf') {
-        window.open('/resource/' + encodeURI(item.path), '_blank');
+        window.open('/resource/' + encodeFilePath(item.path), '_blank');
     } else {
         downloadFile(item.path);
     }
 }
 
+function encodeFilePath(filePath) {
+    return filePath.split('/').map(segment => encodeURIComponent(segment)).join('/');
+}
+
 function downloadFile(filePath) {
     const a = document.createElement('a');
-    a.href = '/resource/' + encodeURI(filePath) + '?download=true';
+    a.href = '/resource/' + encodeFilePath(filePath) + '?download=true';
     a.download = '';
     document.body.appendChild(a);
     a.click();

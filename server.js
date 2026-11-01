@@ -266,7 +266,7 @@ app.get('/resource/*path', requireAuth, (req, res) => {
     return res.status(400).json({ error: 'Cannot view directory directly' });
   }
   if (req.query.download === 'true') {
-    res.setHeader('Content-Disposition', `attachment; filename="${path.basename(resolvedPath)}"`);
+    return res.download(resolvedPath, path.basename(resolvedPath));
   }
   return res.sendFile(resolvedPath);
 });
